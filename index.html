@@ -218,7 +218,7 @@ body.idle *,body.idle *::before,body.idle *::after{animation-play-state:paused!i
 .pmq-aim em{display:block;font:700 10px var(--serif);letter-spacing:.2em;text-transform:uppercase;color:rgba(243,230,200,.55);font-style:normal}
 .pmq-aim b{display:block;font:700 16px var(--serif);color:#f6ead0;margin-top:2px}
 .pmq-aim i{position:absolute;left:0;bottom:0;height:3px;background:#e8be6a}
-.pmq-aim.v6 b,.pmq-aim.v5 b{color:var(--gold-hi,#f3d48a)}.pmq-aim.v6 b{text-shadow:0 0 10px rgba(255,210,130,.5)}.pmq-aim.v1 b,.pmq-aim.v2 b,.pmq-aim.v3 b{color:rgba(243,230,200,.6)}
+.pmq-aim.v7 b,.pmq-aim.v6 b,.pmq-aim.v5 b{color:var(--gold-hi,#f3d48a)}.pmq-aim.v7 b{text-shadow:0 0 10px rgba(255,210,130,.5)}.pmq-aim.v1 b,.pmq-aim.v2 b,.pmq-aim.v3 b{color:rgba(243,230,200,.6)}
 .pmq-hl{margin-top:14px}
 .pmq-hl>.pmq-k{text-align:left}
 .pmq-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -2222,7 +2222,7 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .bp-aims{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin-top:8px}
 .bp-aims span{display:flex;flex-direction:column;padding:5px 8px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(232,190,106,.18);font:600 13.5px var(--body);color:#f3e6c8}
 .bp-aims span em{font:700 9px var(--serif);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,190,106,.7)}
-.bp-aims span.v6,.bp-aims span.v5{border-color:rgba(232,190,106,.6);background:rgba(232,190,106,.1)}
+.bp-aims span.v7,.bp-aims span.v6,.bp-aims span.v5{border-color:rgba(232,190,106,.6);background:rgba(232,190,106,.1)}
 .bp-aims span.v1,.bp-aims span.v2,.bp-aims span.v3{opacity:.7}
 .bp-count{margin-top:6px;font:italic 500 12.5px var(--body);color:rgba(243,230,200,.55)}
 .bpanel{margin:12px 0 4px;padding:12px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(232,190,106,.3);display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start;text-align:left}
@@ -2268,7 +2268,8 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .b2-s{margin:0 0 10px;font:500 16px/1.45 var(--body);color:rgba(243,230,200,.7)}
 .b2-s.sm{font-size:14px}
 .b2-s b{color:var(--gold-hi)}
-.b2-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.b2-rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.b2-rate:nth-child(5){grid-column:1}
 .b2-frame b{color:#ffd98a;letter-spacing:.1em}
 .b2-rate{text-align:left;padding:12px 14px;border-radius:8px;border:1.5px solid rgba(232,190,106,.35);background:rgba(0,0,0,.25);color:var(--cream);cursor:pointer}
 .b2-rate b{display:block;font:800 13px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
@@ -2613,7 +2614,8 @@ const X_LV = [5, 4, 3, 2, 1, 0], Y_LV = [5, 4, 3, 2, 1];
 const X_VERB = { 5: 'masters', 4: 'preserves', 3: 'compromises', 2: 'defeats', 1: 'debilitates', 0: 'discredits' };
 const X_MORE = l => l >= 4;   // Conquered and Unscathed: more ranks higher · from Compromised down: less ranks higher
 const ck = f => f.X + '/' + f.Y;
-const STAR = (rank, n) => n <= 1 ? 5 : (Math.round(9 * (n - rank) / (n - 1)) + 1) / 2;
+/* stars come from the score: half stars, ten points each (50 → 3 stars, 90+ → 5) */
+const starsOf = sc => typeof sc === 'number' && Number.isFinite(sc) ? Math.min(5, .5 + Math.floor(sc / 10) * .5) : null;
 const starText = v => '★'.repeat(Math.floor(v)) + (v % 1 ? '½' : '');
 const names = c => { const [x, y] = c.split('/'); return `${X_NAMES[x]} · ${Y_NAMES[y]}`; };
 
@@ -2639,7 +2641,9 @@ function normalize(d) {
     if (d.workflow && d.workflow.mode === 'reeval') d.workflow.mode = 'rewrite';
   }
   d.matches ||= []; d.wheelLog ||= []; d.archives ||= [];
-  d.films.forEach(f => { if (!f || f.g6 || !Array.isArray(f.aims)) return; f.aims.forEach(a => { if (a && 'rate' in a) delete a.rate; }); f.g6 = 1; });
+  d.films.forEach(f => { if (!f || f.g6 || !Array.isArray(f.aims)) return; f.aims.forEach(a => { if (a && 'rate' in a) delete a.rate; }); f.g6 = 1; f.g7 = 1; });
+  // Secures joined between Preserves and Masters: a six-step Masters (6) becomes 7
+  d.films.forEach(f => { if (!f || f.g7 || !Array.isArray(f.aims)) return; f.aims.forEach(a => { if (a && a.rate === 6) a.rate = 7; }); f.g7 = 1; });
   if ((d.v || 0) < 3) {
     // The reel became automatic: the score places every review. The hand-decided reel, its matchups and
     // your decisive considerations are archived (shown in the Film Vault), and every review returns to the queue.
@@ -2759,7 +2763,7 @@ const byId = id => COLL.find(f => f.id === id);
 function board() { return { ranked: db.wheel.map(byId).filter(Boolean), waiting: QUEUE }; }
 function standing(f) {
   const { ranked } = board(), i = ranked.findIndex(v => v.id === f.id);
-  return { overall: i >= 0 ? i + 1 : null, of: ranked.length, stars: i >= 0 ? STAR(i + 1, ranked.length) : null, ...(WSTAT.get(f.id) || blankStat()) };
+  return { overall: i >= 0 ? i + 1 : null, of: ranked.length, stars: i >= 0 ? starsOf(f.score ?? raw(f.id)?.score) : null, ...(WSTAT.get(f.id) || blankStat()) };
 }
 const moveOf = (s, cur) => s.entry == null || cur == null ? 0 : s.entry - cur;
 const moveText = d => d > 0 ? '↑' + d : d < 0 ? '↓' + -d : '—';
@@ -3235,7 +3239,7 @@ function renderLobby() {
       <p>${cloud.ready ? `${N} film${N === 1 ? '' : 's'} on the reel, ranked top down by score${QUEUE.length ? ` · ${QUEUE.length} waiting in the queue` : ''}.` : cloud.failed ? 'The collection could not be reached. Try again in a moment.' : 'Threading the projector…'}</p></div>
     ${banner}
     ${top.length ? `<div class="topbill">${top.map((f, i) => `<button class="frame" data-film="${f.id}"><div class="fr">${posterHTML(f)}</div>
-      <div class="plaque"><b>${i + 1}</b><span>${esc(f.title)}</span><i>${fmtScore(f.score)} · ★ ${STAR(i + 1, N).toFixed(1)}</i></div></button>`).join('')}</div>` : ''}
+      <div class="plaque"><b>${i + 1}</b><span>${esc(f.title)}</span><i>${fmtScore(f.score)} · ★ ${(starsOf(f.score) ?? 0).toFixed(1)}</i></div></button>`).join('')}</div>` : ''}
     <div class="controls">
       <input class="placard" id="lSearch" placeholder="Search the collection…" value="${esc(lobbyQuery)}" autocomplete="off">
       ${canEdit() ? '<button class="btn-gold" data-goto="boxoffice">＋ Admit a film</button>' : ''}
@@ -3267,7 +3271,7 @@ function renderBill() {
   const pages = Math.max(1, Math.ceil(rows.length / LOBBY_PAGE));
   lobbyPage = Math.min(Math.max(1, lobbyPage), pages);
   const slice = rows.slice((lobbyPage - 1) * LOBBY_PAGE, lobbyPage * LOBBY_PAGE);
-  let h = slice.map(({ f, rank }) => rowHTML(f, rank, STAR(rank, N))).join('');
+  let h = slice.map(({ f, rank }) => rowHTML(f, rank, starsOf(f.score))).join('');
   if (!rows.length) h = cloud.ready ? `<p class="ns" style="font:italic 500 19px var(--body)">${N ? 'No films match.' : QUEUE.length ? 'The reel is empty. Send a film from the queue below to start it.' : 'The house is empty. Admit your first film at the box office.'}</p>` : '';
   else h += pagerHTML(lobbyPage, pages, 'lp') + `<p class="pager-note">${slice[0].rank === slice.at(-1).rank ? '#' + slice[0].rank : `#${slice[0].rank}–${slice.at(-1).rank}`} of ${rows.length}${rows.length !== N ? ' matching' : ''}</p>`;
   $('#bill').innerHTML = h;
@@ -3532,7 +3536,7 @@ function admitPending() {
    ===================================================================== */
 const WEIGHTS = ['Nitpick', 'Gripe', 'Drawback', 'Problem'];
    // the consequences each one carries   // Port A · how I mean a flaw
-const AIM_WEIGHTS = ['Discredits', 'Debilitates', 'Defeats', 'Qualifies', 'Preserves', 'Masters'];   // what a method does to the aim                           // Port B · how well the aim worked in a stretch
+const AIM_WEIGHTS = ['Discredits', 'Debilitates', 'Defeats', 'Qualifies', 'Preserves', 'Secures', 'Masters'];   // what a method does to the aim                           // Port B · how well the aim worked in a stretch
 const DEF_DET = ['Petty consequences of this flaw.', 'Minor consequences of this flaw.', 'Major consequences of this flaw.', 'Severe consequences of this flaw.'];
 const BEAT_NAMES = ['Perk', 'Bonus', 'Advantage', 'Asset'];
 const DEF_BEAT = ['A dependable effect: the film delivers it exactly as it’s there to, every time it comes up, and nothing beyond that.', 'A rewarding effect: it’s delivered with more than it needed, a payoff you didn’t need but got.', 'A high-caliber effect: the way it’s delivered becomes part of why it lands; the craft lifts the experience.', 'A profound effect: delivered so extraordinarily it changes your broader sense of what this kind of experience can be, and stays with you beyond the film.'];
@@ -3562,7 +3566,7 @@ const art = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
 /* the two boxes of your view: flaws (what broke through the firewall and bugged me, graded by the consequences of the stretch against the aim's what)
    and effects (positive, graded by the effect of its delivery against the aim's how: could-see to essential) */
 const B2_KIND = { d: { key: 'dets', pre: 'F', names: null, defs: null, one: 'flaw', many: 'flaws', big: 'footprint' }, b: { key: 'beats', pre: 'E', names: null, defs: null, one: 'effect', many: 'effects', big: 'hallmark' } };
-const DEF_AIM = ['It renders the aim itself unworthy of being attempted: the method makes what the film is going for look like a waste of time.', 'The aim never really has a chance: the method never shows the film could achieve what it set out to.', 'It shows the film could achieve the aim, but the attempt invalidates itself: the method ultimately defeats it.', 'The attempt is sound, but something material that plays out keeps it from achieving the aim.', 'It achieves the aim, with reservations that are immaterial: things you notice that still don’t matter to it.', 'It achieves the aim, free of any reservation.'];
+const DEF_AIM = ['It renders the aim itself unworthy of being attempted: the method makes what the film is going for look like a waste of time.', 'The aim never really has a chance: the method never shows the film could achieve what it set out to.', 'It shows the film could achieve the aim, but the attempt invalidates itself: the method ultimately defeats it.', 'The attempt is sound, but something material that plays out keeps it from achieving the aim.', 'It achieves the aim, with reservations that are immaterial: things you notice that still don’t matter to it.', 'It achieves the aim, free of any reservation: it gets there securely, without a commanding hold on it.', 'It achieves the aim, free of any reservation, with a command over it that hones it.'];
 const WILD_COLOR = '#cfc6b4', WILD_POS = '#9fd18b';
 const CENT_NAMES = { 0: 'Outside the film', 1: 'Minor', 2: 'Secondary', 3: 'Major', 4: 'Central' };   // from Google: how central the aim is to the film
    // by stretch rating, for drawing: stronger rating, stronger fill
@@ -3710,11 +3714,11 @@ function splitAim(t) {
    ===================================================================== */
 /* one scale for the four ratings, from their definitions: landing is the big divide (Edge → Supporting)
    B2_VAL: how much of the aim landed · B2_DMG: how much a flaw there can undermine it = the share that didn't land */
-const B2_VAL = [null, 0, .10, .25, .45, .80, 1];   // discredits 0 · debilitates 10 · defeats 25 · qualifies 45 · preserves 80 · masters 100
-const b2Rated = a => !!a && Number.isInteger(a.rate) && a.rate >= 1 && a.rate <= 6;
+const B2_VAL = [null, 0, .10, .20, .35, .50, .65, 1];   // discredits 0 · debilitates 10 · defeats 20 · qualifies 35 · preserves 50 · secures 65 · masters 100: centered on 50, with Masters far above the rest
+const b2Rated = a => !!a && Number.isInteger(a.rate) && a.rate >= 1 && a.rate <= 7;
 const b2RateName = v => AIM_WEIGHTS[v - 1] || 'not graded';                 // how much a flaw undermines an aim, by your rating of the aim
 const B2_RATE_DEF = DEF_AIM;
-const B2_RATE_TEST = ['Does it make the aim look not worth attempting?', 'Did it ever show it could get there? No.', 'It showed it could, then undid itself?', 'A sound attempt, stopped by something material?', 'Achieves, with only immaterial reservations?', 'Achieves, with no reservation at all?'];
+const B2_RATE_TEST = ['Does it make the aim look not worth attempting?', 'Did it ever show it could get there? No.', 'It showed it could, then undid itself?', 'A sound attempt, stopped by something material?', 'Achieves, with only immaterial reservations?', 'No reservation, but no commanding hold?', 'No reservation, and a command that hones it?'];
 const B2_STEPS = [['claude', 'Send to Claude'], ['aims', 'Grade the methods'], ['lock', 'Score and lock']];
 
 const b2SKey = r => { const t = String(r.title || '') + '\u0001' + String(r.year || '') + '\u0001' + String(r.aim || ''); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return 'S' + t.length + ':' + h; };
@@ -4170,9 +4174,9 @@ function b2LockHTML(r) {
 /* the largest flaw: the one the footprint is */
 /* how your aim ratings spread across your films: information only */
 function b2SpreadHTML(skipId) {
-  const n = [0, 0, 0, 0, 0, 0, 0]; db.films.forEach(f => { if (f.id === skipId || !Array.isArray(f.aims) || !evaluated(f) || !b2HasAim(f)) return; f.aims.forEach(a => { if (b2Rated(a)) n[a.rate]++; }); });
+  const n = [0, 0, 0, 0, 0, 0, 0, 0]; db.films.forEach(f => { if (f.id === skipId || !Array.isArray(f.aims) || !evaluated(f) || !b2HasAim(f)) return; f.aims.forEach(a => { if (b2Rated(a)) n[a.rate]++; }); });
   const tot = n.reduce((t, v) => t + v, 0); if (!tot) return '';
-  return `<p class="b2-spread">Across your scored films: ${[6, 5, 4, 3, 2, 1].filter(k => n[k]).map(k => `${n[k]} ${AIM_WEIGHTS[k - 1]}`).join(' · ')}</p>`;
+  return `<p class="b2-spread">Across your scored films: ${[7, 6, 5, 4, 3, 2, 1].filter(k => n[k]).map(k => `${n[k]} ${AIM_WEIGHTS[k - 1]}`).join(' · ')}</p>`;
 }
 /* =====================================================================
    THE SHOWDOWN LEAN · what each film's aims achieved, by your ratings
@@ -4219,8 +4223,8 @@ function sdAgreeHTML() {
   switch (k) {
     case 'go': bt.st = ['claude', 'aims', 'lock'].includes(v) ? v : 'claude'; if (v === 'aims') bt.ai = null; return renderBooth();
     case 'rate': {
-      if (!(+v >= 1 && +v <= 6)) return;
-      order[bt.ai].a.rate = +v; r.g6 = 1;
+      if (!(+v >= 1 && +v <= 7)) return;
+      order[bt.ai].a.rate = +v; r.g6 = 1; r.g7 = 1;
       const nx = order.findIndex((x, j) => j > bt.ai && !Number.isInteger(x.a.rate)), any = order.findIndex(x => !Number.isInteger(x.a.rate));
       if (nx >= 0) bt.ai = nx; else if (any >= 0) bt.ai = any;   // all graded: stay put; “Next →” moves on when you’re ready
       return done();
@@ -5093,7 +5097,7 @@ function hsRows(H) {
   const { ranked } = board(), N = ranked.length;
   const withSt = ranked.map((f, i) => ({ f, i, st: standing(f) }));
   let list;
-  if (hsBoard === 'top') list = withSt.slice(0, 10).map(v => [v.i + 1, v.f, `★ ${STAR(v.i + 1, N).toFixed(1)}`]);
+  if (hsBoard === 'top') list = withSt.slice(0, 10).map(v => [v.i + 1, v.f, `★ ${(starsOf(v.f.score) ?? 0).toFixed(1)}`]);
   if (hsBoard === 'climb') list = withSt.map(v => ({ ...v, m: moveOf(v.st, v.i + 1) })).filter(v => v.m > 0).sort((a, b) => b.m - a.m).slice(0, 10).map((v, k) => [k + 1, v.f, `↑${v.m}`]);
   if (hsBoard === 'calls') list = withSt.map(v => ({ ...v, a: callsWon(v.f.id) })).filter(v => v.a).sort((a, b) => b.a - a.a || a.i - b.i).slice(0, 10).map((v, k) => [k + 1, v.f, `${v.a} won`]);
   if (hsBoard === 'reign') list = withSt.filter(v => v.st.reign).sort((a, b) => b.st.reign - a.st.reign).slice(0, 10).map((v, k) => [k + 1, v.f, span(v.st.reign)]);
@@ -5133,10 +5137,10 @@ function scoreStripHTML(ranked) {
 }
 /* every aim graded on the reel, by tier */
 function aimGradesHTML(ranked) {
-  const n = { 4: [0, 0, 0, 0, 0, 0, 0], 3: [0, 0, 0, 0, 0, 0, 0], 2: [0, 0, 0, 0, 0, 0, 0], 1: [0, 0, 0, 0, 0, 0, 0] };
+  const n = { 4: [0, 0, 0, 0, 0, 0, 0, 0], 3: [0, 0, 0, 0, 0, 0, 0, 0], 2: [0, 0, 0, 0, 0, 0, 0, 0], 1: [0, 0, 0, 0, 0, 0, 0, 0] };
   ranked.forEach(f => { const r = raw(f.id); if (!b2HasAim(r)) return; (Array.isArray(r.aims) ? r.aims : []).forEach(a => { if (a && n[a.central] && b2Rated(a)) n[a.central][a.rate]++; }); });
   const tot = [4, 3, 2, 1].reduce((t, c) => t + n[c].reduce((u, v) => u + v, 0), 0); if (!tot) return '<p class="gr-empty">Shows up once films are on the reel.</p>';
-  const col = ['', '#7a2f25', '#a2452f', '#c0703c', '#b99a55', '#d8b66a', '#ffd98a'], K = [6, 5, 4, 3, 2, 1];
+  const col = ['', '#6b2820', '#8f3a2a', '#b05a34', '#a98b4e', '#c8a95f', '#e2c072', '#fff0b0'], K = [7, 6, 5, 4, 3, 2, 1];
   return `<div class="gr-leg">${K.map(k => `<span><i style="background:${col[k]}"></i>${AIM_WEIGHTS[k - 1]}</span>`).join('')}</div><div class="gr-meters">${[4, 3, 2, 1].map(c => { const row = n[c], t = row.reduce((u, v) => u + v, 0);
     return `<div class="gr-mrow"><span>${CENT_NAMES[c]}</span><span class="gr-meter" style="display:flex;overflow:hidden">${K.map(k => row[k] ? `<i data-tip="${CENT_NAMES[c]}|${AIM_WEIGHTS[k - 1]} · ${row[k]}" style="position:static;display:block;width:${row[k] / Math.max(1, t) * 100}%;background:${col[k]}"></i>` : '').join('')}</span><b>${t}</b></div>`; }).join('')}</div>`;
 }
@@ -5148,14 +5152,14 @@ function renderGame() {
       <p>${cloud.ready ? 'The charts switch on when the first film is admitted.' : 'Warming up…'}</p></div>`;
     return;
   }
-  const ms = db.matches, H = reelHistory(), starOf = new Map(ranked.map((f, i) => [f.id, STAR(i + 1, N)]));
+  const ms = db.matches, H = reelHistory(), starOf = new Map(ranked.map(f => [f.id, starsOf(f.score)]));
   const nLF = db.lostfound.length, seen = n + UNEVALUATED.length + nLF, mM = ms.filter(m => m.ax === 'M').length;
   const met = new Set(ms.map(m => [m.a, m.b].sort().join('|')));
   let pairs = 0, asked = 0;
   ['M'].forEach(ax => LV[ax].forEach(l => { const a = ladderOf(ax, l).filter(id => byId(id)); for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { pairs++; if (met.has([a[i], a[j]].sort().join('|'))) asked++; } }));
   const perShow = []; { let c = 0; H.forEach(h => { c += ms.filter(m => m.place === h.pid).length; perShow.push(c); }); }
   const avgStars = N ? avg([...starOf.values()]) : null;
-  const starTrend = H.map(h => avg(h.order.map((id, i) => STAR(i + 1, h.order.length))));
+  const starTrend = H.map(h => avg(h.order.map(id => starsOf(raw(id)?.score) ?? 0)));
   const tiles = `
     <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">On the reel</span><b class="gr-big">${N}<small>of ${seen} seen</small></b><span class="gr-sub">${QUEUE.length ? `${QUEUE.length} waiting in the queue` : 'nothing in the queue'}${nLF ? ` · ${nLF} in Lost &amp; Found` : ''}</span>${sparkSVG(H.map(h => h.order.length))}</section>
     <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Showdowns</span><b class="gr-big">${mM}</b><span class="gr-sub">the higher score wins</span></section>
@@ -5178,7 +5182,7 @@ function renderGame() {
         + grCard(6, 'How the methods went', 'Every method you graded on the reel, by Claude’s rank.', aimGradesHTML(ranked))
         + grCard(6, 'Arenas', 'Sub-genres on the reel, with their average score.', arenasHTML(ranked))}
       ${grCard(5, 'High scores', 'Record holders, with each film’s path on the reel.', `<div id="hsIn">${hsRows(H)}</div>`, grTabs('hs', HS_BOARDS, hsBoard))}
-      ${grCard(6, 'Stars', N ? `How ${N} film${N === 1 ? '' : 's'} spread across the stars.` : 'Stars come from the reel.', stars)}
+      ${grCard(6, 'Stars', N ? `How ${N} film${N === 1 ? '' : 's'} spread across the stars.` : 'Stars come from each film’s score: half a star per ten points.', stars)}
       ${grCard(6, 'By decade', 'Films on the reel by release decade, with their average stars.', decades)}
       ${grCard(12, 'The Memory Filter', `${nLF ? `${nLF} film${nLF === 1 ? '' : 's'} seen but not rated, by the door that stopped ${nLF === 1 ? 'it' : 'them'}.` : 'Every film so far has made it through all three doors.'}`, lf, '<button class="gr-btn" data-goto="lostfound">Lost &amp; Found</button>')}
     </div>
@@ -5485,7 +5489,7 @@ const PB = {
     ['Aim', 'What the film is trying to accomplish for itself: one aim, specific to this film, its release and its sub-genre. Claude writes it.'],
     ['Methods', 'Four ways the film delivers its intended effects onto the viewer, for their experience, in order to achieve the aim. Claude writes them for this film (never a preset) and ranks them Central, Major, Secondary, Minor by how much the film relies on each. My grade on each is the bridge: did its delivery achieve what it’s going for, in service of the aim?'],
     ['Runtime span', 'How much of the film’s runtime a method spans, from Claude’s scene-by-scene rebuild. It alone sets the method’s weight in the score, so a Minor method can outweigh a Central one when the film leans on it more. Not adjustable: it’s inherent to the film.'],
-    ['Score', 'Out of 100, decimals included. Each method’s grade (Discredits 0, Debilitates 10, Defeats 25, Qualifies 45, Preserves 80, Masters 100), weighted by how much of the runtime it spans. Only Masters on every method reaches 100, and only Discredits on every method reaches 0.'],
+    ['Score', 'Out of 100, decimals included. Each method’s grade (Discredits 0, Debilitates 10, Defeats 20, Qualifies 35, Preserves 50, Secures 65, Masters 100), weighted by how much of the runtime it spans. Only Masters on every method reaches 100, and only Discredits on every method reaches 0.'],
     ['Arena', 'The film’s specific sub-genre. Every film is judged on its own arena, even against a film from a different one.'],
     ['Showdown', 'The higher score wins. Only a tie (the same score to one decimal) comes to me: which does its own arena better.'],
   ],
@@ -5512,14 +5516,15 @@ function renderPlaybill() {
     <p class="pb-note">The sub-genre goes to Claude with the film. In the booth, Claude researches the film itself, writes its aim and methods and breaks it into its scenes.</p>`;
   if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>Claude maps · I grade · the booth scores</small></div>
     ${it('1', 'Send to Claude', 'one trip, one paste each way', 'Claude researches the film and writes its one aim: what it is trying to accomplish for itself, given its release and my sub-genre. It rebuilds the runtime scene by scene and writes four methods, Central to Minor, by which the film delivers its effects to the viewer to achieve that aim, placing each where it is at work. It gives short reasons. It maps; it never grades.')}
-    ${it('2', 'Grade the methods', 'taken as a whole', 'Each method: taken as a whole, what does it do to the aim? Discredits, Debilitates, Defeats, Qualifies, Preserves or Masters. That’s the buffer that bridges the gap between how the film delivers and what it’s trying to accomplish.')}
+    ${it('2', 'Grade the methods', 'taken as a whole', 'Each method: taken as a whole, what does it do to the aim? Discredits, Debilitates, Defeats, Qualifies, Preserves, Secures or Masters. That’s the buffer that bridges the gap between how the film delivers and what it’s trying to accomplish.')}
     ${it('3', 'Score and lock', 'out of 100', 'The booth scores it from my grades, each method weighted by how much of the runtime it spans. I lock the gate: the film goes down to its showdowns, or waits in the queue.')}
     <div class="pb-axis"><span>What a method does to the aim · taken as a whole</span></div>
     ${AIM_WEIGHTS.map((n, j) => it(String(j + 1), n, `${Math.round(B2_VAL[j + 1] * 100)}`, B2_RATE_DEF[j])).join('')}
     <div class="pb-axis"><span>The score</span></div>
     ${it('∑', 'Score', 'out of 100', 'Each method’s grade × its share of the runtime, divided by the total share. Only Masters on every method reaches 100; only Discredits on every method reaches 0. Rounded to one decimal.')}
+    ${it('★', 'Stars', 'from the score', 'Half a star for every ten points: 50 is three stars, 90 and up is five. A film’s stars never move when other films join the reel.')}
     ${it('⏱', 'Runtime span', 'from Claude’s scenes', 'How much of the runtime a method spans. It alone sets the weight, so a Minor can overtake a Central. Inherent to the film, so not adjustable.')}
-    ${it('e.g.', 'An example', '77.8', 'Central spans 30%, Masters · Major 20%, Preserves · Secondary 15%, Defeats · Minor 35%, Preserves. Points 30 + 16 + 3.75 + 28 = 77.75, so 77.8. The Minor spans the most, so it weighs the most.')}`;
+    ${it('e.g.', 'An example', '69.8 · ★★★½', 'Central spans 30%, Secures · Major 20%, Preserves · Secondary 15%, Qualifies · Minor 35%, Masters. Points 19.5 + 10 + 5.25 + 35 = 69.75, so 69.8. The Minor spans the most and Masters the aim, so it lifts the film most.')}`;
   if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>Definitions · in my own words</small></div>
     ${PB.terms.map(term).join('')}
     <div class="pb-axis" style="margin-top:14px"><span>What a method does to the aim · taken as a whole</span></div>
