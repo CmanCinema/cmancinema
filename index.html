@@ -218,7 +218,7 @@ body.idle *,body.idle *::before,body.idle *::after{animation-play-state:paused!i
 .pmq-aim em{display:block;font:700 10px var(--serif);letter-spacing:.2em;text-transform:uppercase;color:rgba(243,230,200,.55);font-style:normal}
 .pmq-aim b{display:block;font:700 16px var(--serif);color:#f6ead0;margin-top:2px}
 .pmq-aim i{position:absolute;left:0;bottom:0;height:3px;background:#e8be6a}
-.pmq-aim.v4 b{color:var(--gold-hi,#f3d48a);text-shadow:0 0 10px rgba(255,210,130,.5)}.pmq-aim.v1 b,.pmq-aim.v2 b{color:rgba(243,230,200,.6)}
+.pmq-aim.v6 b,.pmq-aim.v5 b{color:var(--gold-hi,#f3d48a)}.pmq-aim.v6 b{text-shadow:0 0 10px rgba(255,210,130,.5)}.pmq-aim.v1 b,.pmq-aim.v2 b,.pmq-aim.v3 b{color:rgba(243,230,200,.6)}
 .pmq-hl{margin-top:14px}
 .pmq-hl>.pmq-k{text-align:left}
 .pmq-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -2222,8 +2222,8 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .bp-aims{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin-top:8px}
 .bp-aims span{display:flex;flex-direction:column;padding:5px 8px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(232,190,106,.18);font:600 13.5px var(--body);color:#f3e6c8}
 .bp-aims span em{font:700 9px var(--serif);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,190,106,.7)}
-.bp-aims span.v4{border-color:rgba(232,190,106,.6);background:rgba(232,190,106,.1)}
-.bp-aims span.v1{opacity:.7}
+.bp-aims span.v6,.bp-aims span.v5{border-color:rgba(232,190,106,.6);background:rgba(232,190,106,.1)}
+.bp-aims span.v1,.bp-aims span.v2,.bp-aims span.v3{opacity:.7}
 .bp-count{margin-top:6px;font:italic 500 12.5px var(--body);color:rgba(243,230,200,.55)}
 .bpanel{margin:12px 0 4px;padding:12px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(232,190,106,.3);display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start;text-align:left}
 .bp-map{text-align:center}.bp-map .bx-disc{width:64px;height:64px;margin:0 auto}
@@ -2268,7 +2268,8 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .b2-s{margin:0 0 10px;font:500 16px/1.45 var(--body);color:rgba(243,230,200,.7)}
 .b2-s.sm{font-size:14px}
 .b2-s b{color:var(--gold-hi)}
-.b2-rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.b2-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.b2-frame b{color:#ffd98a;letter-spacing:.1em}
 .b2-rate{text-align:left;padding:12px 14px;border-radius:8px;border:1.5px solid rgba(232,190,106,.35);background:rgba(0,0,0,.25);color:var(--cream);cursor:pointer}
 .b2-rate b{display:block;font:800 13px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
 .b2-rate span{display:block;margin-top:4px;font:500 14px/1.35 var(--body);color:rgba(243,230,200,.75)}
@@ -2638,6 +2639,7 @@ function normalize(d) {
     if (d.workflow && d.workflow.mode === 'reeval') d.workflow.mode = 'rewrite';
   }
   d.matches ||= []; d.wheelLog ||= []; d.archives ||= [];
+  d.films.forEach(f => { if (!f || f.g6 || !Array.isArray(f.aims)) return; f.aims.forEach(a => { if (a && 'rate' in a) delete a.rate; }); f.g6 = 1; });
   if ((d.v || 0) < 3) {
     // The reel became automatic: the score places every review. The hand-decided reel, its matchups and
     // your decisive considerations are archived (shown in the Film Vault), and every review returns to the queue.
@@ -3210,7 +3212,7 @@ const workflowLabel = () => active ? `${active.film.title} is ${active.stage ===
 /* =====================================================================
    LOBBY · the reel, top to bottom
    ===================================================================== */
-const LOBBY_PAGE = 12, VAULT_PAGE = 6;
+const LOBBY_PAGE = 12, VAULT_PAGE = 6, VAULT_SHELVES = 4;   // shelves per page in the Film Vault
 function pagerHTML(page, pages, key) {
   if (pages <= 1) return '';
   const nums = [];
@@ -3343,15 +3345,15 @@ function profBoothHTML(f) {
   const P = b2ScoreParts(r), sc = evaluated(r) ? r.score : P ? P.score : null;
   if (!P && sc == null) return `<div class="pmq empty"><span class="pmq-k">Now showing</span><p>No booth reading yet. Its score appears once it’s been through the booth.</p></div>`;
   const gauge = (v, lab, cls) => `<div class="pmq-g ${cls || ''}"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64 A50 50 0 0 1 110 64" class="trk"/><path d="M10 64 A50 50 0 0 1 110 64" class="val" style="stroke-dasharray:${(157 * Math.max(0, Math.min(100, v || 0)) / 100).toFixed(1)} 157"/></svg><b>${fmtScore(v)}</b><span>${lab}</span></div>`;
-  const VERB = ['Fails', 'Falls short', 'Achieves', 'Triumphs'], rows = P ? P.rows.filter(x => x.set).sort((p, q) => q.a.central - p.a.central) : [];
+  const rows = P ? P.rows.filter(x => x.set).sort((p, q) => q.a.central - p.a.central) : [];
   return `<div class="pmq">
     <div class="pmq-bulbs" aria-hidden="true"></div>
     <div class="pmq-in">
       <span class="pmq-k">Now showing · its score in the showdowns</span>
       ${b2HasAim(r) ? `<p class="pmq-theaim"><b>The aim</b> ${esc(r.aimOne)}</p>` : ''}
       <div class="pmq-row" style="grid-template-columns:minmax(0,220px);justify-content:center"><div class="pmq-main">${gauge(sc, 'Score', 'big')}</div></div>
-      ${rows.length ? `<div class="pmq-aims">${rows.map(x => { const went = x.a.rate > 0 ? VERB[x.a.rate - 1] : x.a.rate === 0 ? 'Doesn’t ring a bell' : '—', T = splitAim(r.aim || ''), txt = x.a.text || (T[x.i] || {}).text || '', why = ((r.mapWhy || {}).aims || [])[x.i] || '';
-        return `<button type="button" class="pmq-aim v${x.a.rate || 0}" data-pmqflip aria-expanded="false" title="Flip to see what was judged"><span class="f"><em>${CENT_NAMES[x.a.central]} · ${Math.round(100 * x.share)}%</em><b>${went}</b></span><span class="bk"><em>${CENT_NAMES[x.a.central]} method · ${went} · spans ${Math.round(100 * x.share)}% of the runtime</em><span class="tx">${esc(txt)}</span>${why ? `<small>Claude: ${esc(why)}</small>` : ''}</span><span class="pmq-turn" aria-hidden="true">↻</span><i style="width:${x.a.rate > 0 ? Math.round(B2_VAL[x.a.rate] * 100) : 0}%"></i></button>`; }).join('')}</div><p class="pmq-hint">Tap a method to flip it and see what was judged.</p>` : ''}
+      ${rows.length ? `<div class="pmq-aims">${rows.map(x => { const went = b2Rated(x.a) ? AIM_WEIGHTS[x.a.rate - 1] : '—', T = splitAim(r.aim || ''), txt = x.a.text || (T[x.i] || {}).text || '', why = ((r.mapWhy || {}).aims || [])[x.i] || '';
+        return `<button type="button" class="pmq-aim v${x.a.rate || 0}" data-pmqflip aria-expanded="false" title="Flip to see what was judged"><span class="f"><em>${CENT_NAMES[x.a.central]} · ${Math.round(100 * x.share)}%</em><b>${went}</b></span><span class="bk"><em>${CENT_NAMES[x.a.central]} method · ${went} · spans ${Math.round(100 * x.share)}% of the runtime</em><span class="tx">${esc(txt)}</span>${why ? `<small>Claude: ${esc(why)}</small>` : ''}</span><span class="pmq-turn" aria-hidden="true">↻</span><i style="width:${b2Rated(x.a) ? Math.round(B2_VAL[x.a.rate] * 100) : 0}%"></i></button>`; }).join('')}</div><p class="pmq-hint">Tap a method to flip it and see what was judged.</p>` : ''}
     </div></div>`;
 }
 function strikeBadge() { return ''; }   // strikes are gone: edit freely
@@ -3410,7 +3412,7 @@ $('#sheet').addEventListener('click', e => {
     return;
   }
   if (e.target.closest('[data-queuego]')) { closeSheet(); return sendToWheel(id); }
-  if (e.target.closest('[data-vaultfilm]')) { closeSheet(); vaultKind = ''; vaultQuery = ''; vaultCan = id; vaultShifts = false; goTo('vault'); return setTimeout(() => { const b = $('#vBench'); if (b) b.scrollIntoView({ block: 'start' }); }, 450); }
+  if (e.target.closest('[data-vaultfilm]')) { closeSheet(); vaultKind = ''; vaultQuery = ''; vaultCan = id; vaultShifts = false; vaultJump = true; goTo('vault'); return setTimeout(() => { const b = $('#vBench'); if (b) b.scrollIntoView({ block: 'start' }); }, 450); }
   if (e.target.closest('[data-watchlast]')) { closeSheet(); return replayShow(VAULT.filter(v => v.film === id).sort((a, b) => b.at - a.at)[0]); }
   const tk = e.target.closest('[data-tk]');
   if (tk) {
@@ -3530,7 +3532,7 @@ function admitPending() {
    ===================================================================== */
 const WEIGHTS = ['Nitpick', 'Gripe', 'Drawback', 'Problem'];
    // the consequences each one carries   // Port A · how I mean a flaw
-const AIM_WEIGHTS = ['Zilch', 'Edge', 'Supporting', 'Core'];                           // Port B · how well the aim worked in a stretch
+const AIM_WEIGHTS = ['Discredits', 'Debilitates', 'Defeats', 'Qualifies', 'Preserves', 'Masters'];   // what a method does to the aim                           // Port B · how well the aim worked in a stretch
 const DEF_DET = ['Petty consequences of this flaw.', 'Minor consequences of this flaw.', 'Major consequences of this flaw.', 'Severe consequences of this flaw.'];
 const BEAT_NAMES = ['Perk', 'Bonus', 'Advantage', 'Asset'];
 const DEF_BEAT = ['A dependable effect: the film delivers it exactly as it’s there to, every time it comes up, and nothing beyond that.', 'A rewarding effect: it’s delivered with more than it needed, a payoff you didn’t need but got.', 'A high-caliber effect: the way it’s delivered becomes part of why it lands; the craft lifts the experience.', 'A profound effect: delivered so extraordinarily it changes your broader sense of what this kind of experience can be, and stays with you beyond the film.'];
@@ -3560,7 +3562,7 @@ const art = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
 /* the two boxes of your view: flaws (what broke through the firewall and bugged me, graded by the consequences of the stretch against the aim's what)
    and effects (positive, graded by the effect of its delivery against the aim's how: could-see to essential) */
 const B2_KIND = { d: { key: 'dets', pre: 'F', names: null, defs: null, one: 'flaw', many: 'flaws', big: 'footprint' }, b: { key: 'beats', pre: 'E', names: null, defs: null, one: 'effect', many: 'effects', big: 'hallmark' } };
-const DEF_AIM = ['Taken as a whole, the delivery fails to achieve what it’s going for.', 'Taken as a whole, the delivery falls short of what it’s going for.', 'Taken as a whole, the delivery achieves what it’s going for.', 'Taken as a whole, the delivery triumphs in what it’s going for.'];
+const DEF_AIM = ['It renders the aim itself unworthy of being attempted: the method makes what the film is going for look like a waste of time.', 'The aim never really has a chance: the method never shows the film could achieve what it set out to.', 'It shows the film could achieve the aim, but the attempt invalidates itself: the method ultimately defeats it.', 'The attempt is sound, but something material that plays out keeps it from achieving the aim.', 'It achieves the aim, with reservations that are immaterial: things you notice that still don’t matter to it.', 'It achieves the aim, free of any reservation.'];
 const WILD_COLOR = '#cfc6b4', WILD_POS = '#9fd18b';
 const CENT_NAMES = { 0: 'Outside the film', 1: 'Minor', 2: 'Secondary', 3: 'Major', 4: 'Central' };   // from Google: how central the aim is to the film
    // by stretch rating, for drawing: stronger rating, stronger fill
@@ -3708,10 +3710,11 @@ function splitAim(t) {
    ===================================================================== */
 /* one scale for the four ratings, from their definitions: landing is the big divide (Edge → Supporting)
    B2_VAL: how much of the aim landed · B2_DMG: how much a flaw there can undermine it = the share that didn't land */
-const B2_VAL = [null, 0, .25, .6, 1];   // fails 0 · falls short 25 · achieves 60 · triumphs 100
-const b2RateName = v => v === 0 ? 'Doesn’t ring a bell' : AIM_WEIGHTS[v - 1] || 'not rated';                 // how much a flaw undermines an aim, by your rating of the aim
+const B2_VAL = [null, 0, .10, .25, .45, .80, 1];   // discredits 0 · debilitates 10 · defeats 25 · qualifies 45 · preserves 80 · masters 100
+const b2Rated = a => !!a && Number.isInteger(a.rate) && a.rate >= 1 && a.rate <= 6;
+const b2RateName = v => AIM_WEIGHTS[v - 1] || 'not graded';                 // how much a flaw undermines an aim, by your rating of the aim
 const B2_RATE_DEF = DEF_AIM;
-const B2_RATE_TEST = ['Fails', 'Falls short', 'Achieves', 'Triumphs'];
+const B2_RATE_TEST = ['Does it make the aim look not worth attempting?', 'Did it ever show it could get there? No.', 'It showed it could, then undid itself?', 'A sound attempt, stopped by something material?', 'Achieves, with only immaterial reservations?', 'Achieves, with no reservation at all?'];
 const B2_STEPS = [['claude', 'Send to Claude'], ['aims', 'Grade the methods'], ['lock', 'Score and lock']];
 
 const b2SKey = r => { const t = String(r.title || '') + '\u0001' + String(r.year || '') + '\u0001' + String(r.aim || ''); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return 'S' + t.length + ':' + h; };
@@ -3748,12 +3751,12 @@ function b2ScoreParts(r) {
   const len = b2Units(r), tot = len.reduce((t, v) => t + v, 0) || 1;
   const rows = b2Live(r).map(({ a, i }) => {
     const share = [...new Set(r.carry[i] || [])].reduce((t, sc) => t + (len[sc] || 0), 0) / tot;
-    const set = Number.isInteger(a.central) && a.central > 0, rated = Number.isInteger(a.rate), counts = set && rated && a.rate > 0 && share > 0;
+    const set = Number.isInteger(a.central) && a.central > 0, rated = b2Rated(a), counts = set && rated && share > 0;
     return { a, i, share, set, rated, counts, w: counts ? share : 0, v: counts ? B2_VAL[a.rate] : null };
   });
   const W = rows.reduce((t, x) => t + x.w, 0);
   rows.forEach(x => { x.pct = W ? x.w / W : 0; x.pts = W && x.counts ? 100 * x.w * x.v / W : 0; });
-  const unset = rows.filter(x => !x.set), unrated = rows.filter(x => x.set && !x.rated), bare = rows.filter(x => x.set && x.rated && x.a.rate > 0 && !(x.share > 0));
+  const unset = rows.filter(x => !x.set), unrated = rows.filter(x => x.set && !x.rated), bare = rows.filter(x => x.set && x.rated && !(x.share > 0));
   const ready = !unset.length && !unrated.length && !bare.length && W > 0;
   return { rows, W, unset, unrated, bare, ready, score: ready ? Math.round(10 * rows.reduce((t, x) => t + x.pts, 0)) / 10 : null };
 }
@@ -3776,7 +3779,7 @@ function renderBooth() {
   if (!open) { $('#boothDark').innerHTML = lockedNotice('The Projection Booth'); return; }
   const r = bxData(), f = active.film; b2FixSlots(r);
   $('#bxHead').innerHTML = `<div class="bx-can" aria-hidden="true"></div>
-    <div class="bx-label"><div class="k">Projection Booth · Reel in hand</div><h2>${esc(f.title)}</h2><div class="fm">${esc(f.year || '')}${f.year ? ' · ' : ''}${active.mode === 'rewrite' ? 'A new stance' : active.mode === 'edit' ? 'Updating its marks' : 'Evaluation'}</div><a class="bx-wiki" href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(`${f.title || ''}${f.year ? ' ' + f.year : ''} film`)}" target="_blank" rel="noopener">The film on Wikipedia ↗</a></div>
+    <div class="bx-label"><div class="k">Projection Booth · Reel in hand</div><h2>${esc(f.title)}</h2><div class="fm">${esc(f.year || '')}${f.year ? ' · ' : ''}${active.mode === 'rewrite' ? 'A new stance' : active.mode === 'edit' ? 'Updating its marks' : 'Evaluation'}</div></div>
     <div class="bx-status"><span class="bx-lamp"><i></i>Lamp lit</span><small>Claude names the aim and maps the methods · grade the methods · the booth scores it</small></div>`;
   const ready = true;
   const st = b2Step(r), L = ready && b2Fresh(r) && b2HasAim(r) ? b2ScoreParts(r) : null;
@@ -3815,10 +3818,10 @@ function b2AimsHTML(r) {
   const { a, i } = order[bt.ai], col = aimColor(r, a), SP = b2ScoreParts(r), row = SP && SP.rows.find(x => x.i === i);
   return `${b2AimBanner(r)}<div class="b2-k">Method ${bt.ai + 1} of ${order.length}${a.central != null ? ` · ${CENT_NAMES[a.central]}` : ''}</div>
     <div class="b2-aim" style="--c:${col}">${esc(a.text)}</div>
-    <p class="b2-q">Taken as a whole, did this method’s delivery achieve what it’s going for, in service of the aim?</p>
+    <p class="b2-q">Taken as a whole, what does this method do to the aim?</p>
+    <p class="b2-s sm b2-frame">How the film delivers its effects (this method) <b>___</b> what the film is trying to accomplish for itself (the aim).</p>
     <p class="b2-s sm">${row ? `It spans <b>${Math.round(100 * row.share)}%</b> of the runtime, by Claude’s scenes, and that alone sets its weight in the score. ` : ''}${CENT_NAMES[a.central] ? `${CENT_NAMES[a.central]} is Claude’s rank of how much the film relies on it.` : ''}</p>
     <div class="b2-rates">${AIM_WEIGHTS.map((n, j) => `<button class="b2-rate ${a.rate === j + 1 ? 'on' : ''}" data-b2="rate" data-v="${j + 1}"><b>${n}</b><span>${B2_RATE_DEF[j]}</span><small class="b2-test">${B2_RATE_TEST[j]}</small></button>`).join('')}</div>
-    <div class="b2-opts"><button class="bx-btn ${a.rate === 0 ? 'on' : ''}" data-b2="rate" data-v="0" title="Leaves this method out of the score: it counts toward nothing">Doesn’t ring a bell · leave it out</button></div>
     ${b2SpreadHTML(active.film.id)}
     <div class="b2-list">${order.map((x, k) => `<button class="b2-pill ${k === bt.ai ? 'here' : ''}" data-b2="aim" data-v="${k}" style="--c:${aimColor(r, x.a)}"><i></i>${esc(aimShort(x.a))}<em>${b2RateName(x.a.rate)}</em></button>`).join('')}</div>
     ${b2PictureHTML(r, null)}
@@ -4098,7 +4101,7 @@ function b2PictureHTML(r, L) {
   const dset = d => d.whole ? null : new Set(d.sents || []);
   const aimRows = live.map(({ a, i }) => {
     const cov = Math.round([...carry[i]].reduce((t, s) => t + (len[s] || 0), 0) / tot * 100), hitBy = dets.filter(d => b2Hits(r, d).includes(i));
-    return `<div class="b2-prow" style="--c:${aimColor(r, a)}"><i></i><b>${esc(aimShort(a))}</b><span>${CENT_NAMES[a.central] || '—'} · ${b2RateName(a.rate)}${a.rate === 0 ? ' · left out' : ''}</span><span>spans ${Math.max(cov, carry[i].size ? 1 : 0)}% of the ${scenesMode ? 'runtime' : 'plot'}</span></div>`;
+    return `<div class="b2-prow" style="--c:${aimColor(r, a)}"><i></i><b>${esc(aimShort(a))}</b><span>${CENT_NAMES[a.central] || '—'} · ${b2RateName(a.rate)}</span><span>spans ${Math.max(cov, carry[i].size ? 1 : 0)}% of the ${scenesMode ? 'runtime' : 'plot'}</span></div>`;
   }).join('');
   const detRows = dets.map(d => { const hits = b2Hits(r, d), k = (d.sents || []).length;
     return `<div class="b2-prow det" style="--c:${dcol(d)}"><i></i><b>${dn(d)}${d.main ? ' ★' : ''} · ${(isB(d) ? BEAT_NAMES : WEIGHTS)[d.w - 1]}</b><span>${esc(trimTo(d.note || '', 90))}</span><span>${d.whole ? 'the whole film' : `${k} ${scenesMode ? 'scene' : 'sentence'}${k === 1 ? '' : 's'}`} · ${hits.length ? 'lands on ' + hits.map(i => esc(aimShort(r.aims[i]))).join(', ') : 'lands on no aim'}</span></div>`; }).join('');
@@ -4145,17 +4148,16 @@ function b2LockHTML(r) {
     if (P.unset.length) notes.push(`Set how central ${list(P.unset)} ${P.unset.length === 1 ? 'is' : 'are'}.`);
     if (P.unrated.length) notes.push(`Grade ${list(P.unrated)}.`);
     if (P.bare.length) notes.push(`Claude gave no scenes for ${list(P.bare)}, so ${P.bare.length === 1 ? 'it spans' : 'they span'} none of the runtime. Send the film to Claude again before locking.`);
-    if (!P.W && !P.unset.length && !P.unrated.length && !P.bare.length) notes.push('Every method is left out (doesn’t ring a bell), so there’s nothing to score. Grade at least one method.');
   }
-  const S = P ? P.score : null, was = raw(active.film.id)?.score, onReel = db.wheel.includes(active.film.id), VERB = ['Fails', 'Falls short', 'Achieves', 'Triumphs'];
+  const S = P ? P.score : null, was = raw(active.film.id)?.score, onReel = db.wheel.includes(active.film.id);
   const rows = P ? P.rows.slice().sort((p, q) => (q.a.central || 0) - (p.a.central || 0)) : [];
   return `${b2AimBanner(r)}<div class="b2-score">
       <div class="b2-sbig"><b>${fmtScore(S)}</b><span>out of 100</span></div>
-      <p class="b2-s sm">Each method’s grade, weighted by how much of this film’s runtime it spans. Only Core on every method reaches 100. In the showdowns, the higher score wins; only an exact tie comes to you.</p>
+      <p class="b2-s sm">Each method’s grade, weighted by how much of this film’s runtime it spans. Only Masters on every method reaches 100; only Discredits on every method reaches 0. In the showdowns, the higher score wins; only an exact tie comes to you.</p>
     </div>
     ${rows.length ? `<div class="b2-srows">${rows.map(x => `<div class="b2-srow ${x.counts ? '' : 'out'}" style="--c:${aimColor(r, x.a)}"><i></i>
       <div class="t"><small>${x.set ? CENT_NAMES[x.a.central] + ' method' : 'Rank not set'}</small><b>${esc(aimShort(x.a))}</b></div>
-      <div class="g">${x.rated ? (x.a.rate > 0 ? `${AIM_WEIGHTS[x.a.rate - 1]} <em>${VERB[x.a.rate - 1]}</em>` : 'Left out') : 'Not graded'}</div>
+      <div class="g">${x.rated ? `${AIM_WEIGHTS[x.a.rate - 1]} <em>${Math.round(100 * B2_VAL[x.a.rate])} of 100</em>` : 'Not graded'}</div>
       <div class="n"><span>spans ${Math.round(100 * x.share)}% of the runtime</span><span>${x.counts ? `${Math.round(100 * x.pct)}% of the score` : 'counts for nothing'}</span></div>
       <div class="p">${x.counts ? `${x.pts.toFixed(1)}<small> of ${(100 * x.pct).toFixed(1)}</small>` : '—'}</div></div>`).join('')}</div>` : ''}
     ${notes.length ? `<div class="bx-notes">${notes.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : ''}
@@ -4168,9 +4170,9 @@ function b2LockHTML(r) {
 /* the largest flaw: the one the footprint is */
 /* how your aim ratings spread across your films: information only */
 function b2SpreadHTML(skipId) {
-  const n = [0, 0, 0, 0, 0]; db.films.forEach(f => { if (f.id === skipId || !Array.isArray(f.aims) || !evaluated(f) || !b2HasAim(f)) return; f.aims.forEach(a => { if (a && Number.isInteger(a.rate) && a.rate >= 1 && a.rate <= 4) n[a.rate]++; }); });
-  const tot = n[1] + n[2] + n[3] + n[4]; if (!tot) return '';
-  return `<p class="b2-spread">Across your scored films: ${[4, 3, 2, 1].map(k => `${n[k]} ${AIM_WEIGHTS[k - 1]}`).join(' · ')}</p>`;
+  const n = [0, 0, 0, 0, 0, 0, 0]; db.films.forEach(f => { if (f.id === skipId || !Array.isArray(f.aims) || !evaluated(f) || !b2HasAim(f)) return; f.aims.forEach(a => { if (b2Rated(a)) n[a.rate]++; }); });
+  const tot = n.reduce((t, v) => t + v, 0); if (!tot) return '';
+  return `<p class="b2-spread">Across your scored films: ${[6, 5, 4, 3, 2, 1].filter(k => n[k]).map(k => `${n[k]} ${AIM_WEIGHTS[k - 1]}`).join(' · ')}</p>`;
 }
 /* =====================================================================
    THE SHOWDOWN LEAN · what each film's aims achieved, by your ratings
@@ -4217,7 +4219,8 @@ function sdAgreeHTML() {
   switch (k) {
     case 'go': bt.st = ['claude', 'aims', 'lock'].includes(v) ? v : 'claude'; if (v === 'aims') bt.ai = null; return renderBooth();
     case 'rate': {
-      order[bt.ai].a.rate = +v;
+      if (!(+v >= 1 && +v <= 6)) return;
+      order[bt.ai].a.rate = +v; r.g6 = 1;
       const nx = order.findIndex((x, j) => j > bt.ai && !Number.isInteger(x.a.rate)), any = order.findIndex(x => !Number.isInteger(x.a.rate));
       if (nx >= 0) bt.ai = nx; else if (any >= 0) bt.ai = any;   // all graded: stay put; “Next →” moves on when you’re ready
       return done();
@@ -4465,10 +4468,10 @@ function showCard(f, o) {
 const duelCard = showCard;
 /* the back of the call card: each aim in full, with its tier, my grade and its share of the runtime */
 function ctaAimsHTML(f) {
-  const r = raw(f.id), P = r && b2ScoreParts(r), T = r ? splitAim(r.aim || '') : [], VERB = ['Fails', 'Falls short', 'Achieves', 'Triumphs'];
+  const r = raw(f.id), P = r && b2ScoreParts(r), T = r ? splitAim(r.aim || '') : [];
   const rows = P ? P.rows.filter(x => x.set).sort((p, q) => q.a.central - p.a.central) : [];
   if (!rows.length || !b2HasAim(r)) return '<p class="none">No aim from the booth yet.</p>';
-  return `<div class="cta-aims"><div class="cta-aim one"><span class="h">The aim</span><p>${esc(r.aimOne)}</p></div>${rows.map(x => `<div class="cta-aim"><span class="h">${CENT_NAMES[x.a.central]} method · ${x.a.rate > 0 ? AIM_WEIGHTS[x.a.rate - 1] + ', ' + VERB[x.a.rate - 1].toLowerCase() : x.a.rate === 0 ? 'left out' : 'not graded'} · spans ${Math.round(100 * x.share)}% of the runtime</span><p>${esc(x.a.text || (T[x.i] || {}).text || '')}</p></div>`).join('')}</div>`;
+  return `<div class="cta-aims"><div class="cta-aim one"><span class="h">The aim</span><p>${esc(r.aimOne)}</p></div>${rows.map(x => `<div class="cta-aim"><span class="h">${CENT_NAMES[x.a.central]} method · ${b2Rated(x.a) ? AIM_WEIGHTS[x.a.rate - 1].toLowerCase() + ' the aim' : 'not graded'} · spans ${Math.round(100 * x.share)}% of the runtime</span><p>${esc(x.a.text || (T[x.i] || {}).text || '')}</p></div>`).join('')}</div>`;
 }
 // the auditorium backdrop: each film's poster fills its half of the page (new film left, opponent right)
 const posterUrl = f => f && f.poster ? String(f.poster) : '';
@@ -4491,10 +4494,10 @@ function boothStats(id) {
 }
 function boothPanelHTML(f) {
   const b = boothStats(f.id), r = raw(f.id); if (!b || !r) return '';
-  const VERB = ['Fails', 'Falls short', 'Achieves', 'Triumphs'], rows = b.P ? b.P.rows.filter(x => x.set).sort((p, q) => q.a.central - p.a.central) : [];
+  const rows = b.P ? b.P.rows.filter(x => x.set).sort((p, q) => q.a.central - p.a.central) : [];
   return `<div class="bpanel"><div class="bp-map bp-score"><b>${fmtScore(b.score)}</b><small>out of 100</small></div><div class="bp-body">
     <div class="bp-k">From the booth</div>
-    ${rows.length ? `<div class="bp-aims">${rows.map(x => `<span class="v${x.a.rate || 0}"><em>${CENT_NAMES[x.a.central]} method · ${Math.round(100 * x.share)}%</em>${x.a.rate > 0 ? VERB[x.a.rate - 1] : x.a.rate === 0 ? 'Doesn’t ring a bell' : '—'}</span>`).join('')}</div>` : '<div class="bp-det"><em>No booth reading</em></div>'}
+    ${rows.length ? `<div class="bp-aims">${rows.map(x => `<span class="v${x.a.rate || 0}"><em>${CENT_NAMES[x.a.central]} method · ${Math.round(100 * x.share)}%</em>${b2Rated(x.a) ? AIM_WEIGHTS[x.a.rate - 1] : '—'}</span>`).join('')}</div>` : '<div class="bp-det"><em>No booth reading</em></div>'}
     <div class="bp-count">Each method’s grade, with how much of the runtime it spans</div>
   </div></div>`;
 }
@@ -4520,7 +4523,7 @@ function doubleBillHTML(A, B, o) {
   };
   if (ax) rows += row(ax === 'M' ? 'Its spot' : lineupName(ax, l), spot(A, ax, true), spot(B, ax, true), '', 'ax-x');
   const ba = boothStats(A.id), bb = boothStats(B.id);
-  const AW = ['Fails', 'Falls short', 'Achieves', 'Triumphs'], aimsWent = b => { const as = b && b.r && Array.isArray(b.r.aims) ? b.r.aims.filter(a => a && a.central !== 0 && Number.isInteger(a.central)).sort((p, q) => q.central - p.central) : []; return as.length ? `<small>${as.map(a => a.rate === 0 ? '–' : AW[a.rate - 1] || '?').join(' · ')}</small>` : '—'; };
+  const AW = AIM_WEIGHTS, aimsWent = b => { const as = b && b.r && Array.isArray(b.r.aims) ? b.r.aims.filter(a => a && a.central !== 0 && Number.isInteger(a.central)).sort((p, q) => q.central - p.central) : []; return as.length ? `<small>${as.map(a => AW[a.rate - 1] || '?').join(' · ')}</small>` : '—'; };
   const cent = b => { const x = b && b.P && b.P.rows.find(y => y.a.central === 4); return x ? `${Math.round(100 * x.share)}%` : '—'; };
   const sl = ax === 'M' ? sdLean(A, B) : null, sv = x => x ? fmtScore(x.std) : '—';
   rows += row('Arena', esc(A.genre || '—'), esc(B.genre || '—'), '')
@@ -4833,7 +4836,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#results [data-marathon]')) { if (SHOW) clearTimeout(SHOW.timer); SHOW = null; $('#results').classList.remove('show'); return spinAll(); }
   const b = e.target.closest('#results [data-goto]'); if (!b) return;
   if (b.dataset.goto === 'lobby' && justPlaced) lobbyShowFilm(justPlaced);
-  if (b.dataset.goto === 'vault' && SHOW) { vaultCan = SHOW.film; vaultQuery = ''; vaultKind = ''; setTimeout(() => { const v = $('#vBench'); if (v) v.scrollIntoView({ block: 'start' }); }, 450); }
+  if (b.dataset.goto === 'vault' && SHOW) { vaultCan = SHOW.film; vaultQuery = ''; vaultKind = ''; vaultJump = true; setTimeout(() => { const v = $('#vBench'); if (v) v.scrollIntoView({ block: 'start' }); }, 450); }
   if (SHOW) clearTimeout(SHOW.timer); SHOW = null;
 }, true);
 document.querySelectorAll('#stub [data-go]').forEach(b => b.addEventListener('click', () => { if (current === 'auditorium' && b.dataset.go !== 'auditorium' && SHOW) { clearTimeout(SHOW.timer); SHOW = null; } }, true));
@@ -4965,7 +4968,7 @@ function renderVault() {
     </div>
     <div id="vgrid"></div><div id="vold"></div>`;
   renderVaultGrid();
-  $('#vSearch').addEventListener('input', e => { vaultQuery = e.target.value; renderVaultGrid(); });
+  $('#vSearch').addEventListener('input', e => { vaultQuery = e.target.value; vaultPage = 1; renderVaultGrid(); });
 }
 function renderVaultGrid() {
   const q = vaultQuery.trim().toLowerCase();
@@ -4984,18 +4987,25 @@ function renderVaultGrid() {
     list.sort((a, b) => (a.f.pos ?? 1e9) - (b.f.pos ?? 1e9) || a.f.title.localeCompare(b.f.title));
     groups = [{ tag: '', cs: list }];
   }
-  let shelfNo = 0, html = '';
+  let shelfNo = 0; const shelves = [];
   groups.forEach(g => {
     for (let i = 0; i < g.cs.length; i += per) {
       const row = g.cs.slice(i, i + per); shelfNo++;
       const ws = row.filter(c => c.f.pos != null).map(c => c.f.pos + 1);
       const tag = g.tag ? `${g.tag}${g.cs.length > per ? ` · ${i / per + 1}` : ''}` : `SHELF ${shelfNo}${ws.length ? ` · REEL #${Math.min(...ws)}–${Math.max(...ws)}` : ''}`;
-      html += `<div class="bay"><span class="tag">${tag}</span><div class="cans" style="--per:${per}">${row.map(canHTML).join('')}</div><div class="shelf"></div></div>`;
       const open = row.find(c => c.f.id === vaultCan);
-      if (open) html += benchHTML(open);
+      shelves.push({ open: !!open, html: `<div class="bay"><span class="tag">${tag}</span><div class="cans" style="--per:${per}">${row.map(canHTML).join('')}</div><div class="shelf"></div></div>${open ? benchHTML(open) : ''}` });
     }
   });
-  $('#vgrid').innerHTML = list.length ? `<div class="rack">${html}</div>`
+  // pages of shelves, so the rack doesn't run on endlessly; an open can's page wins
+  const pages = Math.max(1, Math.ceil(shelves.length / VAULT_SHELVES)), oi = shelves.findIndex(x => x.open);
+  if (vaultJump && oi >= 0) vaultPage = Math.floor(oi / VAULT_SHELVES) + 1;
+  vaultJump = false;
+  vaultPage = Math.min(Math.max(1, vaultPage), pages);
+  const from = (vaultPage - 1) * VAULT_SHELVES, onPage = shelves.slice(from, from + VAULT_SHELVES);
+  const html = onPage.map(x => x.html).join('');
+  const pager = pages > 1 ? pagerHTML(vaultPage, pages, 'vp') + `<p class="pager-note">Shelves ${from + 1}–${from + onPage.length} of ${shelves.length}</p>` : '';
+  $('#vgrid').innerHTML = list.length ? `<div class="rack">${html}</div>${pager}`
     : `<p class="vempty">${VAULT.length || db.wheel.length ? 'No can in the catalogue matches.' : 'The vault is empty. Send a film to the reel and its can is shelved here.'}</p>`;
   const cnt = $('#vCount'); if (cnt) cnt.textContent = `${list.length} CAN${list.length === 1 ? '' : 'S'}`;
   const old = oldConsiderations();
@@ -5003,15 +5013,16 @@ function renderVaultGrid() {
     ${old.map(o => `<div class="ventry"><b>${esc(titleOf(o.film))}${o.opp ? ` · beat ${esc(titleOf(o.opp))}` : ''}</b><span>${vDate(o.at)}</span><p>${esc(o.note)}</p></div>`).join('')}</details>` : '';
   vaultPerNow = per;
 }
-let vaultPerNow = 0;
+let vaultPerNow = 0, vaultJump = false;
 addEventListener('resize', () => { if (current === 'vault' && vaultPerShelf() !== vaultPerNow) renderVaultGrid(); });
 function openCan(id, scroll) {
-  vaultCan = vaultCan === id && !scroll ? '' : id; vaultShifts = false; renderVaultGrid();
+  vaultCan = vaultCan === id && !scroll ? '' : id; vaultShifts = false; if (scroll) vaultJump = true; renderVaultGrid();
   const b = $('#vBench'); if (b && vaultCan) setTimeout(() => b.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }), scroll ? 120 : 30);
 }
 $('#vault').addEventListener('click', e => {
-  const t = e.target.closest('[data-vtab]'); if (t) { vaultTab = t.dataset.vtab; return renderVault(); }
-  const k = e.target.closest('[data-vk]'); if (k) { vaultKind = k.dataset.vk; document.querySelectorAll('#vaultIn .vchip').forEach(c => c.classList.toggle('on', c === k)); return renderVaultGrid(); }
+  const vp = e.target.closest('[data-vp]'); if (vp) { if (vp.disabled) return; vaultPage = +vp.dataset.vp; vaultCan = ''; renderVaultGrid(); return $('#vgrid').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+  const t = e.target.closest('[data-vtab]'); if (t) { vaultTab = t.dataset.vtab; vaultPage = 1; return renderVault(); }
+  const k = e.target.closest('[data-vk]'); if (k) { vaultKind = k.dataset.vk; vaultPage = 1; document.querySelectorAll('#vaultIn .vchip').forEach(c => c.classList.toggle('on', c === k)); return renderVaultGrid(); }
   if (e.target.closest('[data-vshifts]')) { vaultShifts = !vaultShifts; return renderVaultGrid(); }
   const w = e.target.closest('[data-watch]'); if (w) return replayShow(VAULT.find(v => v.id === w.dataset.watch));
   const b = e.target.closest('[data-film]'); if (b && b.dataset.film) return openProfile(b.dataset.film);
@@ -5122,12 +5133,12 @@ function scoreStripHTML(ranked) {
 }
 /* every aim graded on the reel, by tier */
 function aimGradesHTML(ranked) {
-  const n = { 4: [0, 0, 0, 0, 0], 3: [0, 0, 0, 0, 0], 2: [0, 0, 0, 0, 0], 1: [0, 0, 0, 0, 0] };
-  ranked.forEach(f => { const r = raw(f.id); (r && Array.isArray(r.aims) ? r.aims : []).forEach(a => { if (a && n[a.central] && Number.isInteger(a.rate) && a.rate >= 1 && a.rate <= 4) n[a.central][a.rate]++; }); });
+  const n = { 4: [0, 0, 0, 0, 0, 0, 0], 3: [0, 0, 0, 0, 0, 0, 0], 2: [0, 0, 0, 0, 0, 0, 0], 1: [0, 0, 0, 0, 0, 0, 0] };
+  ranked.forEach(f => { const r = raw(f.id); if (!b2HasAim(r)) return; (Array.isArray(r.aims) ? r.aims : []).forEach(a => { if (a && n[a.central] && b2Rated(a)) n[a.central][a.rate]++; }); });
   const tot = [4, 3, 2, 1].reduce((t, c) => t + n[c].reduce((u, v) => u + v, 0), 0); if (!tot) return '<p class="gr-empty">Shows up once films are on the reel.</p>';
-  const col = ['', GR.claim, GR.place, GR.seam, GR.case];
-  return `<div class="gr-leg">${[4, 3, 2, 1].map(k => `<span><i style="background:${col[k]}"></i>${AIM_WEIGHTS[k - 1]}</span>`).join('')}</div><div class="gr-meters">${[4, 3, 2, 1].map(c => { const row = n[c], t = row.reduce((u, v) => u + v, 0);
-    return `<div class="gr-mrow"><span>${CENT_NAMES[c]}</span><span class="gr-meter" style="display:flex;overflow:hidden">${[4, 3, 2, 1].map(k => row[k] ? `<i data-tip="${CENT_NAMES[c]}|${AIM_WEIGHTS[k - 1]} · ${row[k]}" style="position:static;display:block;width:${row[k] / Math.max(1, t) * 100}%;background:${col[k]}"></i>` : '').join('')}</span><b>${t}</b></div>`; }).join('')}</div>`;
+  const col = ['', '#7a2f25', '#a2452f', '#c0703c', '#b99a55', '#d8b66a', '#ffd98a'], K = [6, 5, 4, 3, 2, 1];
+  return `<div class="gr-leg">${K.map(k => `<span><i style="background:${col[k]}"></i>${AIM_WEIGHTS[k - 1]}</span>`).join('')}</div><div class="gr-meters">${[4, 3, 2, 1].map(c => { const row = n[c], t = row.reduce((u, v) => u + v, 0);
+    return `<div class="gr-mrow"><span>${CENT_NAMES[c]}</span><span class="gr-meter" style="display:flex;overflow:hidden">${K.map(k => row[k] ? `<i data-tip="${CENT_NAMES[c]}|${AIM_WEIGHTS[k - 1]} · ${row[k]}" style="position:static;display:block;width:${row[k] / Math.max(1, t) * 100}%;background:${col[k]}"></i>` : '').join('')}</span><b>${t}</b></div>`; }).join('')}</div>`;
 }
 function renderGame() {
   const { ranked } = board(), all = COLL, n = all.length, N = ranked.length;
@@ -5474,7 +5485,7 @@ const PB = {
     ['Aim', 'What the film is trying to accomplish for itself: one aim, specific to this film, its release and its sub-genre. Claude writes it.'],
     ['Methods', 'Four ways the film delivers its intended effects onto the viewer, for their experience, in order to achieve the aim. Claude writes them for this film (never a preset) and ranks them Central, Major, Secondary, Minor by how much the film relies on each. My grade on each is the bridge: did its delivery achieve what it’s going for, in service of the aim?'],
     ['Runtime span', 'How much of the film’s runtime a method spans, from Claude’s scene-by-scene rebuild. It alone sets the method’s weight in the score, so a Minor method can outweigh a Central one when the film leans on it more. Not adjustable: it’s inherent to the film.'],
-    ['Score', 'Out of 100, decimals included. Each method’s grade (Zilch 0, Edge 25, Supporting 60, Core 100), weighted by how much of the runtime it spans. Only Core on every method reaches 100.'],
+    ['Score', 'Out of 100, decimals included. Each method’s grade (Discredits 0, Debilitates 10, Defeats 25, Qualifies 45, Preserves 80, Masters 100), weighted by how much of the runtime it spans. Only Masters on every method reaches 100, and only Discredits on every method reaches 0.'],
     ['Arena', 'The film’s specific sub-genre. Every film is judged on its own arena, even against a film from a different one.'],
     ['Showdown', 'The higher score wins. Only a tie (the same score to one decimal) comes to me: which does its own arena better.'],
   ],
@@ -5501,17 +5512,17 @@ function renderPlaybill() {
     <p class="pb-note">The sub-genre goes to Claude with the film. In the booth, Claude researches the film itself, writes its aim and methods and breaks it into its scenes.</p>`;
   if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>Claude maps · I grade · the booth scores</small></div>
     ${it('1', 'Send to Claude', 'one trip, one paste each way', 'Claude researches the film and writes its one aim: what it is trying to accomplish for itself, given its release and my sub-genre. It rebuilds the runtime scene by scene and writes four methods, Central to Minor, by which the film delivers its effects to the viewer to achieve that aim, placing each where it is at work. It gives short reasons. It maps; it never grades.')}
-    ${it('2', 'Grade the methods', 'taken as a whole', 'Each method: did its delivery achieve what it’s going for, in service of the aim? That’s the buffer that bridges the gap between how the film delivers and what it’s trying to accomplish.')}
+    ${it('2', 'Grade the methods', 'taken as a whole', 'Each method: taken as a whole, what does it do to the aim? Discredits, Debilitates, Defeats, Qualifies, Preserves or Masters. That’s the buffer that bridges the gap between how the film delivers and what it’s trying to accomplish.')}
     ${it('3', 'Score and lock', 'out of 100', 'The booth scores it from my grades, each method weighted by how much of the runtime it spans. I lock the gate: the film goes down to its showdowns, or waits in the queue.')}
-    <div class="pb-axis"><span>How a method went · taken as a whole</span></div>
-    ${AIM_WEIGHTS.map((n, j) => it(String(j + 1), n, `${Math.round(B2_VAL[j + 1] * 100)}`, B2_RATE_DEF[j])).join('')}${it('–', 'Doesn’t ring a bell', '', 'I don’t remember it. The method is left out and counts toward nothing.')}
+    <div class="pb-axis"><span>What a method does to the aim · taken as a whole</span></div>
+    ${AIM_WEIGHTS.map((n, j) => it(String(j + 1), n, `${Math.round(B2_VAL[j + 1] * 100)}`, B2_RATE_DEF[j])).join('')}
     <div class="pb-axis"><span>The score</span></div>
-    ${it('∑', 'Score', 'out of 100', 'Each method’s grade × its share of the runtime, divided by the total share. Only Core on every method reaches 100. Rounded to one decimal.')}
+    ${it('∑', 'Score', 'out of 100', 'Each method’s grade × its share of the runtime, divided by the total share. Only Masters on every method reaches 100; only Discredits on every method reaches 0. Rounded to one decimal.')}
     ${it('⏱', 'Runtime span', 'from Claude’s scenes', 'How much of the runtime a method spans. It alone sets the weight, so a Minor can overtake a Central. Inherent to the film, so not adjustable.')}
-    ${it('e.g.', 'An example', '66.8', 'Central spans 30%, Core · Major 20%, Supporting · Secondary 15%, Edge · Minor 35%, Supporting. Points 30 + 12 + 3.75 + 21 = 66.75, so 66.8. The Minor spans the most, so it weighs the most.')}`;
+    ${it('e.g.', 'An example', '77.8', 'Central spans 30%, Masters · Major 20%, Preserves · Secondary 15%, Defeats · Minor 35%, Preserves. Points 30 + 16 + 3.75 + 28 = 77.75, so 77.8. The Minor spans the most, so it weighs the most.')}`;
   if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>Definitions · in my own words</small></div>
     ${PB.terms.map(term).join('')}
-    <div class="pb-axis" style="margin-top:14px"><span>How a method went · taken as a whole</span></div>
+    <div class="pb-axis" style="margin-top:14px"><span>What a method does to the aim · taken as a whole</span></div>
     ${AIM_WEIGHTS.map((n, j) => term([n, DEF_AIM[j]])).join('')}
     <div class="pb-axis" style="margin-top:14px"><span>A method’s rank · from Claude</span></div>
     ${term(['Central · Major · Secondary · Minor', 'How much the film relies on the method to achieve the aim, as Claude ranks it. The rank doesn’t weigh in the score: the runtime span does.'])}
