@@ -218,7 +218,7 @@ body.idle *,body.idle *::before,body.idle *::after{animation-play-state:paused!i
 .pmq-aim em{display:block;font:700 10px var(--serif);letter-spacing:.2em;text-transform:uppercase;color:rgba(243,230,200,.55);font-style:normal}
 .pmq-aim b{display:block;font:700 16px var(--serif);color:#f6ead0;margin-top:2px}
 .pmq-aim i{position:absolute;left:0;bottom:0;height:3px;background:#e8be6a}
-.pmq-aim.v7 b,.pmq-aim.v6 b,.pmq-aim.v5 b{color:var(--gold-hi,#f3d48a)}.pmq-aim.v7 b{text-shadow:0 0 10px rgba(255,210,130,.5)}.pmq-aim.v1 b,.pmq-aim.v2 b,.pmq-aim.v3 b{color:rgba(243,230,200,.6)}
+.pmq-aim.v5 b,.pmq-aim.v4 b{color:var(--gold-hi,#f3d48a)}.pmq-aim.v5 b{text-shadow:0 0 10px rgba(255,210,130,.5)}.pmq-aim.v1 b,.pmq-aim.v2 b{color:rgba(243,230,200,.6)}
 .pmq-hl{margin-top:14px}
 .pmq-hl>.pmq-k{text-align:left}
 .pmq-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -2239,8 +2239,8 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .bp-aims{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin-top:8px}
 .bp-aims span{display:flex;flex-direction:column;padding:5px 8px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(232,190,106,.18);font:600 13.5px var(--body);color:#f3e6c8}
 .bp-aims span em{font:700 9px var(--serif);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:rgba(232,190,106,.7)}
-.bp-aims span.v7,.bp-aims span.v6,.bp-aims span.v5{border-color:rgba(232,190,106,.6);background:rgba(232,190,106,.1)}
-.bp-aims span.v1,.bp-aims span.v2,.bp-aims span.v3{opacity:.7}
+.bp-aims span.v5,.bp-aims span.v4{border-color:rgba(232,190,106,.6);background:rgba(232,190,106,.1)}
+.bp-aims span.v1,.bp-aims span.v2{opacity:.7}
 .bp-count{margin-top:6px;font:italic 500 12.5px var(--body);color:rgba(243,230,200,.55)}
 .bpanel{margin:12px 0 4px;padding:12px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(232,190,106,.3);display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start;text-align:left}
 .bp-map{text-align:center}.bp-map .bx-disc{width:64px;height:64px;margin:0 auto}
@@ -2285,8 +2285,8 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .b2-s{margin:0 0 10px;font:500 16px/1.45 var(--body);color:rgba(243,230,200,.7)}
 .b2-s.sm{font-size:14px}
 .b2-s b{color:var(--gold-hi)}
-.b2-rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
-.b2-rate:nth-child(5){grid-column:1}
+.b2-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.b2-rate:nth-child(4){grid-column:1}
 .b2-frame b{color:#ffd98a;letter-spacing:.1em}
 .b2-rate{text-align:left;padding:12px 14px;border-radius:8px;border:1.5px solid rgba(232,190,106,.35);background:rgba(0,0,0,.25);color:var(--cream);cursor:pointer}
 .b2-rate b{display:block;font:800 13px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
@@ -2660,9 +2660,11 @@ function normalize(d) {
     if (d.workflow && d.workflow.mode === 'reeval') d.workflow.mode = 'rewrite';
   }
   d.matches ||= []; d.wheelLog ||= []; d.archives ||= [];
-  d.films.forEach(f => { if (!f || f.g6 || !Array.isArray(f.aims)) return; f.aims.forEach(a => { if (a && 'rate' in a) delete a.rate; }); f.g6 = 1; f.g7 = 1; });
+  d.films.forEach(f => { if (!f || f.g6 || !Array.isArray(f.aims)) return; f.aims.forEach(a => { if (a && 'rate' in a) delete a.rate; }); f.g6 = 1; f.g7 = 1; f.g5 = 1; });
   // Secures joined between Preserves and Masters: a six-step Masters (6) becomes 7
   d.films.forEach(f => { if (!f || f.g7 || !Array.isArray(f.aims)) return; f.aims.forEach(a => { if (a && a.rate === 6) a.rate = 7; }); f.g7 = 1; });
+  // five grades: Discredits, Debilitates, Qualifies (was Compromises), Preserves, Conquers; Defeats and Secures have no match, so those methods wait to be graded again
+  d.films.forEach(f => { if (!f || f.g5 || !Array.isArray(f.aims)) return; const M = { 1: 1, 2: 2, 4: 3, 5: 4, 7: 5 }; f.aims.forEach(a => { if (a && 'rate' in a) { if (M[a.rate]) a.rate = M[a.rate]; else delete a.rate; } }); f.g5 = 1; });
   if ((d.v || 0) < 3) {
     // The reel became automatic: the score places every review. The hand-decided reel, its matchups and
     // your decisive considerations are archived (shown in the Film Vault), and every review returns to the queue.
@@ -3555,7 +3557,7 @@ function admitPending() {
    ===================================================================== */
 const WEIGHTS = ['Nitpick', 'Gripe', 'Drawback', 'Problem'];
    // the consequences each one carries   // Port A · how I mean a flaw
-const AIM_WEIGHTS = ['Discredits', 'Debilitates', 'Defeats', 'Compromises', 'Preserves', 'Secures', 'Conquers'];   // what a method does to the aim                           // Port B · how well the aim worked in a stretch
+const AIM_WEIGHTS = ['Discredits', 'Debilitates', 'Qualifies', 'Preserves', 'Conquers'];   // what a method does to the aim                           // Port B · how well the aim worked in a stretch
 const DEF_DET = ['Petty consequences of this flaw.', 'Minor consequences of this flaw.', 'Major consequences of this flaw.', 'Severe consequences of this flaw.'];
 const BEAT_NAMES = ['Perk', 'Bonus', 'Advantage', 'Asset'];
 const DEF_BEAT = ['A dependable effect: the film delivers it exactly as it’s there to, every time it comes up, and nothing beyond that.', 'A rewarding effect: it’s delivered with more than it needed, a payoff you didn’t need but got.', 'A high-caliber effect: the way it’s delivered becomes part of why it lands; the craft lifts the experience.', 'A profound effect: delivered so extraordinarily it changes your broader sense of what this kind of experience can be, and stays with you beyond the film.'];
@@ -3585,7 +3587,7 @@ const art = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
 /* the two boxes of your view: flaws (what broke through the firewall and bugged me, graded by the consequences of the stretch against the aim's what)
    and effects (positive, graded by the effect of its delivery against the aim's how: could-see to essential) */
 const B2_KIND = { d: { key: 'dets', pre: 'F', names: null, defs: null, one: 'flaw', many: 'flaws', big: 'footprint' }, b: { key: 'beats', pre: 'E', names: null, defs: null, one: 'effect', many: 'effects', big: 'hallmark' } };
-const DEF_AIM = ['…because the method’s own proposal is unworthy for having been attempted in the first place.', '…because the method makes it so that its parts of the aim are fundamentally incapable of being achieved.', '…because the method’s attempt ultimately invalidates itself, even though it showed it could achieve parts.', '…because the method doesn’t achieve its parts due to something material, not the attempt itself.', '…because the method achieves its parts in the wake of immaterial factors.', '…because the method achieves its parts with no reservation.', '…because the method triumphs over all its parts.'];
+const DEF_AIM = ['The proposal of the method is unworthy of actually attempting given its contribution (lack thereof) to the core aim.', 'The attempt of the method was proven to be defective in its contribution to the core aim.', 'Material reasons surrounding the method prevent it from accomplishing its contribution to the core aim.', 'Immaterial reasons surrounding the method refrain me from saying it triumphs in its contribution to the core aim.', 'The method is the reason why the core aim is mastered.'];
 const WILD_COLOR = '#cfc6b4', WILD_POS = '#9fd18b';
 const CENT_NAMES = { 0: 'Outside the film', 1: 'Minor', 2: 'Secondary', 3: 'Major', 4: 'Central' };   // from Google: how central the aim is to the film
    // by stretch rating, for drawing: stronger rating, stronger fill
@@ -3733,11 +3735,11 @@ function splitAim(t) {
    ===================================================================== */
 /* one scale for the four ratings, from their definitions: landing is the big divide (Edge → Supporting)
    B2_VAL: how much of the aim landed · B2_DMG: how much a flaw there can undermine it = the share that didn't land */
-const B2_VAL = [null, 0, .10, .20, .35, .50, .65, 1];   // discredits 0 · debilitates 10 · defeats 20 · qualifies 35 · preserves 50 · secures 65 · masters 100: centered on 50, with Masters far above the rest
-const b2Rated = a => !!a && Number.isInteger(a.rate) && a.rate >= 1 && a.rate <= 7;
+const B2_VAL = [null, 0, .15, .35, .60, 1];   // discredits 0 · debilitates 15 · qualifies 35 · preserves 60 · conquers 100: Conquers far above the rest
+const b2Rated = a => !!a && Number.isInteger(a.rate) && a.rate >= 1 && a.rate <= 5;
 const b2RateName = v => AIM_WEIGHTS[v - 1] || 'not graded';                 // how much a flaw undermines an aim, by your rating of the aim
 const B2_RATE_DEF = DEF_AIM;
-const B2_RATE_TEST = ['Was the method’s proposal unworthy of being attempted?', 'Are its parts fundamentally incapable of being achieved?', 'It showed it could achieve parts, then invalidated itself?', 'Something material (significant enough to influence) keeps it from achieving its parts?', 'Something relevant applies, but it isn’t significant enough to influence?', 'Nothing applicable at all?', 'Triumphs over all its parts?'];
+const B2_RATE_TEST = [];   // no extra test lines: the definitions are the user's own words
 const B2_STEPS = [['claude', 'Send to Claude'], ['aims', 'Grade the methods'], ['lock', 'Score and lock']];
 
 const b2SKey = r => { const t = String(r.title || '') + '\u0001' + String(r.year || '') + '\u0001' + String(r.aim || ''); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return 'S' + t.length + ':' + h; };
@@ -3844,7 +3846,7 @@ function b2AimsHTML(r) {
     <p class="b2-q">Taken as a whole, what does this method do to the core aim?</p>
     <p class="b2-s sm b2-frame">This ${a.central != null ? CENT_NAMES[a.central].toLowerCase() + ' ' : ''}method, and how it delivers its intended experiential effects for the viewer, <b>___</b> the core aim of the film…</p>
     <p class="b2-s sm">${row ? `It spans <b>${Math.round(100 * row.share)}%</b> of the runtime, by Claude’s scenes, and that alone sets its weight in the score. ` : ''}${CENT_NAMES[a.central] ? `${CENT_NAMES[a.central]} is Claude’s rank of how much the film relies on it; it is graded only for its own parts of the core aim.` : ''}</p>
-    <div class="b2-rates">${AIM_WEIGHTS.map((n, j) => `<button class="b2-rate ${a.rate === j + 1 ? 'on' : ''}" data-b2="rate" data-v="${j + 1}"><b>${n}</b><span>${B2_RATE_DEF[j]}</span><small class="b2-test">${B2_RATE_TEST[j]}</small></button>`).join('')}</div>
+    <div class="b2-rates">${AIM_WEIGHTS.map((n, j) => `<button class="b2-rate ${a.rate === j + 1 ? 'on' : ''}" data-b2="rate" data-v="${j + 1}"><b>${n}</b><span>${B2_RATE_DEF[j]}</span>${B2_RATE_TEST[j] ? `<small class="b2-test">${B2_RATE_TEST[j]}</small>` : ''}</button>`).join('')}</div>
     ${b2SpreadHTML(active.film.id)}
     <div class="b2-list">${order.map((x, k) => `<button class="b2-pill ${k === bt.ai ? 'here' : ''}" data-b2="aim" data-v="${k}" style="--c:${aimColor(r, x.a)}"><i></i>${esc(aimShort(x.a))}<em>${b2RateName(x.a.rate)}</em></button>`).join('')}</div>
     ${b2PictureHTML(r, null)}
@@ -4195,7 +4197,7 @@ function b2LockHTML(r) {
 function b2SpreadHTML(skipId) {
   const n = [0, 0, 0, 0, 0, 0, 0, 0]; db.films.forEach(f => { if (f.id === skipId || !Array.isArray(f.aims) || !evaluated(f) || !b2HasAim(f)) return; f.aims.forEach(a => { if (b2Rated(a)) n[a.rate]++; }); });
   const tot = n.reduce((t, v) => t + v, 0); if (!tot) return '';
-  return `<p class="b2-spread">Across your scored films: ${[7, 6, 5, 4, 3, 2, 1].filter(k => n[k]).map(k => `${n[k]} ${AIM_WEIGHTS[k - 1]}`).join(' · ')}</p>`;
+  return `<p class="b2-spread">Across your scored films: ${[5, 4, 3, 2, 1].filter(k => n[k]).map(k => `${n[k]} ${AIM_WEIGHTS[k - 1]}`).join(' · ')}</p>`;
 }
 /* =====================================================================
    THE SHOWDOWN LEAN · what each film's aims achieved, by your ratings
@@ -4242,8 +4244,8 @@ function sdAgreeHTML() {
   switch (k) {
     case 'go': bt.st = ['claude', 'aims', 'lock'].includes(v) ? v : 'claude'; if (v === 'aims') bt.ai = null; return renderBooth();
     case 'rate': {
-      if (!(+v >= 1 && +v <= 7)) return;
-      order[bt.ai].a.rate = +v; r.g6 = 1; r.g7 = 1;
+      if (!(+v >= 1 && +v <= 5)) return;
+      order[bt.ai].a.rate = +v; r.g6 = 1; r.g7 = 1; r.g5 = 1;
       const nx = order.findIndex((x, j) => j > bt.ai && !Number.isInteger(x.a.rate)), any = order.findIndex(x => !Number.isInteger(x.a.rate));
       if (nx >= 0) bt.ai = nx; else if (any >= 0) bt.ai = any;   // all graded: stay put; “Next →” moves on when you’re ready
       return done();
@@ -5159,7 +5161,7 @@ function aimGradesHTML(ranked) {
   const n = { 4: [0, 0, 0, 0, 0, 0, 0, 0], 3: [0, 0, 0, 0, 0, 0, 0, 0], 2: [0, 0, 0, 0, 0, 0, 0, 0], 1: [0, 0, 0, 0, 0, 0, 0, 0] };
   ranked.forEach(f => { const r = raw(f.id); if (!b2HasAim(r)) return; (Array.isArray(r.aims) ? r.aims : []).forEach(a => { if (a && n[a.central] && b2Rated(a)) n[a.central][a.rate]++; }); });
   const tot = [4, 3, 2, 1].reduce((t, c) => t + n[c].reduce((u, v) => u + v, 0), 0); if (!tot) return '<p class="gr-empty">Shows up once films are on the reel.</p>';
-  const col = ['', '#6b2820', '#8f3a2a', '#b05a34', '#a98b4e', '#c8a95f', '#e2c072', '#fff0b0'], K = [7, 6, 5, 4, 3, 2, 1];
+  const col = ['', '#6b2820', '#9a4430', '#b98d4f', '#e2c072', '#fff0b0'], K = [5, 4, 3, 2, 1];
   return `<div class="gr-leg">${K.map(k => `<span><i style="background:${col[k]}"></i>${AIM_WEIGHTS[k - 1]}</span>`).join('')}</div><div class="gr-meters">${[4, 3, 2, 1].map(c => { const row = n[c], t = row.reduce((u, v) => u + v, 0);
     return `<div class="gr-mrow"><span>${CENT_NAMES[c]}</span><span class="gr-meter" style="display:flex;overflow:hidden">${K.map(k => row[k] ? `<i data-tip="${CENT_NAMES[c]}|${AIM_WEIGHTS[k - 1]} · ${row[k]}" style="position:static;display:block;width:${row[k] / Math.max(1, t) * 100}%;background:${col[k]}"></i>` : '').join('')}</span><b>${t}</b></div>`; }).join('')}</div>`;
 }
@@ -5507,10 +5509,10 @@ const PB = {
     ['Current Integrated View', 'My conceptual understanding of the runtime, shaped and molded from the experience(s) I had with the film. Only one view.'],
     ['Core aim', 'What the film is trying to accomplish for itself: one aim, specific to this film and the circumstances of its release (when it came out, and what its sub-genre set out to do for an audience then). Only what it’s trying to accomplish in the movie theater: never a studio, business or franchise goal. Not how it delivers its effects (the methods) and not a plot summary. Claude writes it.'],
     ['Methods', 'Four ways the film delivers its intended experiential effects for the viewer, in order to achieve the core aim. Conceived from the core aim but judged for their standing in the runtime. Claude writes them for this film (never a preset) and ranks them Central, Major, Secondary, Minor by how much the film relies on each. Each is graded only for its own parts of the core aim.'],
-    ['Material', 'Significant enough to influence whether a method achieves its parts of the core aim. A material factor keeps it from achieving them: Compromises.'],
-    ['Relevant', 'Applicable: it applies and I notice it, but it isn’t significant enough to influence anything. The parts are still achieved: Preserves. With nothing applicable at all, it Secures.'],
+    ['Material', 'Significant enough to influence. Material reasons that prevent a method from accomplishing its contribution to the core aim: Qualifies.'],
+    ['Immaterial', 'Relevant and applicable, but not significant enough to influence. Immaterial reasons that keep me from saying a method triumphs: Preserves. With none, the method is the reason the core aim is mastered: Conquers.'],
     ['Runtime span', 'How much of the film’s runtime a method spans, from Claude’s scene-by-scene rebuild. It alone sets the method’s weight in the score, so a Minor method can outweigh a Central one when the film leans on it more. Not adjustable: it’s inherent to the film.'],
-    ['Score', 'Out of 100, decimals included. Each method’s grade (Discredits 0, Debilitates 10, Defeats 20, Compromises 35, Preserves 50, Secures 65, Conquers 100), weighted by how much of the runtime it spans. Only Conquers on every method reaches 100, and only Discredits on every method reaches 0.'],
+    ['Score', 'Out of 100, decimals included. Each method’s grade (Discredits 0, Debilitates 15, Qualifies 35, Preserves 60, Conquers 100), weighted by how much of the runtime it spans. Only Conquers on every method reaches 100, and only Discredits on every method reaches 0.'],
     ['Arena', 'The film’s specific sub-genre. Every film is judged on its own arena, even against a film from a different one.'],
     ['Showdown', 'The higher score wins. Only a tie (the same score to one decimal) comes to me: which does its own arena better.'],
   ],
@@ -5537,7 +5539,7 @@ function renderPlaybill() {
     <p class="pb-note">The sub-genre goes to Claude with the film. In the booth, Claude researches the film itself, writes its aim and methods and breaks it into its scenes.</p>`;
   if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>Claude maps · I grade · the booth scores</small></div>
     ${it('1', 'Send to Claude', 'one trip, one paste each way', 'Claude researches the film and writes its one core aim: what it is trying to accomplish for itself, given its release and my sub-genre. It rebuilds the runtime scene by scene and writes four methods, Central to Minor, by which the film delivers its effects to the viewer to achieve that aim, placing each where it is at work. It gives short reasons. It maps; it never grades.')}
-    ${it('2', 'Grade the methods', 'taken as a whole', 'Each method: taken as a whole, what does it do to the core aim? Discredits, Debilitates, Defeats, Compromises, Preserves, Secures or Conquers. That’s the buffer that bridges the gap between how the film delivers and what it’s trying to accomplish.')}
+    ${it('2', 'Grade the methods', 'taken as a whole', 'Each method: taken as a whole, what does it do to the core aim? Discredits, Debilitates, Qualifies, Preserves or Conquers. That’s the buffer that bridges the gap between how the film delivers and what it’s trying to accomplish.')}
     ${it('3', 'Score and lock', 'out of 100', 'The booth scores it from my grades, each method weighted by how much of the runtime it spans. I lock the gate: the film goes down to its showdowns, or waits in the queue.')}
     <div class="pb-axis"><span>This method ___ the core aim of the film · taken as a whole</span></div>
     ${AIM_WEIGHTS.map((n, j) => it(String(j + 1), n, `${Math.round(B2_VAL[j + 1] * 100)}`, B2_RATE_DEF[j])).join('')}
@@ -5545,7 +5547,7 @@ function renderPlaybill() {
     ${it('∑', 'Score', 'out of 100', 'Each method’s grade × its share of the runtime, divided by the total share. Only Conquers on every method reaches 100; only Discredits on every method reaches 0. Rounded to one decimal.')}
     ${it('★', 'Stars', 'from the score', '0–14 ½ · 15–24 ★ · 25–34 ★½ · 35–44 ★★ · 45–54 ★★½ · 55–64 ★★★ · 65–74 ★★★½ · 75–84 ★★★★ · 85–94 ★★★★½ · 95–100 ★★★★★. A film’s stars never move when other films join the reel.')}
     ${it('⏱', 'Runtime span', 'from Claude’s scenes', 'How much of the runtime a method spans. It alone sets the weight, so a Minor can overtake a Central. Inherent to the film, so not adjustable.')}
-    ${it('e.g.', 'An example', '69.8 · ★★★½', 'Central spans 30%, Secures · Major 20%, Preserves · Secondary 15%, Compromises · Minor 35%, Conquers. Points 19.5 + 10 + 5.25 + 35 = 69.75, so 69.8. The Minor spans the most and conquers its parts, so it lifts the film most.')}`;
+    ${it('e.g.', 'An example', '70.3 · ★★★½', 'Central spans 30%, Preserves · Major 20%, Preserves · Secondary 15%, Qualifies · Minor 35%, Conquers. Points 18 + 12 + 5.25 + 35 = 70.25, so 70.3. The Minor spans the most and conquers, so it lifts the film most.')}`;
   if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>Definitions · in my own words</small></div>
     ${PB.terms.map(term).join('')}
     <div class="pb-axis" style="margin-top:14px"><span>This method ___ the core aim of the film · taken as a whole</span></div>
