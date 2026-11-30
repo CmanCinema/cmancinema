@@ -2631,8 +2631,8 @@ const X_LV = [5, 4, 3, 2, 1, 0], Y_LV = [5, 4, 3, 2, 1];
 const X_VERB = { 5: 'masters', 4: 'preserves', 3: 'compromises', 2: 'defeats', 1: 'debilitates', 0: 'discredits' };
 const X_MORE = l => l >= 4;   // Conquered and Unscathed: more ranks higher · from Compromised down: less ranks higher
 const ck = f => f.X + '/' + f.Y;
-/* stars come from the score: half stars, ten points each (50 → 3 stars, 90+ → 5) */
-const starsOf = sc => typeof sc === 'number' && Number.isFinite(sc) ? Math.min(5, .5 + Math.floor(sc / 10) * .5) : null;
+/* stars come from the score: 0–14 ½ · 15–24 ★ · 25–34 ★½ · … · 85–94 ★★★★½ · 95–100 ★★★★★ */
+const starsOf = sc => typeof sc === 'number' && Number.isFinite(sc) ? (sc < 15 ? .5 : Math.min(5, 1 + Math.floor((sc - 15) / 10) * .5)) : null;
 const starText = v => '★'.repeat(Math.floor(v)) + (v % 1 ? '½' : '');
 /* five star slots, gold for full, half-filled, dim for empty */
 const starsHTML = (v, cls = '') => v == null ? '' : `<span class="srate ${cls}" role="img" aria-label="${v.toFixed(1)} out of 5 stars">${[1, 2, 3, 4, 5].map(k => `<i class="${v >= k ? 'f' : v >= k - .5 ? 'h' : 'e'}">★</i>`).join('')}<b>${v.toFixed(1)}</b></span>`;
@@ -5201,7 +5201,7 @@ function renderGame() {
         + grCard(6, 'How the methods went', 'Every method you graded on the reel, by Claude’s rank.', aimGradesHTML(ranked))
         + grCard(6, 'Arenas', 'Sub-genres on the reel, with their average score.', arenasHTML(ranked))}
       ${grCard(5, 'High scores', 'Record holders, with each film’s path on the reel.', `<div id="hsIn">${hsRows(H)}</div>`, grTabs('hs', HS_BOARDS, hsBoard))}
-      ${grCard(6, 'Stars', N ? `How ${N} film${N === 1 ? '' : 's'} spread across the stars.` : 'Stars come from each film’s score: half a star per ten points.', stars)}
+      ${grCard(6, 'Stars', N ? `How ${N} film${N === 1 ? '' : 's'} spread across the stars.` : 'Stars come from each film’s score (95 and up is five stars).', stars)}
       ${grCard(6, 'By decade', 'Films on the reel by release decade, with their average stars.', decades)}
       ${grCard(12, 'The Memory Filter', `${nLF ? `${nLF} film${nLF === 1 ? '' : 's'} seen but not rated, by the door that stopped ${nLF === 1 ? 'it' : 'them'}.` : 'Every film so far has made it through all three doors.'}`, lf, '<button class="gr-btn" data-goto="lostfound">Lost &amp; Found</button>')}
     </div>
@@ -5543,7 +5543,7 @@ function renderPlaybill() {
     ${AIM_WEIGHTS.map((n, j) => it(String(j + 1), n, `${Math.round(B2_VAL[j + 1] * 100)}`, B2_RATE_DEF[j])).join('')}
     <div class="pb-axis"><span>The score</span></div>
     ${it('∑', 'Score', 'out of 100', 'Each method’s grade × its share of the runtime, divided by the total share. Only Conquers on every method reaches 100; only Discredits on every method reaches 0. Rounded to one decimal.')}
-    ${it('★', 'Stars', 'from the score', 'Half a star for every ten points: 50 is three stars, 90 and up is five. A film’s stars never move when other films join the reel.')}
+    ${it('★', 'Stars', 'from the score', '0–14 ½ · 15–24 ★ · 25–34 ★½ · 35–44 ★★ · 45–54 ★★½ · 55–64 ★★★ · 65–74 ★★★½ · 75–84 ★★★★ · 85–94 ★★★★½ · 95–100 ★★★★★. A film’s stars never move when other films join the reel.')}
     ${it('⏱', 'Runtime span', 'from Claude’s scenes', 'How much of the runtime a method spans. It alone sets the weight, so a Minor can overtake a Central. Inherent to the film, so not adjustable.')}
     ${it('e.g.', 'An example', '69.8 · ★★★½', 'Central spans 30%, Secures · Major 20%, Preserves · Secondary 15%, Compromises · Minor 35%, Conquers. Points 19.5 + 10 + 5.25 + 35 = 69.75, so 69.8. The Minor spans the most and conquers its parts, so it lifts the film most.')}`;
   if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>Definitions · in my own words</small></div>
