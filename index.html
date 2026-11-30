@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CmanCinema</title>
-<meta name="description" content="CmanCinema — four aims, the runtime, a score out of 100, and a showdown that decides.">
+<meta name="description" content="CmanCinema — the sub-genre as its core aim, four methods across the runtime, an open tally, and a showdown that decides.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Special+Elite&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -535,7 +535,7 @@ body.idle *,body.idle *::before,body.idle *::after{animation-play-state:paused!i
 #lSearch{width:min(380px,100%)}
 .btn-gold{padding:12px 20px;border:0;border-radius:4px;background:linear-gradient(var(--gold-hi),var(--gold) 55%,#c99a4a);color:#2a0a10;font:800 13px var(--serif);letter-spacing:.2em;text-transform:uppercase;box-shadow:0 4px 0 #7a5420}
 .btn-line{padding:11px 18px;border-radius:30px;border:1.5px solid var(--gold);background:transparent;color:var(--gold-hi);font:700 12px var(--serif);letter-spacing:.22em;text-transform:uppercase}
-.row{display:grid;grid-template-columns:62px 44px 1fr auto 170px;gap:14px;align-items:center;width:100%;padding:8px 16px 8px 10px;margin-bottom:6px;border:0;border-radius:2px;text-align:left;background:linear-gradient(#f3e6c6,#e3cd9c);color:var(--ink);box-shadow:0 4px 10px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.row{display:grid;grid-template-columns:62px 44px 1fr auto;gap:14px;align-items:center;width:100%;padding:8px 16px 8px 10px;margin-bottom:6px;border:0;border-radius:2px;text-align:left;background:linear-gradient(#f3e6c6,#e3cd9c);color:var(--ink);box-shadow:0 4px 10px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
 .row:hover{transform:translateX(4px);box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .row .rk{font:400 26px var(--deco);color:#7a1a22;text-align:center}
 .row .poster{width:44px}
@@ -2724,12 +2724,12 @@ function normalize(d) {
 let db = normalize(null);
 let COLL = [], VAULT = [], UNEVALUATED = [], QUEUE = [], WSTAT = new Map();
 const raw = id => db.films.find(f => f.id === id);
-const evaluated = f => { if (!f) return false; const m = f.mag ?? f.M; return m === 1 && typeof f.score === 'number' && Number.isFinite(f.score); };   // scored in the booth
+const evaluated = f => { if (!f) return false; const m = f.mag ?? f.M; return m === 1 && (f.sv ?? f.SV) === 3 && typeof f.score === 'number' && Number.isFinite(f.score); };   // scored under the tally   // scored in the booth
 function styleFor(id) { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 6; }
 const genreOf = f => Array.isArray(f.genre) ? f.genre.filter(Boolean).join(' ') : (f.genre || '');
 const aOrAn = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
 const viewOf = f => ({ id: f.id, title: f.title || 'Untitled', year: String(f.year || ''), poster: f.poster || '', style: styleFor(f.id),
-  M: f.mag, score: f.score, arena: f.arena || '', X: f.x, Y: f.y, xEv: f.xEv || '', xNote: f.xNote || '', yEv: f.yEv || '', yNote: f.yNote || '', added: +f.added || 0, genre: genreOf(f), aim: f.aim || '', appeal: f.appeal || '', eng: f.eng || '', pos: null });
+  M: f.mag, SV: f.sv, score: f.score, arena: f.arena || '', X: f.x, Y: f.y, xEv: f.xEv || '', xNote: f.xNote || '', yEv: f.yEv || '', yNote: f.yNote || '', added: +f.added || 0, genre: genreOf(f), aim: f.aim || '', appeal: f.appeal || '', eng: f.eng || '', pos: null });
 const levelLine = f => fmtScore(f.score);
 
 /* ---------- the reel's memory: records, entry, peak, reign — replayed from the log ---------- */
@@ -2784,7 +2784,7 @@ const byId = id => COLL.find(f => f.id === id);
 function board() { return { ranked: db.wheel.map(byId).filter(Boolean), waiting: QUEUE }; }
 function standing(f) {
   const { ranked } = board(), i = ranked.findIndex(v => v.id === f.id);
-  return { overall: i >= 0 ? i + 1 : null, of: ranked.length, stars: i >= 0 ? starsOf(f.score ?? raw(f.id)?.score) : null, ...(WSTAT.get(f.id) || blankStat()) };
+  return { overall: i >= 0 ? i + 1 : null, of: ranked.length, stars: null, ...(WSTAT.get(f.id) || blankStat()) };
 }
 const moveOf = (s, cur) => s.entry == null || cur == null ? 0 : s.entry - cur;
 const moveText = d => d > 0 ? '↑' + d : d < 0 ? '↓' + -d : '—';
@@ -3260,7 +3260,7 @@ function renderLobby() {
       <p>${cloud.ready ? `${N} film${N === 1 ? '' : 's'} on the reel, ranked top down by score${QUEUE.length ? ` · ${QUEUE.length} waiting in the queue` : ''}.` : cloud.failed ? 'The collection could not be reached. Try again in a moment.' : 'Threading the projector…'}</p></div>
     ${banner}
     ${top.length ? `<div class="topbill">${top.map((f, i) => `<button class="frame" data-film="${f.id}"><div class="fr">${posterHTML(f)}</div>
-      <div class="plaque"><b>${i + 1}</b><span>${esc(f.title)}</span><i>${fmtScore(f.score)} · ★ ${(starsOf(f.score) ?? 0).toFixed(1)}</i></div></button>`).join('')}</div>` : ''}
+      <div class="plaque"><b>${i + 1}</b><span>${esc(f.title)}</span><i>${fmtScore(f.score)} points</i></div></button>`).join('')}</div>` : ''}
     <div class="controls">
       <input class="placard" id="lSearch" placeholder="Search the collection…" value="${esc(lobbyQuery)}" autocomplete="off">
       ${canEdit() ? '<button class="btn-gold" data-goto="boxoffice">＋ Admit a film</button>' : ''}
@@ -3280,7 +3280,7 @@ function rowHTML(f, rank, stars) {
   const st = standing(f), mv = moveOf(st, rank);
   return `<div class="row ${f.id === justPlaced ? 'mine' : ''}" data-film="${f.id}" role="button" tabindex="0"><span class="rk">${rank}</span>${posterHTML(f)}
     <span class="t">${esc(f.title)}${strikeBadge(f)}<small><span class="cbadge vd">${fmtScore(f.score)}</span>${f.year ? ' · ' + esc(f.year) : ''}</small>${stars != null ? `<span class="st-m">${starsHTML(stars)}</span>` : ''}${canTicket() ? `<button class="tk-btn" data-ticket="${esc(f.id)}">Buy another ticket</button>` : ''}</span>
-    <span class="gp">${st.n ? `${st.w}–${st.l}` : 'Unmatched'}${mv ? ' · ' + moveText(mv) : ''}${st.form.length ? formHTML(st.form) : ''}</span><span class="st">${starsHTML(stars)}</span></div>`;
+    <span class="gp">${st.n ? `${st.w}–${st.l}` : 'Unmatched'}${mv ? ' · ' + moveText(mv) : ''}${st.form.length ? formHTML(st.form) : ''}</span></div>`;
 }
 document.addEventListener('click', e => {
 });
@@ -3292,7 +3292,7 @@ function renderBill() {
   const pages = Math.max(1, Math.ceil(rows.length / LOBBY_PAGE));
   lobbyPage = Math.min(Math.max(1, lobbyPage), pages);
   const slice = rows.slice((lobbyPage - 1) * LOBBY_PAGE, lobbyPage * LOBBY_PAGE);
-  let h = slice.map(({ f, rank }) => rowHTML(f, rank, starsOf(f.score))).join('');
+  let h = slice.map(({ f, rank }) => rowHTML(f, rank, null)).join('');
   if (!rows.length) h = cloud.ready ? `<p class="ns" style="font:italic 500 19px var(--body)">${N ? 'No films match.' : QUEUE.length ? 'The reel is empty. Send a film from the queue below to start it.' : 'The house is empty. Admit your first film at the box office.'}</p>` : '';
   else h += pagerHTML(lobbyPage, pages, 'lp') + `<p class="pager-note">${slice[0].rank === slice.at(-1).rank ? '#' + slice[0].rank : `#${slice[0].rank}–${slice.at(-1).rank}`} of ${rows.length}${rows.length !== N ? ' matching' : ''}</p>`;
   $('#bill').innerHTML = h;
@@ -3347,7 +3347,7 @@ function openProfile(id, show) {
       </div>
       ${(() => { const sh = shiftsOf(f.id); return sh.length ? `<div class="pinf"><div class="pinf-r">Reel shifts: ${sh.length} · last ${shiftText(sh[sh.length - 1].d, sh[sh.length - 1].cause)}</div></div>` : ''; })()}
       <div class="sub" style="font-size:16px">${st.n ? `${st.n} battle${st.n === 1 ? '' : 's'}` : 'No battles yet'}${st.entry ? ` · entered at #${st.entry}` : ''}${strikeBadge(f)}</div>
-      <div class="pscore"><div class="lab">Score <b>${fmtScore(f.score)}</b> <small>out of 100</small></div>${st.stars != null ? `<div class="pstars">${starsHTML(st.stars, 'lit big')}</div>` : ''}<div class="fc-eq"><span>Its spot <b>${laneText(f)}</b></span>${f.genre ? `<span>Arena <b>${esc(f.genre)}</b></span>` : ''}</div>
+      <div class="pscore"><div class="lab">Tally <b>${fmtScore(f.score)}</b> <small>points</small></div><div class="fc-eq"><span>Its spot <b>${laneText(f)}</b></span>${f.genre ? `<span>Arena <b>${esc(f.genre)}</b></span>` : ''}</div>
         <div class="pform"><span>Form · last five</span>${formHTML(st.form)}${callsOf(id) ? `<span class="pcalls">${callsOf(id)} showdown${callsOf(id) === 1 ? '' : 's'} you’ve answered with this film</span>` : ''}</div></div>
       ${profBoothHTML(f)}
       ${editor ? `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn-line" data-brief>${f.genre ? 'Edit sub-genre' : 'Add sub-genre'}</button><button class="btn-line" data-poster>${f.poster ? 'Change poster' : 'Add poster'}</button></div>` : ''}
@@ -3369,14 +3369,14 @@ function profBoothHTML(f) {
   const r = raw(f.id); if (!r) return '';
   const P = b2ScoreParts(r), sc = evaluated(r) ? r.score : P ? P.score : null;
   if (!P && sc == null) return `<div class="pmq empty"><span class="pmq-k">Now showing</span><p>No booth reading yet. Its score appears once it’s been through the booth.</p></div>`;
-  const gauge = (v, lab, cls) => `<div class="pmq-g ${cls || ''}"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64 A50 50 0 0 1 110 64" class="trk"/><path d="M10 64 A50 50 0 0 1 110 64" class="val" style="stroke-dasharray:${(157 * Math.max(0, Math.min(100, v || 0)) / 100).toFixed(1)} 157"/></svg><b>${fmtScore(v)}</b><span>${lab}</span></div>`;
+  const top = P && P.minutes ? P.minutes * 5 : 0, gauge = (v, lab, cls) => `<div class="pmq-g ${cls || ''}" title="${top ? `${fmtScore(v)} of the ${Math.round(top)} its runtime could earn` : ''}"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64 A50 50 0 0 1 110 64" class="trk"/><path d="M10 64 A50 50 0 0 1 110 64" class="val" style="stroke-dasharray:${(157 * Math.max(0, Math.min(1, top ? (v || 0) / top : 0))).toFixed(1)} 157"/></svg><b>${fmtScore(v)}</b><span>${lab}</span></div>`;
   const rows = P ? P.rows.filter(x => x.set).sort((p, q) => q.a.central - p.a.central) : [];
   return `<div class="pmq">
     <div class="pmq-bulbs" aria-hidden="true"></div>
     <div class="pmq-in">
-      <span class="pmq-k">Now showing · its score in the showdowns</span>
-      ${b2HasAim(r) ? `<p class="pmq-theaim"><b>The core aim</b> ${esc(r.aimOne)}</p>` : ''}
-      <div class="pmq-row" style="grid-template-columns:minmax(0,220px);justify-content:center"><div class="pmq-main">${gauge(sc, 'Score', 'big')}</div></div>
+      <span class="pmq-k">Now showing · its tally in the showdowns</span>
+      ${b2HasAim(r) ? `<p class="pmq-theaim"><b>The core aim</b> ${esc(b2CoreAim(r))}</p>` : ''}
+      <div class="pmq-row" style="grid-template-columns:minmax(0,220px);justify-content:center"><div class="pmq-main">${gauge(sc, 'Tally', 'big')}</div></div>
       ${rows.length ? `<div class="pmq-aims">${rows.map(x => { const went = b2Rated(x.a) ? AIM_WEIGHTS[x.a.rate - 1] : '—', T = splitAim(r.aim || ''), txt = x.a.text || (T[x.i] || {}).text || '', why = ((r.mapWhy || {}).aims || [])[x.i] || '';
         return `<button type="button" class="pmq-aim v${x.a.rate || 0}" data-pmqflip aria-expanded="false" title="Flip to see what was judged"><span class="f"><em>${CENT_NAMES[x.a.central]} · ${Math.round(100 * x.share)}%</em><b>${went}</b></span><span class="bk"><em>${CENT_NAMES[x.a.central]} method · ${went} · spans ${Math.round(100 * x.share)}% of the runtime</em><span class="tx">${esc(txt)}</span>${why ? `<small>Claude: ${esc(why)}</small>` : ''}</span><span class="pmq-turn" aria-hidden="true">↻</span><i style="width:${b2Rated(x.a) ? Math.round(B2_VAL[x.a.rate] * 100) : 0}%"></i></button>`; }).join('')}</div><p class="pmq-hint">Tap a method to flip it and see what was judged.</p>` : ''}
     </div></div>`;
@@ -3603,7 +3603,7 @@ function startBooth() {
   const f = active?.film || {}, r = raw(f.id) || {};
   bt = { film: f.id, mode: active?.mode, score: null,
          snap: JSON.stringify({ plot: r.plot || null, plotSrc: r.plotSrc ?? null, dets: r.dets || [], beats: r.beats || [], aims: r.aims || [], cuts: r.cuts ?? null, cutsOk: !!r.cutsOk, wild: r.wild || [], footprint: r.footprint || '', aim: r.aim || '',
-           __map: Object.fromEntries(['carry', 'scenes', 'mapKey', 'mapMode', 'mapSources', 'mapEngine', 'mapCut', 'aimSrc', 'mapWhy', 'aimOne', 'aimWhy'].map(k => [k, r[k] === undefined ? null : r[k]])) }) };
+           __map: Object.fromEntries(['carry', 'scenes', 'mapKey', 'mapMode', 'mapSources', 'mapEngine', 'mapCut', 'aimSrc', 'mapWhy', 'aimOne', 'aimWhy', 'mapV'].map(k => [k, r[k] === undefined ? null : r[k]])) }) };
 }
 function lockedNotice(where) {
   const visitor = !canEdit();
@@ -3735,7 +3735,7 @@ function splitAim(t) {
    ===================================================================== */
 /* one scale for the four ratings, from their definitions: landing is the big divide (Edge → Supporting)
    B2_VAL: how much of the aim landed · B2_DMG: how much a flaw there can undermine it = the share that didn't land */
-const B2_VAL = [null, 0, .15, .35, .60, 1];   // discredits 0 · debilitates 15 · qualifies 35 · preserves 60 · conquers 100: Conquers far above the rest
+const B2_VAL = [null, .2, .4, .6, .8, 1];   // a grade as a share of the top (for bars); its points are its number, 1 to 5
 const b2Rated = a => !!a && Number.isInteger(a.rate) && a.rate >= 1 && a.rate <= 5;
 const b2RateName = v => AIM_WEIGHTS[v - 1] || 'not graded';                 // how much a flaw undermines an aim, by your rating of the aim
 const B2_RATE_DEF = DEF_AIM;
@@ -3767,23 +3767,25 @@ function b2Hits(r, d) {
 const SD_BAL0 = 1.2, SD_HEAT = 3, SD_TUNE_N = 10;
 /* standing: half the close-up + half the wide shot, the close-up balanced so each view moves it equally */
 /* the one aim: what this film is trying to accomplish for itself, written by Claude */
-const b2HasAim = r => !!(r && typeof r.aimOne === 'string' && r.aimOne.trim());
-/* THE SCORE · out of 100. Each method's grade, weighted only by how much of this film's runtime it spans
-   (Claude's scenes, by screen time). Only Core on every aim reaches 100. Rounded to one decimal: the showdowns compare it as shown. */
+/* the core aim is the film’s sub-genre from the Box Office: the arena it chose to play in */
+const b2CoreAim = r => { const g = r && r.genre; return (Array.isArray(g) ? g.filter(Boolean).join(' ') : String(g || '')).trim(); };
+const b2HasAim = r => !!(r && r.mapV === 3 && b2CoreAim(r));
+/* THE SCORE · no cap. Every scene belongs to exactly one method; each minute of the runtime earns the points of
+   the method at work in it (Discredits 1 … Conquers 5). Longer and better both count: the film decides. One decimal. */
 const fmtScore = v => typeof v === 'number' && Number.isFinite(v) ? v.toFixed(1) : '—';
 function b2ScoreParts(r) {
   if (!r || !Array.isArray(r.carry) || r.mapMode !== 'scenes' || !b2Fresh(r) || !b2HasAim(r)) return null;
   const len = b2Units(r), tot = len.reduce((t, v) => t + v, 0) || 1;
   const rows = b2Live(r).map(({ a, i }) => {
-    const share = [...new Set(r.carry[i] || [])].reduce((t, sc) => t + (len[sc] || 0), 0) / tot;
-    const set = Number.isInteger(a.central) && a.central > 0, rated = b2Rated(a), counts = set && rated && share > 0;
-    return { a, i, share, set, rated, counts, w: counts ? share : 0, v: counts ? B2_VAL[a.rate] : null };
+    const min = [...new Set(r.carry[i] || [])].reduce((t, sc) => t + (len[sc] || 0), 0), share = min / tot;
+    const set = Number.isInteger(a.central) && a.central > 0, rated = b2Rated(a), counts = set && rated && min > 0;
+    return { a, i, min, share, set, rated, counts, w: counts ? min : 0, v: counts ? a.rate : null, pts: counts ? min * a.rate : 0 };
   });
-  const W = rows.reduce((t, x) => t + x.w, 0);
-  rows.forEach(x => { x.pct = W ? x.w / W : 0; x.pts = W && x.counts ? 100 * x.w * x.v / W : 0; });
-  const unset = rows.filter(x => !x.set), unrated = rows.filter(x => x.set && !x.rated), bare = rows.filter(x => x.set && x.rated && !(x.share > 0));
+  const W = rows.reduce((t, x) => t + x.w, 0), T = rows.reduce((t, x) => t + x.pts, 0);
+  rows.forEach(x => { x.pct = T ? x.pts / T : 0; });
+  const unset = rows.filter(x => !x.set), unrated = rows.filter(x => x.set && !x.rated), bare = rows.filter(x => x.set && x.rated && !(x.min > 0));
   const ready = !unset.length && !unrated.length && !bare.length && W > 0;
-  return { rows, W, unset, unrated, bare, ready, score: ready ? Math.round(10 * rows.reduce((t, x) => t + x.pts, 0)) / 10 : null };
+  return { rows, W, unset, unrated, bare, ready, minutes: tot, score: ready ? Math.round(10 * T) / 10 : null };
 }
 const b2Score = r => { const P = b2ScoreParts(r); return P ? P.score : null; };
 /* kept for the old callers: the score, in the standing's shape */
@@ -3836,7 +3838,7 @@ function ladderOpen() {
   $('#lvCard').classList.add('show');
 }
 /* the one aim, as a banner over the methods */
-const b2AimBanner = r => b2HasAim(r) ? `<div class="b2-theaim"><span>The core aim</span><p>${esc(r.aimOne)}</p><small>The methods are conceived from the core aim but judged for their standing in the runtime.</small></div>` : '';
+const b2AimBanner = r => b2HasAim(r) ? `<div class="b2-theaim"><span>The core aim · its sub-genre</span><p>${esc(b2CoreAim(r))}</p><small>The methods are conceived from the core aim but judged for their standing in the runtime.</small></div>` : '';
 function b2AimsHTML(r) {
   const order = b2Order(r); if (!order.length || !b2HasAim(r)) return `<p class="b2-q">The core aim and its methods come from Claude.</p><p class="b2-s">Send the film to Claude first; its reply brings them with it.</p><div class="b2-opts"><button class="bx-btn solid" data-b2="go" data-v="claude">Go to Send to Claude</button></div>`;
   if (bt.ai == null || !order[bt.ai]) { const k = order.findIndex(x => !Number.isInteger(x.a.rate)); bt.ai = k < 0 ? 0 : k; }
@@ -3845,8 +3847,8 @@ function b2AimsHTML(r) {
     <div class="b2-aim" style="--c:${col}">${esc(a.text)}</div>
     <p class="b2-q">Taken as a whole, what does this method do to the core aim?</p>
     <p class="b2-s sm b2-frame">This ${a.central != null ? CENT_NAMES[a.central].toLowerCase() + ' ' : ''}method, and how it delivers its intended experiential effects for the viewer, <b>___</b> the core aim of the film…</p>
-    <p class="b2-s sm">${row ? `It spans <b>${Math.round(100 * row.share)}%</b> of the runtime, by Claude’s scenes, and that alone sets its weight in the score. ` : ''}${CENT_NAMES[a.central] ? `${CENT_NAMES[a.central]} is Claude’s rank of how much the film relies on it; it is graded only for its own parts of the core aim.` : ''}</p>
-    <div class="b2-rates">${AIM_WEIGHTS.map((n, j) => `<button class="b2-rate ${a.rate === j + 1 ? 'on' : ''}" data-b2="rate" data-v="${j + 1}"><b>${n}</b><span>${B2_RATE_DEF[j]}</span>${B2_RATE_TEST[j] ? `<small class="b2-test">${B2_RATE_TEST[j]}</small>` : ''}</button>`).join('')}</div>
+    <p class="b2-s sm">${row ? `It holds <b>${row.min.toFixed(1)} minutes</b> of the runtime (${Math.round(100 * row.share)}%), by Claude’s scenes: each of those minutes earns this method’s points. ` : ''}${CENT_NAMES[a.central] ? `${CENT_NAMES[a.central]} is Claude’s rank of how much the film relies on it; it is graded only for its own parts of the core aim.` : ''}</p>
+    <div class="b2-rates">${AIM_WEIGHTS.map((n, j) => `<button class="b2-rate ${a.rate === j + 1 ? 'on' : ''}" data-b2="rate" data-v="${j + 1}"><b>${n} · ${j + 1} point${j ? 's' : ''}</b><span>${B2_RATE_DEF[j]}</span>${B2_RATE_TEST[j] ? `<small class="b2-test">${B2_RATE_TEST[j]}</small>` : ''}</button>`).join('')}</div>
     ${b2SpreadHTML(active.film.id)}
     <div class="b2-list">${order.map((x, k) => `<button class="b2-pill ${k === bt.ai ? 'here' : ''}" data-b2="aim" data-v="${k}" style="--c:${aimColor(r, x.a)}"><i></i>${esc(aimShort(x.a))}<em>${b2RateName(x.a.rate)}</em></button>`).join('')}</div>
     ${b2PictureHTML(r, null)}
@@ -3919,16 +3921,15 @@ const strKind = d => KIND_OF[String(d.kind || '').toLowerCase()] || (catOf((d.fr
 /* films from before the dump: their items become tagged passages */
 
 /* ---------- Claude does the reading ---------- */
-const B2_INSTR = `You are the reader for the Projection Booth of my film-rating site. Each message names one film with its year and the sub-genre I gave it, and sometimes its aim and methods already on file. Your job is to know exactly what happens in the film, scene by scene, to say what it is trying to accomplish, and to locate how it goes about it. Don't judge, rate or comment on how well it does any of it.
+const B2_INSTR = `You are the reader for the Projection Booth of my film-rating site. Each message names one film with its year and its core aim, and sometimes its methods already on file. The core aim is the film's sub-genre, as I labeled it: the arena the film chose to play in. Your job is to know exactly what happens in the film, scene by scene, and to name how it goes about that core aim. Don't judge, rate or comment on how well it does any of it.
 
 0. Research first, every time, however well you think you know the film: search everything available to you (the screenplay or shooting script, transcripts, detailed synopses, scene-by-scene breakdowns, reputable reviews, what was said about it on release) and cross-check what happens and when. If you can't search, say so in "sources".
-1. The core aim. If the message gives THE CORE AIM, use it exactly as given. If not, write it: one sentence on what this film is trying to accomplish for itself. It is not how the film delivers its effects (that is the methods, step 3), and it is not a plot summary: never retell what happens. Only what it is trying to accomplish for itself in the movie theater, for the audience sitting there watching it: never a studio, business, franchise, box-office or career goal (not to launch a series, sell a star, win back fans or make money). Make it specific to this film and the circumstances of its release: when and where it came out, what a film of this sub-genre (the one I gave) set out to do for an audience at that moment, and what this film in particular was going for then. Never generic: make it specific through its moment, its audience and the experience it is going for, not through story details. It may name the premise in a few words (an underdog, a haunted house), but never a sequence of events: no 'then', no turning points, no ending, nothing a trailer would spoil. Shape: 'To give [its audience, at its release] [the experience the film is going for in the theater]'. Before you answer, check: could your sentence be read as a summary of the story? If so, rewrite it. For example, for Jaws (1975), not 'To make the viewer fear a shark terrorizing a beach town until three men hunt it down' (that is the plot), but 'To give a summer 1975 audience a crowd-pleasing thrill ride that makes the water itself feel dangerous, so they scream and cheer together.' Nothing that came after its release, like its legacy, influence or reception. One aim, not a list.
-2. Break the whole film into its consecutive scenes or sequences, start to finish, covering the full runtime with no gaps (usually 25 to 60). Give each its approximate start and end in minutes and a short title saying what happens.
-3. The methods. If the message gives METHODS, use them exactly as given, keeping their numbers and tiers. If not, write exactly four: the ways this film delivers its intended effects onto the viewer, for their experience, in order to achieve that core aim. Each is specific to this film (not a preset category, not something any film does), one sentence saying what the film does and the effect it is delivering to the viewer through it. Rank them Central, Major, Secondary and Minor: one each, by how much the film relies on it to achieve the core aim. Stay neutral: say what the film does, never how well (no superlatives, no praise or criticism). A method is not the plot, a single scene or the core aim itself.
-4. For each method, list the scenes where it is clearly at work, across the whole runtime. Every method gets at least one scene. Be strict and accurate: how much of the runtime a method's scenes cover decides how much it weighs in the film's score, so be neither generous nor stingy. A lower-ranked method may well span more of the runtime than a higher one: list what the film actually does.
-5. Explain your decisions. Give the core aim a "why" (at most 30 words) on what about the film, the circumstances of its release and its sub-genre shows this is what it is going for. Give each method a "why" (at most 25 words) on what in the film shows it, why that rank, and why those scenes. Add a "reading" (at most 50 words) on how you read the film overall and what you relied on most. Ground every reason in what happens on screen and what you found.
-6. Reply with only one JSON block and nothing else. Keep it short so it isn't cut off: scene titles of 3 to 8 words, at most 3 sources of a few words each, no commentary outside the "why" and "reading" fields. It must be valid JSON: never put double quotes inside any text (use single quotes). Put the aim and the methods first, the scenes after, exactly in this order and shape (method and scene numbers count from 1):
-{"film":"<title>","runtime":102,"reading":"<how you read the film>","aim":{"text":"To give <its audience, at its release> <the experience it is going for in the theater>: no story sequence, no ending, not how it delivers, not a business goal","why":"<your reasoning>"},"methods":[{"method":1,"tier":"Central","text":"<what the film does, and the effect it delivers to the viewer>","scenes":[3,4,9],"why":"<your reasoning>"},{"method":2,"tier":"Major","text":"…","scenes":[],"why":"…"},{"method":3,"tier":"Secondary","text":"…","scenes":[],"why":"…"},{"method":4,"tier":"Minor","text":"…","scenes":[],"why":"…"}],"scenes":[{"n":1,"start":0,"end":4,"title":"<what happens>"}],"sources":["<what you checked>"]}
+1. Break the whole film into its consecutive scenes or sequences, start to finish, covering the full runtime with no gaps (usually 25 to 60). Give each its start and end in minutes to a tenth of a minute (for example 12.5 for 12 minutes 30 seconds) and a short title saying what happens. Be as accurate with the times as you can: every tenth of a minute counts.
+2. The methods. If the message gives METHODS, use them exactly as given, keeping their numbers and tiers. If not, write exactly four: the ways this film delivers its intended experiential effects for the viewer in order to achieve its core aim, being the sub-genre it set out to be. Each is specific to this film (not a preset category, not something any film does), one sentence saying what the film does and the effect it is delivering to the viewer through it. Rank them Central, Major, Secondary and Minor: one each, by how much the film relies on it. Stay neutral: say what the film does, never how well (no superlatives, no praise or criticism). A method is not the plot or a single scene.
+3. Attach every scene to exactly one method: the method most at work in it. No scene may be left out and no scene may be listed under two methods; together the four methods' scenes must cover every scene of the film once. Every method gets at least one scene. Be accurate, not generous: each minute of the runtime will earn the grade of the method it belongs to.
+4. Explain your decisions. Give each method a "why" (at most 25 words) on what in the film shows it, why that rank, and why those scenes. Add a "reading" (at most 50 words) on how you read the film overall and what you relied on most. Ground every reason in what happens on screen and what you found.
+5. Reply with only one JSON block and nothing else. Keep it short so it isn't cut off: scene titles of 3 to 8 words, at most 3 sources of a few words each, no commentary outside the "why" and "reading" fields. It must be valid JSON: never put double quotes inside any text (use single quotes). Put the methods first, the scenes after, exactly in this order and shape (method and scene numbers count from 1):
+{"film":"<title>","runtime":102,"reading":"<how you read the film>","methods":[{"method":1,"tier":"Central","text":"<what the film does, and the effect it delivers to the viewer>","scenes":[1,2,5],"why":"<your reasoning>"},{"method":2,"tier":"Major","text":"…","scenes":[3,4],"why":"…"},{"method":3,"tier":"Secondary","text":"…","scenes":[],"why":"…"},{"method":4,"tier":"Minor","text":"…","scenes":[],"why":"…"}],"scenes":[{"n":1,"start":0,"end":4.5,"title":"<what happens>"},{"n":2,"start":4.5,"end":11.2,"title":"…"}],"sources":["<what you checked>"]}
 If you can't identify the film with confidence, reply {"error":"<why>"} instead of guessing.`;
 /* a size I set or confirmed is mine and stays; anything pending or only suggested is Claude's to (re)suggest */
 const b2DumpStale = r => false;   // flaws are gone: nothing of mine goes to Claude any more
@@ -3942,15 +3943,12 @@ function b2ClaudeMsg(r) {
 ---
 
 FILM: ${f.title}${f.year ? ' (' + f.year + ')' : ''}
-SUB-GENRE (from my Box Office): ${f.genre || '(none given: work it out)'}
-
-THE CORE AIM:
-${b2HasAim(r) ? r.aimOne + '\n(Use it exactly as given.)' : '(none given: write it, step 1)'}
+CORE AIM (its sub-genre, from my Box Office): ${b2CoreAim(r) || '(none given)'}
 
 METHODS:
-${b2HasAim(r) && r.aims.length === 4 && !b2OldAims(r) ? r.aims.map((a, i) => `[M${i + 1}]${a.central != null ? ' (' + CENT_NAMES[a.central] + ')' : ''} ${a.text}`).join('\n') + '\n(Use these methods exactly as given.)' : '(none given: write all four, step 3)'}
+${r.mapV === 3 && r.aims.length === 4 && !b2OldAims(r) ? r.aims.map((a, i) => `[M${i + 1}]${a.central != null ? ' (' + CENT_NAMES[a.central] + ')' : ''} ${a.text}`).join('\n') + '\n(Use these methods exactly as given.)' : '(none given: write all four, step 2)'}
 
-Reply with the JSON block only, in exactly the shape above. Research the film first. Give the one core aim, and exactly four methods (one Central, one Major, one Secondary, one Minor), each with its scene numbers.`;
+Reply with the JSON block only, in exactly the shape above. Research the film first. Give exactly four methods (one Central, one Major, one Secondary, one Minor), and attach every scene to exactly one of them.`;
 }
 /* reading Claude's reply: forgiving about its exact layout */
 /* repair what usually breaks a long reply: stray double quotes inside text, trailing commas */
@@ -4047,7 +4045,7 @@ function b2ApplyClaude(r, txt, allowCut) {
   if (!j) throw Error(`Claude didn’t give the four methods, so the score can’t run. It answered in its own format (it sent: ${Object.keys(objs[0]).join(', ') || 'nothing'}) instead of the booth’s. Tap “Copy it again and open Claude”, start a fresh chat, and paste: the message now carries the instructions every time.`);
   const sc = b2Entries(b2Pick(j, /^scenes?$/i, /scene|sequence|beats?|breakdown/i), /^(n|id|scene|number|index)$/i).filter(x => x.val && typeof x.val === 'object');
   if (!sc.length) throw Error('Claude’s reply has no scene breakdown. Copy the message again into a fresh chat: it asks for the scenes first.');
-  const num = (o, re) => { const v = b2Find(o, re); const m = String(v ?? '').match(/(\d+)(?::(\d+))?/); return m ? (m[2] != null ? +m[1] * 60 + +m[2] : +m[1]) : NaN; };
+  const num = (o, re) => { const v = b2Find(o, re); if (typeof v === 'number') return v; const m = String(v ?? '').match(/(\d+(?:\.\d+)?)(?::(\d+(?:\.\d+)?))?(?::(\d+(?:\.\d+)?))?/); return m ? (m[3] != null ? +m[1] * 60 + +m[2] + +m[3] / 60 : m[2] != null ? +m[1] * 60 + +m[2] : +m[1]) : NaN; };   // minutes, decimals kept (12.5 = 12:30); h:mm and h:mm:ss read too
   let clock = 0;
   const scenes = sc.sort((p, q) => (p.id || 0) - (q.id || 0)).map(x => { let st = num(x.val, /^(start|from|begin|in)/i), en = num(x.val, /^(end|to|until|out)/i);
     if (!Number.isFinite(st)) st = clock; if (!Number.isFinite(en) || en <= st) en = st + 2; clock = en;
@@ -4070,12 +4068,14 @@ function b2ApplyClaude(r, txt, allowCut) {
   const name = String(film || '').toLowerCase().replace(/[^a-z0-9]/g, ''), mine = String(active.film.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   if (name && mine && !name.includes(mine) && !mine.includes(name)) throw Error(`That reply is for “${film}”, not ${active.film.title}.`);
   const aims = b2Entries(b2Pick(j, AP, AL), /^(method|m|id|number|n|index)$/i);
-  const aimE = Object.entries(j).find(([k]) => /^(aim|the_?aim)$/i.test(k)), aimV = aimE ? aimE[1] : null;
-  const aimText = typeof aimV === 'string' ? aimV.trim() : aimV && typeof aimV === 'object' ? String(Object.entries(aimV).find(([k, y]) => typeof y === 'string' && /^(text|aim|statement|summary)$/i.test(k))?.[1] || '').trim() : '';
-  const aimWhy = aimV && typeof aimV === 'object' && !Array.isArray(aimV) ? String(Object.entries(aimV).find(([k, y]) => typeof y === 'string' && /^(why|reason|reasoning|because|rationale)$/i.test(k))?.[1] || '').trim().slice(0, 600) : '';
-  const newAim = !b2HasAim(r) || !r.aims.length || b2OldAims(r) || r.aims.length !== 4;
-  if (newAim && !aimText) throw Error('Claude didn’t write the aim. Ask Claude to “give the one aim and the four methods, and send the full JSON block again”.');
+  const newAim = r.mapV !== 3 || !r.aims.length || b2OldAims(r) || r.aims.length !== 4;
   { const TIERS = aims.map(x => String(b2Find(x.val || {}, /^(tier|level|rank|centrality|importance)$/i) || '').toLowerCase().match(/central|major|secondary|minor/)).map(m => m && m[0]);
+    if (aims.length === 4 && new Set(TIERS.filter(Boolean)).size === 4) {
+      const n = scenes.length, owner = Array.from({ length: n }, () => []);
+      aims.forEach(m => [...new Set(sent(m.val))].forEach(sc => owner[sc].push(m.id)));
+      const none = owner.map((o, k) => o.length ? null : k + 1).filter(Boolean), two = owner.map((o, k) => o.length > 1 ? `${k + 1} (${o.map(x => 'M' + x).join(', ')})` : null).filter(Boolean);
+      if (none.length || two.length) throw Error(`Every scene must belong to exactly one method.${none.length ? ` Scenes with no method: ${none.slice(0, 12).join(', ')}${none.length > 12 ? '…' : ''}.` : ''}${two.length ? ` Scenes under more than one: ${two.slice(0, 8).join('; ')}${two.length > 8 ? '…' : ''}.` : ''} Ask Claude to “attach every scene to exactly one method and send the full JSON block again”.`);
+    }
     if (aims.length !== 4 || new Set(TIERS.filter(Boolean)).size !== 4) throw Error(`Claude must give exactly four methods, one Central, one Major, one Secondary and one Minor. This reply has ${aims.length || 'none'}${aims.length ? ` (${TIERS.map(t => t || 'no tier').join(', ')})` : ''}. Ask Claude to “give exactly four methods, one per tier, and send the full JSON block again”.`); }
   if (newAim) {
     // Claude worked out the aims: they become the film's Aim, sorted by tier
@@ -4085,7 +4085,7 @@ function b2ApplyClaude(r, txt, allowCut) {
       const text = Object.entries(v).find(([k, y]) => typeof y === 'string' && /^(text|aim|description|desc|summary|name|statement)$/i.test(k));
       return { id: x.id, tier: tier ? TIER[tier[0]] : 'Minor', text: text ? text[1].trim() : '' }; }).filter(x => x.text);
     if (got.length !== 4) throw Error('Claude didn’t write out all four methods. Copy the message again into a fresh chat.');
-    r.aims = []; r.aim = got.map(x => `${x.tier}: ${x.text}`).join('\n'); r.aimSrc = 'claude'; r.aimOne = aimText.slice(0, 600); r.aimWhy = aimWhy;
+    r.aims = []; r.aim = got.map(x => `${x.tier}: ${x.text}`).join('\n'); r.aimSrc = 'claude'; delete r.aimOne; delete r.aimWhy;
     const fresh = bxData(); fresh.aims.forEach(a => { a.rate = null; });
     aims.splice(0, aims.length, ...got.map((x, k) => ({ id: k + 1, val: aims.find(y => y.id === x.id).val })));
   }
@@ -4093,21 +4093,20 @@ function b2ApplyClaude(r, txt, allowCut) {
   // Claude's reasons: why each aim, its tier and its scenes; why each flaw lands where it does; how it read the film
   const whyOf = v => { if (!v || typeof v !== 'object' || Array.isArray(v)) return ''; const e = Object.entries(v).find(([k, y]) => typeof y === 'string' && /^(why|reason|reasons|reasoning|because|rationale|explanation|justification)$/i.test(k)); return e ? e[1].trim().slice(0, 600) : ''; };
   const rd = Object.entries(j).find(([k, y]) => typeof y === 'string' && /^(reading|overview|approach|interpretation|notes?)$/i.test(k));
-  if (!b2HasAim(r) && aimText) { r.aimOne = aimText.slice(0, 600); r.aimWhy = aimWhy; }
   r.mapWhy = { reading: rd ? rd[1].trim().slice(0, 900) : '', aims: r.aims.map((x, i) => { const m = aims.find(y => y.id === i + 1); return m ? whyOf(m.val) : ''; }), dets: {} };
   if (!carry.some(c => c.length)) throw Error('Claude didn’t say where each method is at work in the film, so the score can’t run. Tap “Copy it again and open Claude”, start a fresh chat, and paste: the message carries the instructions every time.');
   { const bare = r.aims.map((x, i) => ({ x, i })).filter(({ x, i }) => x.central !== 0 && !carry[i].length);
-    if (bare.length) throw Error(`Claude gave no scenes for ${bare.map(({ x, i }) => `M${i + 1}${x.central != null ? ` (${CENT_NAMES[x.central]})` : ''}`).join(', ')}. Every method needs its scenes: how much of the runtime it spans sets its weight in the score. Ask Claude to “list the scenes for every method and send the full JSON block again”.`); }
-  r.carry = carry; r.scenes = scenes; r.mapMode = 'scenes';
+    if (bare.length) throw Error(`Claude gave no scenes for ${bare.map(({ x, i }) => `M${i + 1}${x.central != null ? ` (${CENT_NAMES[x.central]})` : ''}`).join(', ')}. Every method needs its scenes: each of its minutes earns its points. Ask Claude to “list the scenes for every method and send the full JSON block again”.`); }
+  r.carry = carry; r.scenes = scenes; r.mapMode = 'scenes'; r.mapV = 3;
   const src = b2Find(j, /^sources?$/i); r.mapSources = Array.isArray(src) ? src.map(String).slice(0, 12) : src ? [String(src)] : [];
   r.mapKey = b2SKey(r); r.mapEngine = 'claude';
   r.dets = []; r.beats = []; delete r.mapMiss; delete r.dumpAt;   // flaws and effects are gone: the aims carry the whole judgment
 }
 function b2ClaudeHTML(r, L) {
   const proj = (db.settings.boothProject || '').trim(), back = b2Fresh(r), stale = back && b2Stale(r);
-  return `${b2DumpStale(r) ? '<p class="b2-ask" style="margin:0 0 10px">Your dumps changed since Claude read them. Send it again so Claude can fold the new version.</p>' : ''}<p class="b2-q">${back && b2HasAim(r) ? 'Claude has read it.' : back ? 'This reading is from before the one aim. Send it to Claude again for its aim and four methods.' : 'Send it to Claude to read.'}</p>
-    <p class="b2-s">${proj ? 'It opens your booth project. Start a new chat there and paste.' : 'It opens a new Claude chat. To use one project for every film, save its link in the Office.'} Claude researches the film and writes its one core aim: what it is trying to accomplish for itself, specific to the circumstances of its release and the sub-genre you gave it: only what it’s going for in the movie theater (not how it delivers, not the plot, not a business goal). It rebuilds the runtime scene by scene and names four methods, Central to Minor, by which the film delivers its effects to the viewer to achieve that aim, placing each where it is at work. Nothing is rated there. How much of the runtime a method spans sets its weight in the score. You grade the methods next. Web search needs to be on in Claude for it to look things up.</p>
-    <div class="b2-opts"><button class="bx-btn solid" data-b2="copyc">${back ? 'Copy it again and open Claude' : 'Copy everything and open Claude'}</button><button class="bx-link" data-b2="showmsg">${bt.showMsg ? 'Hide the message' : 'Show the message'}</button>${r.aims.length || b2HasAim(r) ? '<button class="bx-link" data-b2="freshaims">Ask Claude for a fresh aim and methods</button>' : ''}</div>
+  return `${b2DumpStale(r) ? '<p class="b2-ask" style="margin:0 0 10px">Your dumps changed since Claude read them. Send it again so Claude can fold the new version.</p>' : ''}<p class="b2-q">${!b2CoreAim(r) ? 'Add the sub-genre first: it’s the core aim.' : back && b2HasAim(r) ? 'Claude has read it.' : back ? 'This reading is from before the tally. Send it to Claude again for its methods.' : 'Send it to Claude to read.'}</p>${b2CoreAim(r) ? `<div class="b2-theaim"><span>The core aim · its sub-genre</span><p>${esc(b2CoreAim(r))}</p></div>` : ''}
+    <p class="b2-s">${proj ? 'It opens your booth project. Start a new chat there and paste.' : 'It opens a new Claude chat. To use one project for every film, save its link in the Office.'} Claude researches the film, rebuilds its runtime scene by scene, and names four methods, Central to Minor, by which it delivers its effects to the viewer to achieve its core aim (its sub-genre). Every scene is attached to exactly one method. Nothing is rated there. You grade the methods next: each minute earns its method’s points. Web search needs to be on in Claude for it to look things up.</p>
+    <div class="b2-opts"><button class="bx-btn solid" data-b2="copyc">${back ? 'Copy it again and open Claude' : 'Copy everything and open Claude'}</button><button class="bx-link" data-b2="showmsg">${bt.showMsg ? 'Hide the message' : 'Show the message'}</button>${r.aims.length || b2HasAim(r) ? '<button class="bx-link" data-b2="freshaims">Ask Claude for fresh methods</button>' : ''}</div>
     ${bt.showMsg ? `<textarea class="bx-ta" rows="6" readonly onclick="this.select()">${esc(b2ClaudeMsg(r))}</textarea>` : ''}
     <p class="b2-s" style="margin-top:14px">Then paste Claude’s reply here.</p>
     <textarea class="bx-ta" id="b2Reply" rows="4" placeholder='{"film": …}'>${esc(bt.lastReply || '')}</textarea>
@@ -4126,7 +4125,7 @@ function b2PictureHTML(r, L) {
   const dset = d => d.whole ? null : new Set(d.sents || []);
   const aimRows = live.map(({ a, i }) => {
     const cov = Math.round([...carry[i]].reduce((t, s) => t + (len[s] || 0), 0) / tot * 100), hitBy = dets.filter(d => b2Hits(r, d).includes(i));
-    return `<div class="b2-prow" style="--c:${aimColor(r, a)}"><i></i><b>${esc(aimShort(a))}</b><span>${CENT_NAMES[a.central] || '—'} · ${b2RateName(a.rate)}</span><span>spans ${Math.max(cov, carry[i].size ? 1 : 0)}% of the ${scenesMode ? 'runtime' : 'plot'}</span></div>`;
+    return `<div class="b2-prow" style="--c:${aimColor(r, a)}"><i></i><b>${esc(aimShort(a))}</b><span>${CENT_NAMES[a.central] || '—'} · ${b2RateName(a.rate)}</span><span>holds ${Math.max(cov, carry[i].size ? 1 : 0)}% of the ${scenesMode ? 'runtime' : 'plot'}</span></div>`;
   }).join('');
   const detRows = dets.map(d => { const hits = b2Hits(r, d), k = (d.sents || []).length;
     return `<div class="b2-prow det" style="--c:${dcol(d)}"><i></i><b>${dn(d)}${d.main ? ' ★' : ''} · ${(isB(d) ? BEAT_NAMES : WEIGHTS)[d.w - 1]}</b><span>${esc(trimTo(d.note || '', 90))}</span><span>${d.whole ? 'the whole film' : `${k} ${scenesMode ? 'scene' : 'sentence'}${k === 1 ? '' : 's'}`} · ${hits.length ? 'lands on ' + hits.map(i => esc(aimShort(r.aims[i]))).join(', ') : 'lands on no aim'}</span></div>`; }).join('');
@@ -4162,7 +4161,6 @@ function b2WhyHTML(r) {
   return `<div class="b2-k" style="margin-top:16px">Why Claude read it this way</div>
     ${any ? '' : '<p class="b2-s sm">This reading came back before the booth asked Claude for its reasons. Send the film again for them.</p>'}
     ${W.reading ? `<p class="b2-why-r">${esc(W.reading)}</p>` : ''}
-    ${b2HasAim(r) && r.aimWhy ? `<div class="b2-why"><b>The core aim · ${esc(r.aimOne)}</b><p>${esc(r.aimWhy)}</p></div>` : ''}
     ${aimRows}${detRows}
     <p class="b2-s sm">These are Claude’s own reasons for where it put things. They don’t touch the stats: only the scenes it chose do.</p>`;
 }
@@ -4177,14 +4175,14 @@ function b2LockHTML(r) {
   const S = P ? P.score : null, was = raw(active.film.id)?.score, onReel = db.wheel.includes(active.film.id);
   const rows = P ? P.rows.slice().sort((p, q) => (q.a.central || 0) - (p.a.central || 0)) : [];
   return `${b2AimBanner(r)}<div class="b2-score">
-      <div class="b2-sbig"><b>${fmtScore(S)}</b><span>out of 100</span></div>
-      <p class="b2-s sm">Each method’s grade, weighted by how much of this film’s runtime it spans. Only Conquers on every method reaches 100; only Discredits on every method reaches 0. In the showdowns, the higher score wins; only an exact tie comes to you.</p>
+      <div class="b2-sbig"><b>${fmtScore(S)}</b><span>points</span></div>
+      <p class="b2-s sm">Each minute of the runtime earns the points of the method it belongs to: Discredits 1 up to Conquers 5. No cap: the film decides how far it goes. In the showdowns, the higher tally wins; only an exact tie comes to you.</p>
     </div>
     ${rows.length ? `<div class="b2-srows">${rows.map(x => `<div class="b2-srow ${x.counts ? '' : 'out'}" style="--c:${aimColor(r, x.a)}"><i></i>
       <div class="t"><small>${x.set ? CENT_NAMES[x.a.central] + ' method' : 'Rank not set'}</small><b>${esc(aimShort(x.a))}</b></div>
-      <div class="g">${x.rated ? `${AIM_WEIGHTS[x.a.rate - 1]} <em>${Math.round(100 * B2_VAL[x.a.rate])} of 100</em>` : 'Not graded'}</div>
-      <div class="n"><span>spans ${Math.round(100 * x.share)}% of the runtime</span><span>${x.counts ? `${Math.round(100 * x.pct)}% of the score` : 'counts for nothing'}</span></div>
-      <div class="p">${x.counts ? `${x.pts.toFixed(1)}<small> of ${(100 * x.pct).toFixed(1)}</small>` : '—'}</div></div>`).join('')}</div>` : ''}
+      <div class="g">${x.rated ? `${AIM_WEIGHTS[x.a.rate - 1]} <em>${x.a.rate} point${x.a.rate > 1 ? 's' : ''} a minute</em>` : 'Not graded'}</div>
+      <div class="n"><span>${x.min.toFixed(1)} minutes (${Math.round(100 * x.share)}%)</span><span>${x.counts ? `${Math.round(100 * x.pct)}% of the tally` : 'counts for nothing'}</span></div>
+      <div class="p">${x.counts ? `${x.pts.toFixed(1)}<small> pts</small>` : '—'}</div></div>`).join('')}</div>` : ''}
     ${notes.length ? `<div class="bx-notes">${notes.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : ''}
     ${P ? '<div class="b2-opts" style="margin-top:10px"><button class="bx-link" data-b2="go" data-v="aims">Re-grade the methods</button></div>' : ''}
     ${b2PictureHTML(r, P)}
@@ -4253,6 +4251,7 @@ function sdAgreeHTML() {
     case 'aim': bt.ai = +v; return renderBooth();
     case 'prev': bt.ai = Math.max(0, bt.ai - 1); return renderBooth();
     case 'copyc': {
+      if (!b2CoreAim(r)) return toast('Add the sub-genre first: it’s the core aim. Open the film’s profile and tap Add sub-genre.', 6000);
       const msg = b2ClaudeMsg(r); bt.sentIds = (r.dets || []).map(x => x.id); bt.sentBIds = (r.beats || []).map(x => x.id);
       let ok = true; try { await navigator.clipboard.writeText(msg); } catch (err) { ok = false; }
       const url = (db.settings.boothProject || '').trim() || 'https://claude.ai/new';
@@ -4262,8 +4261,8 @@ function sdAgreeHTML() {
       return;
     }
     case 'freshaims':
-      if (!confirm('Ask Claude for a fresh aim and methods? The current ones and your grades of them are cleared.')) return;
-      r.aim = ''; delete r.aimOne; delete r.aimWhy; delete r.carry; delete r.mapKey; delete r.scenes; delete r.aimSrc; bt.ai = null; return done();
+      if (!confirm('Ask Claude for fresh methods? The current ones and your grades of them are cleared.')) return;
+      r.aim = ''; delete r.aimOne; delete r.aimWhy; delete r.mapV; delete r.carry; delete r.mapKey; delete r.scenes; delete r.aimSrc; bt.ai = null; return done();
     case 'showmsg': bt.showMsg = !bt.showMsg; return renderBooth();
     case 'applyc': {
       bt.lastReply = $('#b2Reply')?.value || '';
@@ -4319,7 +4318,7 @@ function forgetLastScreening(id) {
 }
 function saveUpdate(r, l) {
   const id = r.id, was = evaluated(r) ? r.score : null, onReel = db.wheel.includes(id);
-  r.score = l; r.mag = 1;
+  r.score = l; r.mag = 1; r.sv = 3;
   clearTimeout(bxTimer); hidePop();
   if (!onReel || was === l) {
     endWorkflow(); rebuild(); persist();
@@ -4338,7 +4337,7 @@ function saveUpdate(r, l) {
 function lockGate(stay) {
   const r = bxFilm(); if (!r || typeof bt.score !== 'number') return;
   if (active.mode === 'edit') return saveUpdate(r, bt.score);   // before the score is written, so a change can be seen
-  r.score = bt.score; r.mag = 1; r.watched = true;
+  r.score = bt.score; r.mag = 1; r.sv = 3; r.watched = true;
   const t = r.title, l = bt.score;
   // a new stance: it comes off the reel and meets the reel again
   if (db.wheel.includes(r.id)) {
@@ -4496,7 +4495,7 @@ function ctaAimsHTML(f) {
   const r = raw(f.id), P = r && b2ScoreParts(r), T = r ? splitAim(r.aim || '') : [];
   const rows = P ? P.rows.filter(x => x.set).sort((p, q) => q.a.central - p.a.central) : [];
   if (!rows.length || !b2HasAim(r)) return '<p class="none">No aim from the booth yet.</p>';
-  return `<div class="cta-aims"><div class="cta-aim one"><span class="h">The core aim</span><p>${esc(r.aimOne)}</p></div>${rows.map(x => `<div class="cta-aim"><span class="h">${CENT_NAMES[x.a.central]} method · ${b2Rated(x.a) ? AIM_WEIGHTS[x.a.rate - 1].toLowerCase() + ' the core aim' : 'not graded'} · spans ${Math.round(100 * x.share)}% of the runtime</span><p>${esc(x.a.text || (T[x.i] || {}).text || '')}</p></div>`).join('')}</div>`;
+  return `<div class="cta-aims"><div class="cta-aim one"><span class="h">The core aim</span><p>${esc(b2CoreAim(r))}</p></div>${rows.map(x => `<div class="cta-aim"><span class="h">${CENT_NAMES[x.a.central]} method · ${b2Rated(x.a) ? AIM_WEIGHTS[x.a.rate - 1].toLowerCase() + ' the core aim' : 'not graded'} · spans ${Math.round(100 * x.share)}% of the runtime</span><p>${esc(x.a.text || (T[x.i] || {}).text || '')}</p></div>`).join('')}</div>`;
 }
 // the auditorium backdrop: each film's poster fills its half of the page (new film left, opponent right)
 const posterUrl = f => f && f.poster ? String(f.poster) : '';
@@ -4520,10 +4519,10 @@ function boothStats(id) {
 function boothPanelHTML(f) {
   const b = boothStats(f.id), r = raw(f.id); if (!b || !r) return '';
   const rows = b.P ? b.P.rows.filter(x => x.set).sort((p, q) => q.a.central - p.a.central) : [];
-  return `<div class="bpanel"><div class="bp-map bp-score"><b>${fmtScore(b.score)}</b><small>out of 100</small></div><div class="bp-body">
+  return `<div class="bpanel"><div class="bp-map bp-score"><b>${fmtScore(b.score)}</b><small>points</small></div><div class="bp-body">
     <div class="bp-k">From the booth</div>
     ${rows.length ? `<div class="bp-aims">${rows.map(x => `<span class="v${x.a.rate || 0}"><em>${CENT_NAMES[x.a.central]} method · ${Math.round(100 * x.share)}%</em>${b2Rated(x.a) ? AIM_WEIGHTS[x.a.rate - 1] : '—'}</span>`).join('')}</div>` : '<div class="bp-det"><em>No booth reading</em></div>'}
-    <div class="bp-count">Each method’s grade, with how much of the runtime it spans</div>
+    <div class="bp-count">Each method’s grade, with how much of the runtime it holds</div>
   </div></div>`;
 }
 function doubleBillHTML(A, B, o) {
@@ -5118,7 +5117,7 @@ function hsRows(H) {
   const { ranked } = board(), N = ranked.length;
   const withSt = ranked.map((f, i) => ({ f, i, st: standing(f) }));
   let list;
-  if (hsBoard === 'top') list = withSt.slice(0, 10).map(v => [v.i + 1, v.f, `★ ${(starsOf(v.f.score) ?? 0).toFixed(1)}`]);
+  if (hsBoard === 'top') list = withSt.slice(0, 10).map(v => [v.i + 1, v.f, `${fmtScore(v.f.score)} pts`]);
   if (hsBoard === 'climb') list = withSt.map(v => ({ ...v, m: moveOf(v.st, v.i + 1) })).filter(v => v.m > 0).sort((a, b) => b.m - a.m).slice(0, 10).map((v, k) => [k + 1, v.f, `↑${v.m}`]);
   if (hsBoard === 'calls') list = withSt.map(v => ({ ...v, a: callsWon(v.f.id) })).filter(v => v.a).sort((a, b) => b.a - a.a || a.i - b.i).slice(0, 10).map((v, k) => [k + 1, v.f, `${v.a} won`]);
   if (hsBoard === 'reign') list = withSt.filter(v => v.st.reign).sort((a, b) => b.st.reign - a.st.reign).slice(0, 10).map((v, k) => [k + 1, v.f, span(v.st.reign)]);
@@ -5149,11 +5148,11 @@ function arenasHTML(ranked) {
 /* every film's score on one line, 0 to 100 */
 function scoreStripHTML(ranked) {
   const x = ranked.filter(f => typeof f.score === 'number'); if (!x.length) return '<p class="gr-empty">Shows up once films are on the reel.</p>';
-  const ph = innerWidth < 600, W = ph ? 360 : 600, L = 16, R = 16, H = 96, sx = v => L + (W - L - R) * v / 100; let svg = '';
-  [0, 25, 50, 75, 100].forEach(v => { svg += svgEl('line', { x1: sx(v), x2: sx(v), y1: 6, y2: H - 22, stroke: 'rgba(232,190,106,.15)' }) + svgEl('text', { x: sx(v), y: H - 6, 'text-anchor': 'middle', class: 'gr-val' }, v); });
+  const top = Math.max(100, Math.ceil(Math.max(...x.map(f => f.score)) / 100) * 100), ph = innerWidth < 600, W = ph ? 360 : 600, L = 16, R = 16, H = 96, sx = v => L + (W - L - R) * v / top; let svg = '';
+  [0, .25, .5, .75, 1].map(k => Math.round(k * top)).forEach(v => { svg += svgEl('line', { x1: sx(v), x2: sx(v), y1: 6, y2: H - 22, stroke: 'rgba(232,190,106,.15)' }) + svgEl('text', { x: sx(v), y: H - 6, 'text-anchor': 'middle', class: 'gr-val' }, v); });
   x.forEach((f, i) => { svg += svgEl('circle', { cx: sx(f.score).toFixed(1), cy: 18 + (i % 4) * 14, r: 6, fill: GR.case, stroke: '#1a0d08', 'stroke-width': 1.5, 'data-film': f.id, 'data-tip': `${f.title}|${fmtScore(f.score)}` }); });
   const av = x.reduce((t, f) => t + f.score, 0) / x.length;
-  return `<div class="gr-leg"><span><i style="background:${GR.case}"></i>Each film’s score · average ${fmtScore(av)}</span></div>
+  return `<div class="gr-leg"><span><i style="background:${GR.case}"></i>Each film’s tally · average ${fmtScore(av)}</span></div>
     <svg class="gr-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Each film's score from 0 to 100">${svg}</svg>`;
 }
 /* every aim graded on the reel, by tier */
@@ -5173,24 +5172,21 @@ function renderGame() {
       <p>${cloud.ready ? 'The charts switch on when the first film is admitted.' : 'Warming up…'}</p></div>`;
     return;
   }
-  const ms = db.matches, H = reelHistory(), starOf = new Map(ranked.map(f => [f.id, starsOf(f.score)]));
+  const ms = db.matches, H = reelHistory(), starOf = new Map(ranked.map(f => [f.id, +f.score || 0]));
   const nLF = db.lostfound.length, seen = n + UNEVALUATED.length + nLF, mM = ms.filter(m => m.ax === 'M').length;
   const met = new Set(ms.map(m => [m.a, m.b].sort().join('|')));
   let pairs = 0, asked = 0;
   ['M'].forEach(ax => LV[ax].forEach(l => { const a = ladderOf(ax, l).filter(id => byId(id)); for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { pairs++; if (met.has([a[i], a[j]].sort().join('|'))) asked++; } }));
   const perShow = []; { let c = 0; H.forEach(h => { c += ms.filter(m => m.place === h.pid).length; perShow.push(c); }); }
   const avgStars = N ? avg([...starOf.values()]) : null;
-  const starTrend = H.map(h => avg(h.order.map(id => starsOf(raw(id)?.score) ?? 0)));
   const tiles = `
     <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">On the reel</span><b class="gr-big">${N}<small>of ${seen} seen</small></b><span class="gr-sub">${QUEUE.length ? `${QUEUE.length} waiting in the queue` : 'nothing in the queue'}${nLF ? ` · ${nLF} in Lost &amp; Found` : ''}</span>${sparkSVG(H.map(h => h.order.length))}</section>
-    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Showdowns</span><b class="gr-big">${mM}</b><span class="gr-sub">the higher score wins</span></section>
-    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Ties you called</span><b class="gr-big">${ms.filter(m => m.ax === 'M' && !m.auto).length}</b><span class="gr-sub">the same score to one decimal</span></section>
-    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Average stars</span><b class="gr-big">${avgStars != null ? avgStars.toFixed(1) : '—'}<small>/ 5</small></b><span class="gr-sub">${ranked.length ? `median score: ${fmtScore(ranked[Math.floor(N / 2)].score)}` : ''}</span>${sparkSVG(starTrend)}</section>`;
-  const bins = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
-  const stars = colsHTML(bins.map(b => { const v = [...starOf.values()].filter(s => s === b).length; return { v, l: b % 1 ? String(b) : b + '.0', tip: `★ ${b}|${v} film${v === 1 ? '' : 's'}` }; }), '#c8b79c');
+    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Showdowns</span><b class="gr-big">${mM}</b><span class="gr-sub">the higher tally wins</span></section>
+    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Ties you called</span><b class="gr-big">${ms.filter(m => m.ax === 'M' && !m.auto).length}</b><span class="gr-sub">the same tally to one decimal</span></section>
+    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Average tally</span><b class="gr-big">${avgStars != null ? avgStars.toFixed(1) : '—'}<small>pts</small></b><span class="gr-sub">${ranked.length ? `median: ${fmtScore(ranked[Math.floor(N / 2)].score)}` : 'nothing on the reel yet'}</span></section>`;
   const dec = {}; ranked.forEach(f => { const yr = parseInt(f.year); if (!isNaN(yr)) { const d = Math.floor(yr / 10) * 10; (dec[d] ||= []).push(starOf.get(f.id)); } });
   const dk = Object.keys(dec).sort();
-  const decades = dk.length ? colsHTML(dk.map(d => ({ v: dec[d].length, l: `’${String(d).slice(2)}s`, sub: `★ ${avg(dec[d]).toFixed(1)}`, tip: `The ${d}s|${dec[d].length} film${dec[d].length === 1 ? '' : 's'} · ★ ${avg(dec[d]).toFixed(1)} average` })), '#8a7a68') : '<p class="gr-empty">No release years on the reel yet.</p>';
+  const decades = dk.length ? colsHTML(dk.map(d => ({ v: dec[d].length, l: `’${String(d).slice(2)}s`, sub: `${avg(dec[d]).toFixed(0)} pts`, tip: `The ${d}s|${dec[d].length} film${dec[d].length === 1 ? '' : 's'} · ${avg(dec[d]).toFixed(1)} points on average` })), '#8a7a68') : '<p class="gr-empty">No release years on the reel yet.</p>';
   const lfMax = Math.max(1, ...LF.map(c => db.lostfound.filter(f => f.cat === c.id).length));
   const lf = `<div class="gr-meters">${LF.map(c => { const k = db.lostfound.filter(f => f.cat === c.id).length; return `<div class="gr-mrow"><span>${c.door} · ${esc(c.name)}</span><span class="gr-meter"><i style="width:${k / lfMax * 100}%"></i></span><b>${k}</b></div>`; }).join('')}</div>`;
   $('#gameIn').innerHTML = `
@@ -5199,11 +5195,10 @@ function renderGame() {
       ${tiles}
       ${grCard(8, 'The reel, show by show', 'Every film’s spot on the reel after each show, top to bottom as it was then. Hover a line to follow one film.', `<div id="grBump" class="gr-scroll">${bumpHTML(H, ranked)}</div>`, grTabs('bump', [['all', 'All films'], ['top', 'Top 10']], grBump === 'auto' ? (ranked.length > 60 ? 'top' : 'all') : grBump))}
       ${grCard(6, 'The showdowns', 'How many were decided by score, and how many came to you as ties.', sdAgreeHTML())
-        + grCard(6, 'Scores', 'Every film on the reel, 0 to 100.', scoreStripHTML(ranked))
+        + grCard(6, 'Tallies', 'Every film on the reel, by its points.', scoreStripHTML(ranked))
         + grCard(6, 'How the methods went', 'Every method you graded on the reel, by Claude’s rank.', aimGradesHTML(ranked))
         + grCard(6, 'Arenas', 'Sub-genres on the reel, with their average score.', arenasHTML(ranked))}
       ${grCard(5, 'High scores', 'Record holders, with each film’s path on the reel.', `<div id="hsIn">${hsRows(H)}</div>`, grTabs('hs', HS_BOARDS, hsBoard))}
-      ${grCard(6, 'Stars', N ? `How ${N} film${N === 1 ? '' : 's'} spread across the stars.` : 'Stars come from each film’s score (95 and up is five stars).', stars)}
       ${grCard(6, 'By decade', 'Films on the reel by release decade, with their average stars.', decades)}
       ${grCard(12, 'The Memory Filter', `${nLF ? `${nLF} film${nLF === 1 ? '' : 's'} seen but not rated, by the door that stopped ${nLF === 1 ? 'it' : 'them'}.` : 'Every film so far has made it through all three doors.'}`, lf, '<button class="gr-btn" data-goto="lostfound">Lost &amp; Found</button>')}
     </div>
@@ -5507,12 +5502,12 @@ document.addEventListener('visibilitychange', () => document.body.classList.togg
 const PB = {
   terms: [
     ['Current Integrated View', 'My conceptual understanding of the runtime, shaped and molded from the experience(s) I had with the film. Only one view.'],
-    ['Core aim', 'What the film is trying to accomplish for itself: one aim, specific to this film and the circumstances of its release (when it came out, and what its sub-genre set out to do for an audience then). Only what it’s trying to accomplish in the movie theater: never a studio, business or franchise goal. Not how it delivers its effects (the methods) and not a plot summary. Claude writes it.'],
-    ['Methods', 'Four ways the film delivers its intended experiential effects for the viewer, in order to achieve the core aim. Conceived from the core aim but judged for their standing in the runtime. Claude writes them for this film (never a preset) and ranks them Central, Major, Secondary, Minor by how much the film relies on each. Each is graded only for its own parts of the core aim.'],
+    ['Core aim', 'The film’s sub-genre, as I labeled it at the Box Office: the arena it chose to play in. Unique to the film, but it can be shared with others in the same sub-genre.'],
+    ['Methods', 'Four ways the film delivers its intended experiential effects for the viewer, in order to achieve the core aim. Conceived from the core aim but judged for their standing in the runtime. Claude writes them for this film (never a preset), ranks them Central, Major, Secondary, Minor, and attaches every scene to exactly one of them.'],
     ['Material', 'Significant enough to influence. Material reasons that prevent a method from accomplishing its contribution to the core aim: Qualifies.'],
     ['Immaterial', 'Relevant and applicable, but not significant enough to influence. Immaterial reasons that keep me from saying a method triumphs: Preserves. With none, the method is the reason the core aim is mastered: Conquers.'],
-    ['Runtime span', 'How much of the film’s runtime a method spans, from Claude’s scene-by-scene rebuild. It alone sets the method’s weight in the score, so a Minor method can outweigh a Central one when the film leans on it more. Not adjustable: it’s inherent to the film.'],
-    ['Score', 'Out of 100, decimals included. Each method’s grade (Discredits 0, Debilitates 15, Qualifies 35, Preserves 60, Conquers 100), weighted by how much of the runtime it spans. Only Conquers on every method reaches 100, and only Discredits on every method reaches 0.'],
+    ['Minutes', 'Every scene belongs to exactly one method, so every minute of the runtime belongs to one method. Inherent to the film: not adjustable.'],
+    ['Tally', 'No cap. Each minute earns the points of its method’s grade: Discredits 1, Debilitates 2, Qualifies 3, Preserves 4, Conquers 5. A longer film can go higher; so can a better one. The film decides.'],
     ['Arena', 'The film’s specific sub-genre. Every film is judged on its own arena, even against a film from a different one.'],
     ['Showdown', 'The higher score wins. Only a tie (the same score to one decimal) comes to me: which does its own arena better.'],
   ],
@@ -5538,16 +5533,15 @@ function renderPlaybill() {
     ${it('▣', 'The poster', 'the DVD cover', 'A picture address for the film’s one-sheet.')}
     <p class="pb-note">The sub-genre goes to Claude with the film. In the booth, Claude researches the film itself, writes its aim and methods and breaks it into its scenes.</p>`;
   if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>Claude maps · I grade · the booth scores</small></div>
-    ${it('1', 'Send to Claude', 'one trip, one paste each way', 'Claude researches the film and writes its one core aim: what it is trying to accomplish for itself, given its release and my sub-genre. It rebuilds the runtime scene by scene and writes four methods, Central to Minor, by which the film delivers its effects to the viewer to achieve that aim, placing each where it is at work. It gives short reasons. It maps; it never grades.')}
+    ${it('1', 'Send to Claude', 'one trip, one paste each way', 'The core aim is my sub-genre from the Box Office. Claude researches the film, rebuilds the runtime scene by scene and writes four methods, Central to Minor, by which the film delivers its effects to the viewer to achieve that core aim. Every scene is attached to exactly one method. It gives short reasons. It maps; it never grades.')}
     ${it('2', 'Grade the methods', 'taken as a whole', 'Each method: taken as a whole, what does it do to the core aim? Discredits, Debilitates, Qualifies, Preserves or Conquers. That’s the buffer that bridges the gap between how the film delivers and what it’s trying to accomplish.')}
-    ${it('3', 'Score and lock', 'out of 100', 'The booth scores it from my grades, each method weighted by how much of the runtime it spans. I lock the gate: the film goes down to its showdowns, or waits in the queue.')}
+    ${it('3', 'Score and lock', 'no cap', 'The booth tallies it: every minute earns the points of the method it belongs to. I lock the gate: the film goes down to its showdowns, or waits in the queue.')}
     <div class="pb-axis"><span>This method ___ the core aim of the film · taken as a whole</span></div>
-    ${AIM_WEIGHTS.map((n, j) => it(String(j + 1), n, `${Math.round(B2_VAL[j + 1] * 100)}`, B2_RATE_DEF[j])).join('')}
+    ${AIM_WEIGHTS.map((n, j) => it(String(j + 1), n, `${j + 1} point${j ? 's' : ''} a minute`, B2_RATE_DEF[j])).join('')}
     <div class="pb-axis"><span>The score</span></div>
-    ${it('∑', 'Score', 'out of 100', 'Each method’s grade × its share of the runtime, divided by the total share. Only Conquers on every method reaches 100; only Discredits on every method reaches 0. Rounded to one decimal.')}
-    ${it('★', 'Stars', 'from the score', '0–14 ½ · 15–24 ★ · 25–34 ★½ · 35–44 ★★ · 45–54 ★★½ · 55–64 ★★★ · 65–74 ★★★½ · 75–84 ★★★★ · 85–94 ★★★★½ · 95–100 ★★★★★. A film’s stars never move when other films join the reel.')}
-    ${it('⏱', 'Runtime span', 'from Claude’s scenes', 'How much of the runtime a method spans. It alone sets the weight, so a Minor can overtake a Central. Inherent to the film, so not adjustable.')}
-    ${it('e.g.', 'An example', '70.3 · ★★★½', 'Central spans 30%, Preserves · Major 20%, Preserves · Secondary 15%, Qualifies · Minor 35%, Conquers. Points 18 + 12 + 5.25 + 35 = 70.25, so 70.3. The Minor spans the most and conquers, so it lifts the film most.')}`;
+    ${it('∑', 'Tally', 'no cap', 'Each method’s minutes × its points, added up. Rounded to one decimal. The higher tally wins the showdown; only an exact tie comes to me.')}
+    ${it('⏱', 'Minutes', 'from Claude’s scenes', 'Every scene is attached to exactly one method, so the four methods’ minutes add up to the whole runtime.')}
+    ${it('e.g.', 'An example', '350', 'A 100-minute film. Central holds 40 minutes, Preserves (4) = 160 · Major 30, Qualifies (3) = 90 · Secondary 20, Preserves (4) = 80 · Minor 10, Debilitates (2) = 20. Tally 350.')}`;
   if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>Definitions · in my own words</small></div>
     ${PB.terms.map(term).join('')}
     <div class="pb-axis" style="margin-top:14px"><span>This method ___ the core aim of the film · taken as a whole</span></div>
@@ -5709,8 +5703,8 @@ $('#office').addEventListener('click', async e => {
     if (!confirm(all ? 'Start fresh: clear all booth work AND the reel, showdowns, records and Vault history? Your film list stays. A backup downloads first.' : 'Start fresh: clear all booth work (flaws, strengths, aims and Claude’s readings)? Tiers and the reel stay. A backup downloads first.')) return;
     exportBackup();
     if (active) endWorkflow();
-    const BOOTH = ['dets', 'beats', 'aims', 'aim', 'aimOne', 'aimWhy', 'carry', 'scenes', 'mapKey', 'mapMode', 'mapSources', 'mapEngine', 'mapCut', 'aimSrc', 'mapWhy', 'flagsOk', 'plot', 'plotSrc', 'cuts', 'cutsOk', 'wild', 'footprint'];
-    db.films.forEach(f => { BOOTH.forEach(k => delete f[k]); f.dets = []; f.beats = []; f.aims = []; if (all) { delete f.mag; delete f.M; delete f.score; ['strikes', 'strikeCount', 'locked', 'comp'].forEach(k => delete f[k]); } });
+    const BOOTH = ['dets', 'beats', 'aims', 'aim', 'aimOne', 'aimWhy', 'mapV', 'carry', 'scenes', 'mapKey', 'mapMode', 'mapSources', 'mapEngine', 'mapCut', 'aimSrc', 'mapWhy', 'flagsOk', 'plot', 'plotSrc', 'cuts', 'cutsOk', 'wild', 'footprint'];
+    db.films.forEach(f => { BOOTH.forEach(k => delete f[k]); f.dets = []; f.beats = []; f.aims = []; if (all) { delete f.mag; delete f.M; delete f.score; delete f.sv; ['strikes', 'strikeCount', 'locked', 'comp'].forEach(k => delete f[k]); } });
     if (all) { db.wheel = []; db.matches = []; db.wheelLog = []; db.archives = []; db.ties = {}; db.ladders = { M: {} }; delete db.archive; delete db.settings.sdBal; vaultOpen.clear(); }
     rebuild();
     officeMsg.fresh = (await persist()) ? `✓ ${all ? 'Everything ranked was cleared' : 'Booth work was cleared'} · your backup downloaded first` : 'Cleared here, but not saved to the cloud';
