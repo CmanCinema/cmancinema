@@ -2232,6 +2232,9 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .flt-defs div{border-left:2px solid rgba(242,181,82,.45);padding:2px 0 2px 10px}
 .flt-defs dt{font:700 10.5px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#f2b552}
 .flt-defs dd{margin:3px 0 0;font:500 13.5px/1.4 var(--body);color:rgba(243,230,200,.82)}
+.flt-ex{margin:14px 0 0;text-align:left;display:flex;flex-direction:column;gap:8px}
+.flt-ex p{margin:0;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.25);border:1px dashed rgba(242,181,82,.35);font:italic 500 14px/1.45 var(--body);color:rgba(243,230,200,.85)}
+.flt-ex b{display:block;font:700 10.5px var(--serif);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#f2b552;margin-bottom:3px}
 .flt-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
 .flt-c{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px 16px 14px;border-radius:12px;border:1.5px solid;background:rgba(0,0,0,.28);cursor:pointer;color:#efe3c4;transition:transform .12s,box-shadow .12s,background .12s}
 .flt-c:hover,.flt-c:focus-visible{transform:translateY(-2px);outline:none}
@@ -2624,27 +2627,44 @@ const uid = () => String(Date.now()) + Math.random().toString(36).slice(2, 8);
 const MAG_LV = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];   // the star levels, top of the reel first; showdowns sort each level from the inside
 const STAR_NAMES = { 10: 'Amazing', 9: 'Awesome', 8: 'Great', 7: 'Cool', 6: 'Good', 5: 'Alright', 4: 'Meh', 3: 'Lame', 2: 'Bad', 1: 'Garbage' };
 // how the filter gets there: each level's meaning, from the statements
-const STAR_HOW = { 10: 'All a 9 is, plus the inspired piece: at least once in its history with me, its brilliance inspired the creativity in me that makes me a cinephile. It can get me to become devoted.', 9: 'At least once in its history with me, the reaction to the film was one of awe: a blend of wonder, admiration and reverence. It never reached the inspired piece.', 8: 'Beyond better than just good, without a reaction of awe: a larger-in-size-or-amount judgement that strongly resembles at least one of very high quality/appeal, a persistent standout superlative-like entertainment, or notable importance (influence).', 7: 'Better than just good but not quite great.', 6: 'At least good, but not better than just good.', 5: 'Satisfactory (as in acceptable), but not especially “good.”', 4: 'Not even satisfactory, but not worse than mediocre.', 3: 'Worse than just mediocre but not quite bad.', 2: 'Bad, but not irredeemable in attempt.', 1: 'Irredeemable in attempt.' };
-// what the top of the filter means, in my words
-const AWE_DEFS = [
-  ['Awe', 'A powerful emotion that blends reverence, wonder and admiration. A 9 has to have a blend of all three.'],
-  ['Wonder', 'A cognitive, shock-like quality: the realization that what I encountered is larger than my usual framework.'],
-  ['Admiration', 'Recognition of greatness: impressiveness, achievement, mastery, power, beauty at work.'],
-  ['Reverence', 'Humility before the work: a sense that it deserves deeper respect rather than casual consumption.'],
-  ['Inspired', 'The 10’s extra piece: the brilliance that inspires the creativity in me and makes me a cinephile, whether thinking about it in reflection, wanting to revisit it, or sparking ideas. It comes down to whether it can get me to become devoted.'],
-  ['Great (an 8)', 'A larger-in-size-or-amount judgement of one, or all, of: very high quality/appeal; a persistent, standout, superlative-like form of entertainment; notable importance (influence). It needs only one, but has to strongly resemble it.']
+const STAR_HOW = {
+  10: 'Great, all three pillars of awe, and at least once in its history with me it opened the door to devotion: an indescribable level of attachment.',
+  9: 'Great, with all three pillars of awe (wonder, admiration, reverence), but the door stays closed: a monument, awesome and complete.',
+  8: 'It towers in quality (excellence), entertainment (engagement) or importance (meaningfulness), but I can’t commit to all three pillars of awe.',
+  7: 'Better than just good but not quite great: it passes both checks, effective execution and personal distinctness, but nothing towers.',
+  6: 'Good: it passes one check, effective execution or personal distinctness, but not both.',
+  5: 'Satisfactory (as in acceptable): overall functioning fine and watchable, but it passes neither check.',
+  4: 'Not even satisfactory, but not worse than mediocre.', 3: 'Worse than just mediocre but not quite bad.', 2: 'Bad, but not irredeemable in attempt.', 1: 'Irredeemable in attempt.' };
+// the showdown: the level is settled; this sizes up the film's standing in its own sub-genre
+const STAR_Q = Object.fromEntries(MAG_LV.map(l => [l, l >= 5 ? 'Which film does its arena better?' : 'Which film does its arena less worse?']));
+const STAR_CMP = Object.fromEntries(MAG_LV.map(l => [l, l >= 5 ? 'does its arena better' : 'does its arena less worse']));
+// the filter: agree to land, disagree to move. The labels are results: I answer what's underneath, never "is it good?"
+const CHECKS = [
+  ['Check 1 · Execution', 'A certain effectiveness that meets my threshold.'],
+  ['Check 2 · Personal distinctness', 'Looking at what the film is or is trying to be: what does it bring to the table? A certain style or standout quality that meets my threshold. Not what I expected going in.'],
+  ['Conflicts', 'Anything I detect that conflicts with my View from a check’s standpoint means it doesn’t pass that check, even if it’s well executed or has some flair.']
 ];
-// the showdown, in the words that put the film in its level: from Alright up the more wins, from Meh down the less wins
-const STAR_Q = { 10: 'Which film spawned more inspiration in my View?', 9: 'To which film was the reaction more one of awe?', 8: 'Which is more great, short of awe?', 7: 'Which is further beyond just good, short of great?', 6: 'Which is more good, short of better than good?', 5: 'Which is more satisfactory (as in acceptable)?', 4: 'Which falls less short of satisfactory?', 3: 'Which is less worse than mediocre?', 2: 'Which is more redeemable in attempt?', 1: 'Whose attempt is less irredeemable?' };
-const STAR_CMP = { 10: 'spawned more inspiration in my View', 9: 'drew a reaction more of awe', 8: 'is more great (short of awe)', 7: 'is further beyond just good (short of great)', 6: 'is more good (short of better than good)', 5: 'is more satisfactory (as in acceptable)', 4: 'falls less short of satisfactory', 3: 'is less worse than mediocre', 2: 'is more redeemable in attempt', 1: 'has the less irredeemable attempt' };
-// the filter: agree to land, disagree to move up or down
 const FILTER = {
-  start: { s: 'Satisfactory (as in acceptable), but not especially “good.”', opts: [['Agree', '5'], ['Disagree · it’s at least good', 'up'], ['Disagree · it’s not even satisfactory', 'down']] },
-  up: { s: 'Better than just good but not quite great.', opts: [['Agree', '7'], ['Disagree · it’s not better than good', '6'], ['Disagree · it’s neither', 'top']] },
-  top: { s: 'It ever once reached awe-inspired status in my View.', note: 'It only has to have reached this point at least once in its history with me.', defs: true, opts: [['Agree · awe, plus the inspired piece: it can get me to become devoted', '10'], ['Disagree · but the reaction to the film was one of awe: wonder, admiration and reverence together', '9'], ['Disagree · neither, but it strongly resembles high quality/appeal, standout entertainment or importance', '8']] },
+  start: { s: 'Satisfactory (as in acceptable), but not especially “good.”',
+    defs: [['Acceptable', 'Overall functioning fine and watchable.'], ['The line below', 'An objection I can’t ignore to the functioning or watchability puts it in the bottom run for consideration.'], ...CHECKS, ['At least good', 'It passes at least one of the two checks.']],
+    opts: [['Agree · acceptable: functioning fine and watchable, but it passes neither check', '5'], ['Disagree · it’s at least good: it passes at least one check', 'up'], ['Disagree · it’s not even satisfactory: an objection I can’t ignore to the functioning or watchability', 'down']] },
+  up: { s: 'Better than just good but not quite great.',
+    defs: [...CHECKS, ['One, not both', 'Good: well executed or some flair, but not both cleanly. That’s why it’s just good.'], ['Both', 'Cool: elevated craft and a strong impression are the results, not the questions. A 7 usually has some quality, some influence and entertainment, and is standout itself.'], ['Great', 'A larger-in-size-or-amount judgement: it towers over at least one of quality (a threshold of excellence), entertainment (a threshold of engagement) or importance (a threshold of meaningfulness).']],
+    opts: [['Agree · it passes both checks, but nothing towers', '7'], ['Disagree · it’s not better than just good: one check, not both', '6'], ['Disagree · it’s great: it towers in quality, entertainment or importance', 'pillars']] },
+  pillars: { s: 'I can commit to all three pillars of awe.',
+    note: 'All three are judgement calls, and they blend. Each has to meet my threshold: (A) can I feel it legit, and (B) is it personified enough. If I can’t say yes to all three, it’s not a 9.',
+    defs: [['Wonder · the mind', 'Having the realization: what I encountered is larger than my usual framework, a sort of profoundness or altering. It doesn’t have to be big. Not judged by shocking moments, or by what it isn’t (it doesn’t have to be a mind-bender).'], ['Admiration · the senses', 'The craft: the technical I see or hear on the screen, superficially, as experienced.'], ['Reverence · the emotion', 'Less technical: a certain sense of something deeper going on on the screen, as experienced.']],
+    ex: [['1917 · Great', 'Admiration, yes: the one-take shot, the atmosphere, the race against the clock. Reverence, yes: the weight in the lulls, when he stops during his mission: the friend dying, the remembering while getting picked up, seeking refuge with the baby. Wonder, no: I never had the realization. It’s a summer blockbuster that’s well done, and I don’t carry an esteem of realization past that. An 8.']],
+    opts: [['Agree · wonder, admiration and reverence all meet my threshold', 'door'], ['Disagree · I can’t commit to one or more: it’s great, but not awe', '8']] },
+  door: { s: 'It ever once opened the door to devotion.',
+    note: 'My feel. It only has to happen once in its history with me.',
+    defs: [['Devotion', 'The threshold for a 10: an indescribable level of attachment. Not quite enduring, though it can be; not quite affect. When it happens, I’ll have known it.'], ['Open door', 'It opened something in me: a doorway into my own thoughts and creativity.'], ['Closed door', 'A monument: everything happens inside the runtime and it clicks shut. I look at it from a closed perspective, even though it’s awesome.']],
+    ex: [['Cinema Paradiso · Amazing', 'Seen once, and it opened something in me.'], ['His Girl Friday · Awesome', 'Seen four times, and never once did it really open that door.']],
+    opts: [['Agree · the door opened, even once', '10'], ['Disagree · it’s a closed monument', '9']] },
   down: { s: 'Worse than just mediocre but not quite bad.', opts: [['Agree', '3'], ['Disagree · it’s not worse than mediocre', '4'], ['Disagree · it’s neither', 'bottom']] },
   bottom: { s: 'Irredeemable in attempt.', opts: [['Agree', '1'], ['Disagree', '2']] }
 };
+const FLT_UP = /^(up|pillars|door)$/;
 function fltWalk(path) {
   let node = 'start';
   for (const [n, c] of (Array.isArray(path) ? path : [])) {
@@ -3694,25 +3714,25 @@ function renderBooth() {
   $('#b2Panel').innerHTML = fltHTML(r, W);
   $('#b2Foot').innerHTML = `<button class="bx-link" data-cancelwf>${active.mode === 'new' && !evaluated(r) && !r.watched ? 'Withdraw this ticket' : 'Cancel · put everything back'}</button>`;
 }
-const FLT_RANGE = { start: [1, 10], up: [6, 10], top: [8, 10], down: [1, 4], bottom: [1, 2] };
+const FLT_RANGE = { start: [1, 10], up: [6, 10], pillars: [8, 10], door: [9, 10], down: [1, 4], bottom: [1, 2] };
 const fltRange = v => /^\d+$/.test(v) ? [+v, +v] : FLT_RANGE[v];
 function fltLadder(lo, hi, land) {
   return `<aside class="flt-ladder" aria-label="The ten levels"><span class="flt-lk">The levels</span>${MAG_LV.map(l => `<div class="flt-lv ${land === l ? 'land' : l >= lo && l <= hi ? 'in' : 'out'}" data-lv="${l}"><b>${STAR_NAMES[l]}</b>${starsHTML(starOut(l))}</div>`).join('')}</aside>`;
 }
 function fltHTML(r, W) {
   const was = evaluated(r) ? r.mag : null, onReel = db.wheel.includes(r.id);
-  const trail = bt.fp.map(([n, c], i) => { const o = FILTER[n].opts.find(x => x[1] === c); return `<button class="flt-done" data-fl="back" data-i="${i}" title="Change this answer"><span class="no">${i + 1}</span><span class="st">${esc(FILTER[n].s)}</span><b class="${/^\d+$/.test(c) ? 'k-land' : o && /up|top/.test(c) ? 'k-up' : 'k-down'}">${esc(o ? o[0].split(':')[0] : '')}</b><em>change</em></button>`; }).join('');
+  const trail = bt.fp.map(([n, c], i) => { const o = FILTER[n].opts.find(x => x[1] === c); return `<button class="flt-done" data-fl="back" data-i="${i}" title="Change this answer"><span class="no">${i + 1}</span><span class="st">${esc(FILTER[n].s)}</span><b class="${/^\d+$/.test(c) ? 'k-land' : o && FLT_UP.test(c) ? 'k-up' : 'k-down'}">${esc(o ? o[0].split(':')[0] : '')}</b><em>change</em></button>`; }).join('');
   if (!W.star) {
     const F = FILTER[W.node], [lo, hi] = FLT_RANGE[W.node];
     const choice = ([t, v]) => {
-      const [verb, why] = t.split(' · '), land = /^\d+$/.test(v), [a, b] = fltRange(v), kind = v === F.opts[0][1] ? 'agree' : land ? 'land' : /up|top/.test(v) ? 'up' : 'down';
+      const [verb, why] = t.split(' · '), land = /^\d+$/.test(v), [a, b] = fltRange(v), kind = v === F.opts[0][1] ? 'agree' : land ? 'land' : FLT_UP.test(v) ? 'up' : 'down';
       const out = land ? `<span class="flt-out">Lands at <b>${STAR_NAMES[+v]}</b> ${starsHTML(starOut(+v))}</span>`
-        : `<span class="flt-out">${kind === 'up' ? '↑ Up' : '↓ Down'} · one more statement · <b>${STAR_NAMES[b]}</b> to <b>${STAR_NAMES[a]}</b></span>`;
+        : `<span class="flt-out">${FLT_UP.test(v) ? '↑ Up' : '↓ Down'} · one more statement · <b>${STAR_NAMES[b]}</b> to <b>${STAR_NAMES[a]}</b></span>`;
       return `<button class="flt-c k-${kind}" data-fl="pick" data-v="${v}" data-lo="${a}" data-hi="${b}"><span class="flt-verb">${esc(verb)}</span><span class="flt-why">${why ? esc(why) : kind === 'agree' ? 'The statement fits it.' : 'The statement doesn’t fit it.'}</span>${out}</button>`;
     };
     return `<div class="flt-wrap"><div class="flt-main">
       ${trail ? `<div class="flt-trail">${trail}</div>` : ''}
-      <div class="flt-card"><span class="flt-k">Statement ${bt.fp.length + 1} · do you agree?</span><p class="flt-s">${esc(F.s)}</p>${F.note ? `<p class="flt-note">${esc(F.note)}</p>` : ''}${F.defs ? `<dl class="flt-defs">${AWE_DEFS.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}</div>
+      <div class="flt-card"><span class="flt-k">Statement ${bt.fp.length + 1} · do you agree?</span><p class="flt-s">${esc(F.s)}</p>${F.note ? `<p class="flt-note">${esc(F.note)}</p>` : ''}${F.defs ? `<dl class="flt-defs">${F.defs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}${F.ex ? `<div class="flt-ex">${F.ex.map(([k, v]) => `<p><b>For example · ${esc(k)}</b>${esc(v)}</p>`).join('')}</div>` : ''}</div>
       <div class="flt-choices">${F.opts.map(choice).join('')}</div>
       ${bt.fp.length ? `<div class="flt-back"><button class="bx-link" data-fl="back" data-i="${bt.fp.length - 1}">← Back one</button></div>` : ''}
     </div>${fltLadder(lo, hi, null)}</div>`;
@@ -4087,7 +4107,7 @@ function renderAsk() {
   S.delay = 0;
   $('#screenCard').innerHTML = `<div class="k">The Screening Room · ${VIA_SHOW[S.via] || ''}${esc(A.title)} · the showdown · battle ${S.battles.length + 1} · your answer</div>
     <h2 class="db-q">${STAR_Q[l] || 'Which ranks higher?'}</h2>
-    <p class="db-sd">Both are ${STAR_NAMES[l] || ''} · <b>${l >= 5 ? 'the more' : 'the less'} ${STAR_NAMES[l] || ''} ranks higher</b></p>
+    <p class="db-sd">Both are ${STAR_NAMES[l] || ''} · <b>its standing in its own sub-genre</b></p>
     ${doubleBillHTML(A, B, { ax, level: l, oppRank: q.oppRank, of: pool.length, arriving: true, tagA: VIA_SHOW[S.via] ? VIA_SHOW[S.via].replace(' · ', '') : 'The new film', tagB: `${lineup} · #${q.oppRank}` })}`;
   drum.innerHTML = pool.map(id => slotHTML(byId(id), false)).join('');
   drum.querySelectorAll('.slot').forEach(el => el.classList.toggle('peek', el.dataset.id === q.opp));
@@ -4959,8 +4979,9 @@ const PB = {
     ['The filter', 'A few statements, each agreed or disagreed with, that land the film on one of ten levels. Every level has exactly one path to it.'],
     ['Level', 'Amazing, Awesome, Great, Cool, Good, Alright, Meh, Lame, Bad, Garbage: 5 stars down to ½, in halves. The name and stars show; the statements are how the film got there.'],
     ['Arena', 'The film’s specific sub-genre, from the Box Office.'],
-    ...AWE_DEFS,
-    ['Showdown', 'Only films of the same level meet, and every showdown is my call: which better exemplifies the level in my View, for the better. From Alright up, the more wins; from Meh down, the less wins.'],
+    ['Results, not questions', 'The labels and what they mean (acceptable, good, elevated craft, a strong impression, great, awe) are results. I answer what’s underneath them.'],
+    ...FILTER.start.defs.slice(0, 2), ...CHECKS, ...FILTER.up.defs.slice(-1), ...FILTER.pillars.defs, ['The pillars’ threshold', FILTER.pillars.note], ...FILTER.door.defs,
+    ['Showdown', 'Only films of the same level meet, and every showdown is my call. The level is already classified; the showdown sizes up the film’s standing in its own specific sub-genre: which film does its arena better (Alright and up), or less worse (Meh and down).'],
     ['Stats', 'Every number on a film comes from its battles and its place on the reel.'],
   ],
 };
@@ -4985,25 +5006,28 @@ function renderPlaybill() {
     ${it('▣', 'The poster', 'the Blu-ray or DVD cover', 'A picture address for the film’s cover: search Google for the Blu-ray or the DVD.')}
     <p class="pb-note">The sub-genre is the film’s arena, shown with it on the reel and the Double Bill.</p>`;
   if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>The filter · agree to land, disagree to move</small></div>
-    ${it('1', 'Start', '2½★ · Alright', `${FILTER.start.s} Agree: Alright. Disagree because it’s at least good: up. Disagree because it isn’t even satisfactory: down.`)}
-    ${it('↑', 'Up', '3½★ · Cool', `${FILTER.up.s} Agree: Cool. Disagree, it’s not better than good: Good. Disagree, it’s neither: the top.`)}
-    ${it('★', 'The top', '5★ · 4½★ · 4★', `${FILTER.top.s} It only has to have reached it once in its history with me. Agree (awe plus the inspired piece): Amazing. Disagree, but the reaction to the film was one of awe (wonder, admiration and reverence together): Awesome. Neither, but it strongly resembles very high quality/appeal, standout entertainment or importance: Great.`)}
+    ${it('1', 'Start', '2½★ · Alright', `${FILTER.start.s} Agree (acceptable, passes neither check): Alright. Disagree, it’s at least good (passes at least one check): up. Disagree, not even satisfactory (an objection I can’t ignore to the functioning or watchability): down.`)}
+    ${it('2', 'Up', '3½★ · Cool', `${FILTER.up.s} Agree (both checks, nothing towers): Cool. Disagree, one check but not both: Good. Disagree, it’s great (it towers in quality, entertainment or importance): the pillars.`)}
+    ${it('3', 'The pillars', '4★ · Great', `${FILTER.pillars.s} Wonder (the mind), admiration (the senses), reverence (the emotion). Agree: the door. Disagree, I can’t commit to one or more: Great.`)}
+    ${it('4', 'The door', '5★ · 4½★', `${FILTER.door.s} Agree, the door opened (devotion), even once: Amazing. Disagree, a closed monument: Awesome.`)}
     ${it('↓', 'Down', '1½★ · Lame', `${FILTER.down.s} Agree: Lame. Disagree, it’s not worse than mediocre: Meh. Disagree, it’s neither: the bottom.`)}
     ${it('▽', 'The bottom', '½★ · 1★', `${FILTER.bottom.s} Agree: Garbage. Disagree: Bad.`)}
+    <div class="pb-axis"><span>For example</span></div>
+    ${[...FILTER.pillars.ex, ...FILTER.door.ex].map(([k, v]) => it('e.g.', esc(k), '', esc(v))).join('')}
     <div class="pb-axis"><span>The ten levels</span></div>
     ${MAG_LV.map(l => it(starNum(l) + '★', STAR_NAMES[l], '', esc(STAR_HOW[l]))).join('')}
     <p class="pb-note">Then I lock the gate: the film goes down to its level’s showdowns, or waits in the queue.</p>`;
   if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>Definitions · in my own words</small></div>
     ${PB.terms.map(term).join('')}
-    <div class="pb-axis" style="margin-top:14px"><span>The showdown question at each level</span></div>
-    ${MAG_LV.map(l => term([`${starNum(l)}★ · ${STAR_NAMES[l]}`, esc(STAR_Q[l])])).join('')}
+    <div class="pb-axis" style="margin-top:14px"><span>The showdown question</span></div>
+    ${term(['Alright and up', esc(STAR_Q[5])])}${term(['Meh and down', esc(STAR_Q[4])])}
     <p class="pb-note">The reel runs Amazing at the top down to Garbage, each level in my showdown order.</p>`;
   if (pbTab === 'Q') {
-    const ex = [{ title: 'Heat', M: 7 }, { title: 'Casablanca', M: 7 }];
+    const ex = [{ title: 'Terminator 2', M: 8 }, { title: 'Strangers on a Train', M: 8 }];
     body = `<div class="pb-sec">Act III · The Showdown<small>Same level only · always my call</small></div>
-      <div class="pb-it here"><span class="n">?</span><div class="pb-q">${showdownStatement(ex[0], ex[1])}<i>At Cool: ${esc(STAR_Q[7])}</i></div></div>
+      <div class="pb-it here"><span class="n">?</span><div class="pb-q">${showdownStatement(ex[0], ex[1])}<i>Both are Great: is Terminator 2 in higher standing of sci-fi action than Strangers on a Train is of psychological thriller?</i></div></div>
       ${it('⚖', 'Same level only', 'levels never meet', 'An 8 only battles 8s, a 3 only battles 3s. The level is settled by the filter; the showdowns sort each level from the inside.')}
-      ${it('↕', 'More or less', 'the midpoint flips', 'From Alright up, the film that is more of its level ranks higher. From Meh down, the film that is less of its level ranks higher.')}
+      ${it('↕', 'One question', 'its arena', 'The level is already classified. The showdown sizes up each film’s standing in its own specific sub-genre: which does its arena better (Alright and up), or less worse (Meh and down). Never the pillars or the checks again.')}
       ${it('▤', 'One level, a binary search', 'a few showdowns', 'A new film meets its own level. Each showdown narrows its spot until it lands.')}
       ${it('⇅', 'The reel', 'top down', 'Amazing first, Garbage last, each level in my showdown order.')}
       ${it('🎞', 'The Double Bill', 'the screen', 'Reel numbers, peak, record and form, its spot in the level, the level and the arena.')}
