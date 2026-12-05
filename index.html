@@ -2228,13 +2228,14 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .flt-k{display:block;font:700 11px var(--serif);letter-spacing:.2em;text-transform:uppercase;color:#f2b552}
 .flt-s{margin:12px 0 0;font:italic 600 clamp(22px,2.6vw,30px)/1.3 var(--serif);color:#fff3d6}
 .flt-note{margin:10px 0 0;font:500 14px/1.4 var(--body);color:rgba(243,230,200,.7)}
+.flt-defs.one{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto;text-align:center}.flt-defs.one div{border-left:0;border-top:1px solid rgba(242,181,82,.3);padding:8px 0 0}
 .flt-defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 14px;margin:14px 0 0;text-align:left}
 .flt-defs div{border-left:2px solid rgba(242,181,82,.45);padding:2px 0 2px 10px}
 .flt-defs dt{font:700 10.5px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#f2b552}
 .flt-defs dd{margin:3px 0 0;font:500 13.5px/1.4 var(--body);color:rgba(243,230,200,.82)}
-.flt-ex{margin:14px 0 0;text-align:left;display:flex;flex-direction:column;gap:8px}
-.flt-ex p{margin:0;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.25);border:1px dashed rgba(242,181,82,.35);font:italic 500 14px/1.45 var(--body);color:rgba(243,230,200,.85)}
-.flt-ex b{display:block;font:700 10.5px var(--serif);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#f2b552;margin-bottom:3px}
+
+
+
 .flt-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
 .flt-c{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px 16px 14px;border-radius:12px;border:1.5px solid;background:rgba(0,0,0,.28);cursor:pointer;color:#efe3c4;transition:transform .12s,box-shadow .12s,background .12s}
 .flt-c:hover,.flt-c:focus-visible{transform:translateY(-2px);outline:none}
@@ -2260,53 +2261,53 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .flt-dots{display:flex;gap:6px}.flt-dots i{width:8px;height:8px;border-radius:50%;background:rgba(242,181,82,.2)}.flt-dots i.done{background:rgba(242,181,82,.6)}.flt-dots i.now{background:#ffd98a;box-shadow:0 0 8px #f2b552}
 .flt-card .flt-s{text-align:center;margin:16px 0 4px}
 .flt-card .flt-note{text-align:center;max-width:640px;margin:8px auto 0;font:italic 500 15px/1.45 var(--body)}
-.fp-terms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
-.fp-terms p{margin:0;padding:9px 12px;border-radius:8px;background:rgba(0,0,0,.22);font:500 13.5px/1.4 var(--body);color:rgba(243,230,200,.82)}
-.fp-terms b{display:block;font:700 10px var(--serif);letter-spacing:.16em;text-transform:uppercase;color:#f2b552;margin-bottom:2px}
-.fp-scale{margin:14px 0 0;border:1px solid rgba(242,181,82,.25);border-radius:12px;overflow:hidden}
-.fs-row{display:grid;grid-template-columns:128px minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid rgba(242,181,82,.14);transition:opacity .2s}
-.fs-row>*{padding:11px 14px;margin:0}
-.fs-row p{font:500 14.5px/1.4 var(--body);color:#efe3c4;border-left:1px solid rgba(242,181,82,.12)}
-.fs-row p i{display:none}
-.fs-head{border-top:0;background:rgba(0,0,0,.3)}
-.fs-head b{padding:9px 14px;font:700 12px var(--serif);letter-spacing:.16em;text-transform:uppercase;color:#ffd98a;border-left:1px solid rgba(242,181,82,.12)}
-.fs-head b small{display:block;font:italic 500 12px var(--body);letter-spacing:0;text-transform:none;color:rgba(243,230,200,.6)}
-.fs-lv{display:flex;flex-direction:column;gap:3px;justify-content:center}
-.fs-lv b{font:700 12px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#efe3c4}
-.fs-lv .srate{font-size:11px}.fs-lv .srate b{display:none}
-.fs-lv em{font:italic 600 12px var(--body);color:#9fe0c4}
-.fs-row.on{background:linear-gradient(90deg,rgba(242,181,82,.16),rgba(242,181,82,.05))}
-.fs-row.on .fs-lv b{color:#ffd98a}
-.fs-row.on:first-of-type{box-shadow:inset 3px 0 0 #f2b552}
-.fs-row.on{box-shadow:inset 3px 0 0 #f2b552}
-.fs-row.done{opacity:.5}.fs-row.done .fs-lv em{color:#9fe0c4}
-.fs-row.off{opacity:.32}
-.fp-foot{display:flex;gap:8px;align-items:flex-start;margin:10px 2px 0;font:italic 500 13px/1.4 var(--body);color:rgba(243,230,200,.65)}.fp-foot span{color:#f2b552;font-style:normal}
-.fp-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 0}
-.fp-pill{position:relative;padding:16px 18px 16px;border-radius:12px;border:1px solid rgba(242,181,82,.35);background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));overflow:hidden}
-.fp-pill.high{background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(242,181,82,.12))}
-.fp-pill.deep{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(196,32,47,.16));border-color:rgba(220,110,110,.4)}
-.fp-ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(242,181,82,.15);color:#ffd98a;font-size:17px;margin-bottom:8px}
-.fp-pill.deep .fp-ic{background:rgba(220,110,110,.18);color:#f2a8a0}
-.fp-pill>b{display:block;font:700 20px var(--serif);letter-spacing:.06em;color:#fff3d6}
-.fp-pill>em{display:block;font:700 10.5px var(--serif);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#f2b552;margin:3px 0 8px}
-.fp-pill.deep em{color:#f2a8a0}
-.fp-pill p{margin:0;font:500 14.5px/1.45 var(--body);color:rgba(243,230,200,.88)}
-.fp-arrow{position:absolute;right:14px;top:10px;font:700 34px var(--serif);color:rgba(242,181,82,.18)}.fp-pill.deep .fp-arrow{color:rgba(220,110,110,.22)}
-.fp-wonder{margin:16px auto 0;max-width:620px;text-align:center;padding:20px 22px;border-radius:14px;border:1px solid rgba(255,217,138,.5);background:radial-gradient(ellipse at top,rgba(255,217,138,.18),rgba(0,0,0,.3) 70%);box-shadow:0 0 34px rgba(242,181,82,.12)}
-.fp-wonder .fp-ic{width:42px;height:42px;font-size:22px}
-.fp-wonder>b{display:block;font:700 22px var(--serif);letter-spacing:.06em;color:#fff3d6}
-.fp-wonder p{margin:8px 0 0;font:500 15px/1.5 var(--body);color:rgba(243,230,200,.88)}
-.fp-cog{display:block;font:700 10.5px var(--serif);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#f2b552;margin:4px 0 0}
-.fp-res{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
-.fp-res span{padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(242,181,82,.25);font:500 12.5px var(--body);color:rgba(243,230,200,.8)}.fp-res b{color:#ffd98a}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .flt-c .flt-why{font-size:14px}
 @media (max-width:800px){
-  .fp-terms,.fp-duo{grid-template-columns:1fr}
-  .fs-head{display:none}
-  .fs-row{grid-template-columns:1fr}.fs-row p{border-left:0;padding-top:0}.fs-row p i{display:block;font:700 9.5px var(--serif);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#f2b552;margin-bottom:2px}
-  .fs-lv{flex-direction:row;align-items:center;gap:8px;padding-bottom:6px}
-  .fs-row.off{display:none}
+  
+  
+  
+  
+  
   .flt-card{padding:18px 14px}
 }
 .flt-land{text-align:center;margin:18px auto 0;max-width:560px}
@@ -2682,14 +2683,13 @@ const MAG_LV = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];   // the star levels, top of the
 const STAR_NAMES = { 10: 'Amazing', 9: 'Awesome', 8: 'Great', 7: 'Cool', 6: 'Good', 5: 'Alright', 4: 'Meh', 3: 'Lame', 2: 'Bad', 1: 'Garbage' };
 // how the filter gets there: each level's meaning, from the statements
 const STAR_HOW = {
-  10: 'Admiration and reverence, plus the icing on the cake: wonder, the cognitive piece, the realization. It generates.',
-  9: 'It takes it to a whole new level: high enough for technical admiration and deep enough for non-technical reverence, but not the realization. It monuments.',
-  8: 'Its effectiveness resembles excellence and its appeal resembles impactful to me, but not both admiration and reverence. It towers.',
-  7: 'Its effectiveness is especially effective and its appeal especially appealing, but they don’t both resemble excellence and impactful. It elevates.',
-  6: 'For what it’s trying to be, a certain effectiveness and a certain appeal beyond the standard, but not both especially so.',
-  5: 'Satisfactory (as in acceptable): overall functioning fine and watchable, but not both a certain effectiveness and a certain appeal beyond the standard.',
+  10: 'Its effect becomes affect: so extraordinary it profoundly alters my broader conception of what that kind of experience can be. It generates.',
+  9: 'Its effect lands as artistry to me, but doesn’t become affect. It monuments.',
+  8: 'Its effect lands as outstanding to me, but not as artistry. It towers.',
+  7: 'Its effect lands as impressive to me, but not as outstanding. It elevates.',
+  6: 'For what it’s trying to be, its effect lands beyond the standard, but not as impressive.',
+  5: 'Satisfactory (as in acceptable): overall functioning fine and watchable, but its effect doesn’t land beyond the standard.',
   4: 'Not even satisfactory, but not worse than mediocre.', 3: 'Worse than just mediocre but not quite bad.', 2: 'Bad, but not irredeemable in attempt.', 1: 'Irredeemable in attempt.' };
-// the showdown: the level is settled; this sizes up the film's standing in its own sub-genre
 // the showdown at each level: one holistic call on that level's outcome, my experience of one film against the other (never its components)
 const STAR_Q = {
   10: 'Which film generated more in me?',
@@ -2708,50 +2708,33 @@ const OUTCOMES = [
 ];
 const STAR_CMP = { 10: 'generated more in me', 9: 'stands as the greater landmark in my experience', 8: 'stood taller in my experience', 7: 'lifted my experience higher', 6: 'was more good in my experience', 5: 'was more acceptable in my experience', 4: 'is less Meh', 3: 'is less Lame', 2: 'is less Bad', 1: 'is less Garbage' };
 // the filter: agree to land, disagree to move. The labels are results: I answer what's underneath, never "is it good?"
-const CHECKS = [
-  ['Execution · effectiveness', 'For what it’s trying to be: is there a certain effectiveness? (Good) Is that effectiveness especially effective? (Cool) Does that effectiveness resemble excellence to me? (Great)'],
-  ['Expectation · appeal', 'For what it’s trying to be: is there a certain appeal beyond the standard? (Good) Is that appeal especially appealing? (Cool) Does that appeal resemble as impactful to me? (Great)'],
-  ['As experienced', 'Every one of these judgements is as experienced, and any conflict with my View is built into the judgement, from Good through Awesome.'],
-  ['Results, not questions', 'At least a Cool, it elevates. At least a Great, it towers. An Awesome monuments. An Amazing generates. Outcomes only, never the question.']
-];
+// the filter: one ladder of the effect. Yes at Good jumps to Great; no at Great steps back to Cool; no at Cool lands on Good.
+const EFFECT_DEFS = {
+  effect: ['Effect', 'What the film produces in me, judged for what it’s trying to be.'],
+  artistry: ['Artistry', 'Where the technical and the non-technical become one.'],
+  affect: ['Affect', 'Where the effect turns personal and alters my broader conception of what that kind of experience can be.']
+};
 const FILTER = {
-  start: { panel: 'scale', on: [6], terms: 2, s: 'Satisfactory (as in acceptable), but not especially “good.”',
-    defs: [['Acceptable', 'Overall functioning fine and watchable.'], ['The line below', 'An objection I can’t ignore to the functioning or watchability puts it in the bottom run for consideration.'], ...CHECKS],
-    opts: [['Agree · acceptable: functioning fine and watchable, but not both a certain effectiveness and a certain appeal beyond the standard', '5'], ['Disagree · it’s at least good: a certain effectiveness and a certain appeal beyond the standard, for what it’s trying to be', 'up'], ['Disagree · it’s not even satisfactory: an objection I can’t ignore to the functioning or watchability', 'down']] },
-  up: { panel: 'scale', on: [7, 8], done: [6], s: 'Better than just good but not quite great.',
-    defs: CHECKS,
-    opts: [['Agree · its effectiveness is especially effective and its appeal especially appealing, but they don’t both resemble excellence and impactful', '7'], ['Disagree · it’s not better than just good: a certain effectiveness and appeal, but not both especially so', '6'], ['Disagree · it’s great: its effectiveness resembles excellence and its appeal resembles impactful to me', 'pillars']] },
-  pillars: { panel: 'pillars', s: 'I can commit to admiration and reverence.',
-    note: 'A whole new level: excellence is exhausted, and so is that expectation of appeal. I take the feeling from the Great and see if it can pass. Right there is a doorway to being a cinephile, and the inspiring of awe.',
-    defs: [['Admiration · high enough', 'Can this transcend a sort of excellence, in layman’s terms? Does it go high enough, in what I sense through its eyes and ears, to meet the threshold where that excellence is actually one of technical admiration?'], ['Reverence · deep enough', 'Can this transcend a sort of impact, in layman’s terms? Does it go deep enough, in what I feel is going on on the screen at its heart, to meet the threshold where impact is actually one of non-technical reverence?']],
-    opts: [['Agree · high enough for admiration and deep enough for reverence', 'wonder'], ['Disagree · not both: it stays Great', '8']] },
-  wonder: { panel: 'wonder', s: 'I can commit to wonder.',
-    note: 'The icing on the cake: the cognitive piece. Admiration is the senses and reverence is the heart; wonder is the mind. The realization is what separates Awesome from Amazing.',
-    defs: [['Results, not questions', 'Without the realization, it monuments (Awesome). With it, it generates (Amazing).'], ['Wonder · the cognitive piece', 'Having the realization: what I encountered is larger than my usual framework, a sort of profoundness or altering. It doesn’t have to be big. Not judged by shocking moments, or by what it isn’t (it doesn’t have to be a mind-bender).']],
-    opts: [['Agree · the cognitive piece: the realization', '10'], ['Disagree · not the realization', '9']] },
+  start: { s: 'For what it’s trying to be, its effect lands beyond the standard.', defs: [EFFECT_DEFS.effect], opts: [['Agree', 'g8'], ['Disagree', 'acc']] },
+  acc: { s: 'Satisfactory (as in acceptable): overall functioning fine and watchable.', opts: [['Agree', '5'], ['Disagree · an objection I can’t ignore to the functioning or watchability', 'down']] },
+  g8: { s: 'That effect lands as outstanding to me.', opts: [['Agree', 'g9'], ['Disagree', 'g7']] },
+  g7: { s: 'That effect lands as impressive to me.', opts: [['Agree', '7'], ['Disagree', '6']] },
+  g9: { s: 'That effect lands as artistry to me.', defs: [EFFECT_DEFS.artistry], opts: [['Agree', 'g10'], ['Disagree', '8']] },
+  g10: { s: 'That effect becomes affect: it’s so extraordinary it profoundly alters my broader conception of what {sg} experience can be.', defs: [EFFECT_DEFS.affect], opts: [['Agree', '10'], ['Disagree', '9']] },
   down: { s: 'Worse than just mediocre but not quite bad.', opts: [['Agree', '3'], ['Disagree · it’s not worse than mediocre', '4'], ['Disagree · it’s neither', 'bottom']] },
   bottom: { s: 'Irredeemable in attempt.', opts: [['Agree', '1'], ['Disagree', '2']] }
 };
-// the scale behind statements 1 and 2: each thread judged three times, as experienced
-const SCALE = [
-  [6, 'For what it’s trying to be, is there a certain effectiveness?', 'For what it’s trying to be, is there a certain appeal beyond the standard?', ''],
-  [7, 'Is that effectiveness especially effective?', 'Is that appeal especially appealing?', 'it elevates'],
-  [8, 'Does that effectiveness resemble excellence to me?', 'Does that appeal resemble as impactful to me?', 'it towers']
-];
-function fltPanel(F) {
-  if (F.panel === 'scale') {
-    const terms = F.terms ? `<div class="fp-terms">${F.defs.slice(0, F.terms).map(([k, v]) => `<p><b>${esc(k)}</b>${esc(v)}</p>`).join('')}</div>` : '';
-    return `${terms}<div class="fp-scale" role="table" aria-label="The scale of judgement">
-      <div class="fs-row fs-head" role="row"><span></span><b>Execution<small>effectiveness</small></b><b>Expectation<small>appeal</small></b></div>
-      ${SCALE.map(([l, a, b, res]) => { const st = (F.on || []).includes(l) ? 'on' : (F.done || []).includes(l) ? 'done' : 'off'; return `<div class="fs-row ${st}" role="row"><span class="fs-lv"><b>${STAR_NAMES[l]}</b>${starsHTML(starOut(l))}${st === 'done' ? '<em>✓ cleared</em>' : res ? `<em>${res}</em>` : ''}</span><p><i>Execution</i>${esc(a)}</p><p><i>Expectation</i>${esc(b)}</p></div>`; }).join('')}
-    </div>
-    <p class="fp-foot"><span>◎</span>Every judgement is as experienced, and any conflict with my View is built into it. The results (it elevates, it towers) are outcomes, never the question.</p>`;
-  }
-  if (F.panel === 'pillars') return `<div class="fp-duo">${F.defs.map(([k, v], i) => { const [name, how] = k.split(' · '); return `<div class="fp-pill ${i ? 'deep' : 'high'}"><span class="fp-ic" aria-hidden="true">${i ? '♥' : '◉'}</span><b>${esc(name)}</b><em>${esc(how)} · ${i ? 'at its heart, non-technical' : 'through its eyes and ears, technical'}</em><p>${esc(v)}</p><span class="fp-arrow" aria-hidden="true">${i ? '↓' : '↑'}</span></div>`; }).join('')}</div>`;
-  if (F.panel === 'wonder') { const W = F.defs.find(d => d[0].startsWith('Wonder')); return `<div class="fp-wonder"><span class="fp-ic" aria-hidden="true">✦</span><b>The realization</b><em class="fp-cog">The cognitive piece · the mind</em><p>${esc(W[1])}</p><div class="fp-res"><span>Without it · <b>it monuments</b> · Awesome</span><span>With it · <b>it generates</b> · Amazing</span></div></div>`; }
-  return F.defs ? `<dl class="flt-defs">${F.defs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
+// the statement in words: the film's sub-genre goes into the top one
+function fltS(F, r) {
+  if (!F.s.includes('{sg}')) return F.s;
+  const g = r ? genreOf(r) : '';
+  const sg = g ? `${/^[aeiou]/i.test(g) ? 'an' : 'a'} ${g.toLowerCase()}` : 'that kind of';
+  return F.s.replace('{sg}', sg);
 }
-const FLT_UP = /^(up|pillars|wonder)$/;
+function fltPanel(F) {
+  return F.defs ? `<dl class="flt-defs one">${F.defs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
+}
+const FLT_UP = /^(g8|g9|g10)$/;
 function fltWalk(path) {
   let node = 'start';
   for (const [n, c] of (Array.isArray(path) ? path : [])) {
@@ -3801,14 +3784,14 @@ function renderBooth() {
   $('#b2Panel').innerHTML = fltHTML(r, W);
   $('#b2Foot').innerHTML = `<button class="bx-link" data-cancelwf>${active.mode === 'new' && !evaluated(r) && !r.watched ? 'Withdraw this ticket' : 'Cancel · put everything back'}</button>`;
 }
-const FLT_RANGE = { start: [1, 10], up: [6, 10], pillars: [8, 10], wonder: [9, 10], down: [1, 4], bottom: [1, 2] };
+const FLT_RANGE = { start: [1, 10], acc: [1, 5], g8: [6, 10], g7: [6, 7], g9: [8, 10], g10: [9, 10], down: [1, 4], bottom: [1, 2] };
 const fltRange = v => /^\d+$/.test(v) ? [+v, +v] : FLT_RANGE[v];
 function fltLadder(lo, hi, land) {
   return `<aside class="flt-ladder" aria-label="The ten levels"><span class="flt-lk">The levels</span>${MAG_LV.map(l => `<div class="flt-lv ${land === l ? 'land' : l >= lo && l <= hi ? 'in' : 'out'}" data-lv="${l}"><b>${STAR_NAMES[l]}</b>${starsHTML(starOut(l))}</div>`).join('')}</aside>`;
 }
 function fltHTML(r, W) {
   const was = evaluated(r) ? r.mag : null, onReel = db.wheel.includes(r.id);
-  const trail = bt.fp.map(([n, c], i) => { const o = FILTER[n].opts.find(x => x[1] === c); return `<button class="flt-done" data-fl="back" data-i="${i}" title="Change this answer"><span class="no">${i + 1}</span><span class="st">${esc(FILTER[n].s)}</span><b class="${/^\d+$/.test(c) ? 'k-land' : o && FLT_UP.test(c) ? 'k-up' : 'k-down'}">${esc(o ? o[0].split(':')[0] : '')}</b><em>change</em></button>`; }).join('');
+  const trail = bt.fp.map(([n, c], i) => { const o = FILTER[n].opts.find(x => x[1] === c); return `<button class="flt-done" data-fl="back" data-i="${i}" title="Change this answer"><span class="no">${i + 1}</span><span class="st">${esc(fltS(FILTER[n], r))}</span><b class="${/^\d+$/.test(c) ? 'k-land' : o && FLT_UP.test(c) ? 'k-up' : 'k-down'}">${esc(o ? o[0].split(':')[0] : '')}</b><em>change</em></button>`; }).join('');
   if (!W.star) {
     const F = FILTER[W.node], [lo, hi] = FLT_RANGE[W.node];
     const choice = ([t, v]) => {
@@ -3819,7 +3802,7 @@ function fltHTML(r, W) {
     };
     return `<div class="flt-wrap"><div class="flt-main">
       ${trail ? `<div class="flt-trail">${trail}</div>` : ''}
-      <div class="flt-card k-${W.node}"><div class="flt-top"><span class="flt-k">Statement ${bt.fp.length + 1} · do you agree?</span><span class="flt-dots" aria-hidden="true">${Array.from({ length: Math.max(bt.fp.length + 1, /^(start|up)$/.test(W.node) ? bt.fp.length + 2 : bt.fp.length + 1) }, (_, i) => `<i class="${i < bt.fp.length ? 'done' : i === bt.fp.length ? 'now' : ''}"></i>`).join('')}</span></div><p class="flt-s">${esc(F.s)}</p>${F.note ? `<p class="flt-note">${esc(F.note)}</p>` : ''}${fltPanel(F)}</div>
+      <div class="flt-card k-${W.node}"><div class="flt-top"><span class="flt-k">Statement ${bt.fp.length + 1} · do you agree?</span><span class="flt-dots" aria-hidden="true">${Array.from({ length: Math.max(bt.fp.length + 1, /^(start|up)$/.test(W.node) ? bt.fp.length + 2 : bt.fp.length + 1) }, (_, i) => `<i class="${i < bt.fp.length ? 'done' : i === bt.fp.length ? 'now' : ''}"></i>`).join('')}</span></div><p class="flt-s">${esc(fltS(F, r))}</p>${F.note ? `<p class="flt-note">${esc(F.note)}</p>` : ''}${fltPanel(F)}</div>
       <div class="flt-choices">${F.opts.map(choice).join('')}</div>
       ${bt.fp.length ? `<div class="flt-back"><button class="bx-link" data-fl="back" data-i="${bt.fp.length - 1}">← Back one</button></div>` : ''}
     </div>${fltLadder(lo, hi, null)}</div>`;
@@ -5067,7 +5050,7 @@ const PB = {
     ['Level', 'Amazing, Awesome, Great, Cool, Good, Alright, Meh, Lame, Bad, Garbage: 5 stars down to ½, in halves. The name and stars show; the statements are how the film got there.'],
     ['Arena', 'The film’s specific sub-genre, from the Box Office.'],
     ['Results, not questions', 'The labels and what they mean (acceptable, good, elevated craft, a strong impression, great, awe) are results. I answer what’s underneath them.'],
-    ...FILTER.start.defs.slice(0, 2), ...CHECKS, ['A whole new level', FILTER.pillars.note], ...FILTER.pillars.defs, ['The icing on the cake', FILTER.wonder.note], ...FILTER.wonder.defs.slice(1),
+    ['The ladder', 'One idea at each step: the effect lands beyond the standard (Good), as impressive (Cool), as outstanding (Great), as artistry (Awesome), then becomes affect (Amazing).'], EFFECT_DEFS.effect, EFFECT_DEFS.artistry, EFFECT_DEFS.affect,
     ...OUTCOMES,
     ['Showdown', 'Only films of the same level meet, and every showdown is my call: one holistic call on the level’s outcome, my experience of one film against the other. Never its components. Meh and below, for now: which is less Meh, Lame, Bad or Garbage.'],
     ['Stats', 'Every number on a film comes from its battles and its place on the reel.'],
@@ -5094,10 +5077,12 @@ function renderPlaybill() {
     ${it('▣', 'The poster', 'the Blu-ray or DVD cover', 'A picture address for the film’s cover: search Google for the Blu-ray or the DVD.')}
     <p class="pb-note">The sub-genre is the film’s arena, shown with it on the reel and the Double Bill.</p>`;
   if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>The filter · agree to land, disagree to move</small></div>
-    ${it('1', 'Start', '2½★ · Alright', `${FILTER.start.s} Agree (acceptable, but not both a certain effectiveness and a certain appeal beyond the standard): Alright. Disagree, at least good (both, for what it’s trying to be): up. Disagree, not even satisfactory (an objection I can’t ignore to the functioning or watchability): down.`)}
-    ${it('2', 'Up', '3½★ · Cool', `${FILTER.up.s} Agree (especially effective and especially appealing; it elevates): Cool. Disagree, not both especially so: Good. Disagree, it’s great (its effectiveness resembles excellence and its appeal resembles impactful; it towers): admiration and reverence.`)}
-    ${it('3', 'Admiration and reverence', '4★ · Great', `${FILTER.pillars.s} High enough, through its eyes and ears, for technical admiration; deep enough, at its heart, for non-technical reverence. Agree: wonder. Disagree, not both: Great.`)}
-    ${it('4', 'Wonder', '5★ · 4½★', `${FILTER.wonder.s} The icing on the cake: the cognitive piece. The realization: Amazing (it generates). Without it: Awesome (it monuments).`)}
+    ${it('1', 'Good?', 'yes → Great?', `${FILTER.start.s} Yes: on to outstanding. No: is it acceptable?`)}
+    ${it('2', 'Acceptable?', '2½★ · Alright', `${FILTER.acc.s} Yes: Alright. No (an objection I can’t ignore to the functioning or watchability): down.`)}
+    ${it('3', 'Great?', 'yes → Awesome?', `${FILTER.g8.s} Yes: on to artistry. No: is it impressive?`)}
+    ${it('4', 'Cool?', '3½★ · 3★', `${FILTER.g7.s} Yes: Cool (it elevates). No: Good.`)}
+    ${it('5', 'Awesome?', 'yes → Amazing?', `${FILTER.g9.s} Yes: on to affect. No: Great (it towers).`)}
+    ${it('6', 'Amazing?', '5★ · 4½★', `${fltS(FILTER.g10)} Yes: Amazing (it generates). No: Awesome (it monuments).`)}
     ${it('↓', 'Down', '1½★ · Lame', `${FILTER.down.s} Agree: Lame. Disagree, it’s not worse than mediocre: Meh. Disagree, it’s neither: the bottom.`)}
     ${it('▽', 'The bottom', '½★ · 1★', `${FILTER.bottom.s} Agree: Garbage. Disagree: Bad.`)}
     <div class="pb-axis"><span>The ten levels</span></div>
