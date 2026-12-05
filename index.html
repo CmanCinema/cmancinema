@@ -811,7 +811,7 @@ body.idle *,body.idle *::before,body.idle *::after{animation-play-state:paused!i
 .pb-h h2{margin:2px 0 0;font:400 34px/1 var(--deco);letter-spacing:.12em;color:#5a0f22}
 .pb-h .s{font:italic 500 15px var(--body);color:#6b5236}
 .pb-x{position:absolute;right:10px;top:8px;width:34px;height:34px;border-radius:50%;border:1.5px solid #7a1a22;background:none;color:#7a1a22;font-size:18px;line-height:1}
-.pb-tabs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid rgba(122,26,34,.3)}
+.pb-tabs{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid rgba(122,26,34,.3)}
 .pb-tabs button{border:0;background:none;padding:9px 4px 8px;font:700 10px/1.25 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:#7a5a3a;border-bottom:3px solid transparent}
 .pb-tabs button b{display:block;font:400 15px var(--deco);letter-spacing:.06em;color:#5a0f22}
 .pb-tabs button.on{color:#5a0f22;border-bottom-color:#c4202f;background:rgba(196,32,47,.07)}
@@ -831,6 +831,18 @@ body.idle *,body.idle *::before,body.idle *::after{animation-play-state:paused!i
 .pb-q{font:600 17px/1.35 var(--body);color:#2a160e}
 .pb-q i{display:block;font:italic 600 13px var(--serif);letter-spacing:.06em;color:#7a1a22;margin-top:3px}
 .pb-note{margin:12px 0 0;padding:10px 14px;border-left:3px solid #c4202f;background:rgba(90,15,34,.06);font:italic 500 16px/1.45 var(--body);color:#3a2418}
+.pb-lv{padding:14px 0 12px;border-bottom:1px dotted rgba(90,15,34,.35)}
+.pb-lv:last-child{border-bottom:0}
+.pb-lvh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pb-lvh b{font:400 24px var(--deco);color:#5a0f22;letter-spacing:.04em}
+.pb-lvh em{font:italic 700 13px var(--serif);color:#c4202f}
+.pb-lvn .srate{font-size:15px}.pb-lvn .srate b{display:none}.pb-lvn .srate i.f{color:#b98b2f;text-shadow:none}.pb-lvn .srate i.e{color:rgba(90,15,34,.2);text-shadow:none}.pb-lvn .srate i.h{background:linear-gradient(90deg,#b98b2f 50%,rgba(90,15,34,.2) 50%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.pb-lvs{margin:4px 0 8px;font:italic 600 16px/1.4 var(--body);color:#2a160e}
+.pb-lvi,.pb-lvx,.pb-lvq{margin:6px 0 0;font:500 15.5px/1.45 var(--body);color:#3a2418}
+.pb-lvi b,.pb-lvx b,.pb-lvq b{display:block;font:800 10px var(--serif);letter-spacing:.16em;text-transform:uppercase;color:#7a1a22;margin-bottom:1px}
+.pb-lvx{padding-left:12px;border-left:3px solid rgba(90,15,34,.25)}
+.pb-lvx.up{border-left-color:#b98b2f}.pb-lvx.dn{border-left-color:#c4202f}
+.pb-lvq{padding:8px 12px;background:rgba(90,15,34,.07);border-radius:4px;font-weight:700}
 .pb-axis{display:flex;justify-content:center;gap:8px;margin:2px 0 8px}
 .pb-axis span{padding:3px 10px;border-radius:3px;background:#5a0f22;color:var(--gold-hi);font:700 10px var(--serif);letter-spacing:.18em;text-transform:uppercase}
 @media (max-width:640px){
@@ -2683,13 +2695,16 @@ const MAG_LV = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];   // the star levels, top of the
 const STAR_NAMES = { 10: 'Amazing', 9: 'Awesome', 8: 'Great', 7: 'Cool', 6: 'Good', 5: 'Alright', 4: 'Meh', 3: 'Lame', 2: 'Bad', 1: 'Garbage' };
 // how the filter gets there: each level's meaning, from the statements
 const STAR_HOW = {
-  10: 'Its effect becomes affect: so extraordinary it profoundly alters my broader conception of what that kind of experience can be. It generates.',
-  9: 'Its effect lands as artistry to me, but doesn’t become affect. It monuments.',
-  8: 'Its effect lands as outstanding to me, but not as artistry. It towers.',
-  7: 'Its effect lands as impressive to me, but not as outstanding. It elevates.',
-  6: 'For what it’s trying to be, its effect lands beyond the standard, but not as impressive.',
-  5: 'Satisfactory (as in acceptable): overall functioning fine and watchable, but its effect doesn’t land beyond the standard.',
-  4: 'Not even satisfactory, but not worse than mediocre.', 3: 'Worse than just mediocre but not quite bad.', 2: 'Bad, but not irredeemable in attempt.', 1: 'Irredeemable in attempt.' };
+  10: 'Its effect becomes affect: it doesn’t stay in the film, it changes me, altering my broader conception of what that kind of experience can be. It generates.',
+  9: 'Its effect lands as artistry to me: the experience becomes artistry, the technical and the non-technical one. It monuments.',
+  8: 'Its effect lands as outstanding to me: what it brings becomes the experience and stands apart from the field. It towers.',
+  7: 'Its effect lands as impressive to me: what it brings lifts the experience and rises above the field. It elevates.',
+  6: 'For what it’s trying to be, its effect lands beyond the standard: what it brings adds to the experience.',
+  5: 'Its effect lands as satisfactory to me: overall it meets what the standard calls for, even with a few gaps, without going beyond.',
+  4: 'Its effect falls short of what the standard calls for, but doesn’t land as objectionable: the shortcoming stays an absence.',
+  3: 'Its effect lands as objectionable to me: something breaks through and works against it, though it showed it at least could work.',
+  2: 'Its effect lands as defective to me: it failed to show it could ever work, though the attempt isn’t irredeemable.',
+  1: 'Its effect lands as irredeemable to me: it’s all in the attempt.' };
 // the showdown at each level: one holistic call on that level's outcome, my experience of one film against the other (never its components)
 const STAR_Q = {
   10: 'Which film generated more in me?',
@@ -2710,20 +2725,87 @@ const STAR_CMP = { 10: 'generated more in me', 9: 'stands as the greater landmar
 // the filter: agree to land, disagree to move. The labels are results: I answer what's underneath, never "is it good?"
 // the filter: one ladder of the effect. Yes at Good jumps to Great; no at Great steps back to Cool; no at Cool lands on Good.
 const EFFECT_DEFS = {
-  effect: ['Effect', 'What the film produces in me, judged for what it’s trying to be.'],
-  artistry: ['Artistry', 'Where the technical and the non-technical become one.'],
-  affect: ['Affect', 'Where the effect turns personal and alters my broader conception of what that kind of experience can be.']
+  effect: ['Effect', 'What the film produces in me, judged for what it’s trying to be: its sub-genre.'],
+  standard: ['The standard', 'The generic expectations of the genre, compared with what the film brings to its sub-genre.'],
+  beyond: ['Beyond the standard · Good', 'It brings something past those expectations: what it brings adds to the experience.'],
+  meets: ['Meets · Alright', 'Overall it delivers on the sub-genre’s generic expectations, even with a few gaps, without going beyond them.'],
+  short: ['Falls short · Meh', 'Overall the gaps outweigh what it delivers, but the shortcoming stays an absence: it doesn’t push back at me.'],
+  impressive: ['Impressive · Cool', 'What it brings lifts the experience: it rises above the field.'],
+  outstanding: ['Outstanding · Great', 'What it brings becomes the experience: it stands apart from the field.'],
+  artistry: ['Artistry · Awesome', 'The experience becomes artistry: the technical and the non-technical are one.'],
+  affect: ['Affect · Amazing', 'It doesn’t stay in the film, it changes me: it alters my broader conception of what that kind of experience can be.'],
+  objectionable: ['Objectionable · Lame', 'A shortcoming that stops being an absence and becomes a presence: something breaks through and works against the effect. It showed it at least could work.'],
+  defective: ['Defective · Bad', 'It failed to show it could ever work.'],
+  irredeemable: ['Irredeemable · Garbage', 'It’s all in the attempt: the attempt itself is irredeemable.']
 };
 const FILTER = {
-  start: { s: 'For what it’s trying to be, its effect lands beyond the standard.', defs: [EFFECT_DEFS.effect], opts: [['Agree', 'g8'], ['Disagree', 'acc']] },
-  acc: { s: 'Satisfactory (as in acceptable): overall functioning fine and watchable.', opts: [['Agree', '5'], ['Disagree · an objection I can’t ignore to the functioning or watchability', 'down']] },
-  g8: { s: 'That effect lands as outstanding to me.', opts: [['Agree', 'g9'], ['Disagree', 'g7']] },
-  g7: { s: 'That effect lands as impressive to me.', opts: [['Agree', '7'], ['Disagree', '6']] },
-  g9: { s: 'That effect lands as artistry to me.', defs: [EFFECT_DEFS.artistry], opts: [['Agree', 'g10'], ['Disagree', '8']] },
-  g10: { s: 'That effect becomes affect: it’s so extraordinary it profoundly alters my broader conception of what {sg} experience can be.', defs: [EFFECT_DEFS.affect], opts: [['Agree', '10'], ['Disagree', '9']] },
-  down: { s: 'Worse than just mediocre but not quite bad.', opts: [['Agree', '3'], ['Disagree · it’s not worse than mediocre', '4'], ['Disagree · it’s neither', 'bottom']] },
-  bottom: { s: 'Irredeemable in attempt.', opts: [['Agree', '1'], ['Disagree', '2']] }
+  start: { s: 'For what it’s trying to be, its effect lands beyond the standard.', defs: [EFFECT_DEFS.effect, EFFECT_DEFS.standard, EFFECT_DEFS.beyond], opts: [['Agree', 'g8'], ['Disagree', 'acc']] },
+  acc: { s: 'That effect lands as satisfactory to me.', defs: [EFFECT_DEFS.meets, EFFECT_DEFS.short], opts: [['Agree', '5'], ['Disagree', 'obj']] },
+  g8: { s: 'That effect lands as outstanding to me.', defs: [EFFECT_DEFS.outstanding, EFFECT_DEFS.impressive], opts: [['Agree', 'g9'], ['Disagree', 'g7']] },
+  g7: { s: 'That effect lands as impressive to me.', defs: [EFFECT_DEFS.impressive, EFFECT_DEFS.beyond], opts: [['Agree', '7'], ['Disagree', '6']] },
+  g9: { s: 'That effect lands as artistry to me.', defs: [EFFECT_DEFS.artistry, EFFECT_DEFS.outstanding], opts: [['Agree', 'g10'], ['Disagree', '8']] },
+  g10: { s: 'That effect becomes affect: it’s so extraordinary it profoundly alters my broader conception of what {sg} experience can be.', defs: [EFFECT_DEFS.affect, EFFECT_DEFS.artistry], opts: [['Agree', '10'], ['Disagree', '9']] },
+  obj: { s: 'That effect lands as objectionable to me.', defs: [EFFECT_DEFS.objectionable, EFFECT_DEFS.short], opts: [['Agree', 'def'], ['Disagree', '4']] },
+  def: { s: 'That effect lands as defective to me.', defs: [EFFECT_DEFS.defective, EFFECT_DEFS.objectionable], opts: [['Agree', 'irr'], ['Disagree', '3']] },
+  irr: { s: 'That effect lands as irredeemable to me.', defs: [EFFECT_DEFS.irredeemable, EFFECT_DEFS.defective], opts: [['Agree', '1'], ['Disagree', '2']] }
 };
+// the Playbill's guide to the levels: what each is, why it isn't the one above or below, and the question that draws each line
+const LEVEL_GUIDE = {
+  10: { is: 'It doesn’t stay in the film: it changes me. The effect becomes affect, so extraordinary it profoundly alters my broader conception of what that kind of experience can be.',
+        up: null,
+        down: ['Awesome', 'An Awesome is artistry I stand before and look up to, complete in itself. An Amazing reaches past the film and into me: afterward, that kind of experience means something different to me.'],
+        line: 'Does it stay in the film, or change me?' },
+  9:  { is: 'The experience becomes artistry: the technical and the non-technical are one. What I see and hear and what I feel at its heart can’t be pulled apart.',
+        up: ['Amazing', 'It stays in the film. It’s a monument I admire as a finished whole, but it doesn’t alter my broader conception of what that kind of experience can be.'],
+        down: ['Great', 'A Great is outstanding and can certainly be artful, but I don’t view it through artistry: its craft and its heart can still be told apart. In an Awesome they’ve become one.'],
+        line: 'Can I tell its craft from its heart, or have they become one?' },
+  8:  { is: 'What it brings becomes the experience: it stands apart from the field. Take it away and there’s nothing recognizable left.',
+        up: ['Awesome', 'It isn’t unartistic, but I view it as outstanding, not through artistry. Its craft and its heart haven’t fused into one.'],
+        down: ['Cool', 'A Cool rises above the field; a Great stands apart from it. In a Cool, what it brings carries an experience that’s still its own. In a Great, what it brings is the experience.'],
+        line: 'Does what it brings lift the experience, or become it?' },
+  7:  { is: 'What it brings lifts the experience: the whole film is carried up with it, and it rises above the field.',
+        up: ['Great', 'It rises above the field but doesn’t stand apart from it. Take away what it brings and the experience sinks, but something recognizable is still there.'],
+        down: ['Good', 'A Good’s contribution is a plus on top of an otherwise standard experience. A Cool’s carries the whole experience up with it.'],
+        line: 'Take away what it brings: does the experience lose a plus, or sink?' },
+  6:  { is: 'For what it’s trying to be, it brings something past the generic expectations of its sub-genre. What it brings adds to the experience.',
+        up: ['Cool', 'What it brings sits on top of an otherwise standard experience. It’s a plus, but the rest of the experience stays where it was.'],
+        down: ['Alright', 'An Alright meets the generic expectations. A Good goes past them with something of its own.'],
+        line: 'Does it bring anything past what the standard calls for?' },
+  5:  { is: 'Its effect lands as satisfactory: overall it delivers on its sub-genre’s generic expectations, even with a few gaps, without going beyond them.',
+        up: ['Good', 'It delivers what the standard calls for, but what it brings doesn’t go past it.'],
+        down: ['Meh', 'Overall, what it delivers holds up against its gaps. In a Meh, the gaps outweigh it.'],
+        line: 'Overall, do the gaps outweigh what it delivers?' },
+  4:  { is: 'Its effect falls short of what the standard calls for: overall the gaps outweigh what it delivers. But the shortcoming stays an absence: something is missing, and it doesn’t push back at me.',
+        up: ['Alright', 'Overall, the gaps outweigh what it delivers.'],
+        down: ['Lame', 'Its shortcoming stays behind the firewall: an absence, not a presence. In a Lame, something breaks through and works against the effect.'],
+        line: 'Is the shortcoming an absence, or a presence?' },
+  3:  { is: 'Its effect lands as objectionable: a shortcoming stops being an absence and becomes a presence. Something breaks through and works against the effect. But it showed it at least could work.',
+        up: ['Meh', 'Its shortcoming is a presence: it breaks through and bugs me, working against the effect.'],
+        down: ['Bad', 'It showed it at least could work. A Bad failed to show it could ever work.'],
+        line: 'Did it show it could ever work?' },
+  2:  { is: 'Its effect lands as defective: it failed to show it could ever work.',
+        up: ['Lame', 'A Lame showed it at least could work. A Bad never showed it.'],
+        down: ['Garbage', 'The attempt itself isn’t irredeemable. It failed, but what it attempted isn’t beyond redemption.'],
+        line: 'Is the attempt itself irredeemable?' },
+  1:  { is: 'Its effect lands as irredeemable: it’s all in the attempt. The attempt itself is irredeemable.',
+        up: ['Bad', 'A Bad failed to show it could work. A Garbage’s very attempt is beyond redemption.'],
+        down: null,
+        line: 'Is the attempt itself irredeemable?' }
+};
+const LEVEL_STMT = { 10: 'g10', 9: 'g9', 8: 'g8', 7: 'g7', 6: 'start', 5: 'acc', 3: 'obj', 2: 'def', 1: 'irr' };
+function levelGuideHTML() {
+  return MAG_LV.map(l => {
+    const G = LEVEL_GUIDE[l], st = LEVEL_STMT[l] ? fltS(FILTER[LEVEL_STMT[l]]) : null, out = { 10: 'it generates', 9: 'it monuments', 8: 'it towers', 7: 'it elevates' }[l];
+    return `<div class="pb-lv">
+      <div class="pb-lvh"><span class="pb-lvn">${starsHTML(starOut(l))}</span><b>${STAR_NAMES[l]}</b>${out ? `<em>${out}</em>` : ''}</div>
+      <p class="pb-lvs">${st ? `“${esc(st)}”` : 'No statement of its own: it lands here when the effect isn’t satisfactory and doesn’t land as objectionable.'}</p>
+      <p class="pb-lvi"><b>It is</b>${esc(G.is)}</p>
+      ${G.up ? `<p class="pb-lvx up"><b>Not ${G.up[0]}, because</b>${esc(G.up[1])}</p>` : ''}
+      ${G.down ? `<p class="pb-lvx dn"><b>Not ${G.down[0]}, because</b>${esc(G.down[1])}</p>` : ''}
+      <p class="pb-lvq"><b>The line${G.down ? ` with ${G.down[0]}` : G.up ? ` with ${G.up[0]}` : ''}</b>${esc(G.line)}</p>
+    </div>`;
+  }).join('');
+}
 // the statement in words: the film's sub-genre goes into the top one
 function fltS(F, r) {
   if (!F.s.includes('{sg}')) return F.s;
@@ -2732,7 +2814,7 @@ function fltS(F, r) {
   return F.s.replace('{sg}', sg);
 }
 function fltPanel(F) {
-  return F.defs ? `<dl class="flt-defs one">${F.defs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
+  return F.defs ? `<dl class="flt-defs${F.defs.length > 1 ? '' : ' one'}">${F.defs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
 }
 const FLT_UP = /^(g8|g9|g10)$/;
 function fltWalk(path) {
@@ -3784,7 +3866,7 @@ function renderBooth() {
   $('#b2Panel').innerHTML = fltHTML(r, W);
   $('#b2Foot').innerHTML = `<button class="bx-link" data-cancelwf>${active.mode === 'new' && !evaluated(r) && !r.watched ? 'Withdraw this ticket' : 'Cancel · put everything back'}</button>`;
 }
-const FLT_RANGE = { start: [1, 10], acc: [1, 5], g8: [6, 10], g7: [6, 7], g9: [8, 10], g10: [9, 10], down: [1, 4], bottom: [1, 2] };
+const FLT_RANGE = { start: [1, 10], acc: [1, 5], g8: [6, 10], g7: [6, 7], g9: [8, 10], g10: [9, 10], obj: [1, 4], def: [1, 3], irr: [1, 2] };
 const fltRange = v => /^\d+$/.test(v) ? [+v, +v] : FLT_RANGE[v];
 function fltLadder(lo, hi, land) {
   return `<aside class="flt-ladder" aria-label="The ten levels"><span class="flt-lk">The levels</span>${MAG_LV.map(l => `<div class="flt-lv ${land === l ? 'land' : l >= lo && l <= hi ? 'in' : 'out'}" data-lv="${l}"><b>${STAR_NAMES[l]}</b>${starsHTML(starOut(l))}</div>`).join('')}</aside>`;
@@ -5050,7 +5132,7 @@ const PB = {
     ['Level', 'Amazing, Awesome, Great, Cool, Good, Alright, Meh, Lame, Bad, Garbage: 5 stars down to ½, in halves. The name and stars show; the statements are how the film got there.'],
     ['Arena', 'The film’s specific sub-genre, from the Box Office.'],
     ['Results, not questions', 'The labels and what they mean (acceptable, good, elevated craft, a strong impression, great, awe) are results. I answer what’s underneath them.'],
-    ['The ladder', 'One idea at each step: the effect lands beyond the standard (Good), as impressive (Cool), as outstanding (Great), as artistry (Awesome), then becomes affect (Amazing).'], EFFECT_DEFS.effect, EFFECT_DEFS.artistry, EFFECT_DEFS.affect,
+    ['The ladder', 'One idea at each step, each with its threshold: irredeemable, defective, objectionable, falls short, satisfactory, beyond the standard, impressive, outstanding, artistry, affect.'], ...['effect', 'standard', 'irredeemable', 'defective', 'objectionable', 'short', 'meets', 'beyond', 'impressive', 'outstanding', 'artistry', 'affect'].map(k => EFFECT_DEFS[k]),
     ...OUTCOMES,
     ['Showdown', 'Only films of the same level meet, and every showdown is my call: one holistic call on the level’s outcome, my experience of one film against the other. Never its components. Meh and below, for now: which is less Meh, Lame, Bad or Garbage.'],
     ['Stats', 'Every number on a film comes from its battles and its place on the reel.'],
@@ -5064,7 +5146,7 @@ function pbHere() {
 }
 function renderPlaybill() {
   const here = pbHere();
-  const tabs = [['F', 'Prologue', 'Memory Filter'], ['B', 'Act I', 'Box Office'], ['M', 'Act II', 'The Booth'], ['C', 'Interlude', 'Compass'], ['Q', 'Act III', 'The Showdown'], ['E', 'Epilogue', 'After the Show']];
+  const tabs = [['F', 'Prologue', 'Memory Filter'], ['B', 'Act I', 'Box Office'], ['M', 'Act II', 'The Booth'], ['L', 'Notes', 'The Levels'], ['C', 'Interlude', 'Compass'], ['Q', 'Act III', 'The Showdown'], ['E', 'Epilogue', 'After the Show']];
   const it = (n, t, tag, p, cls = '') => `<div class="pb-it ${cls}"><span class="n">${n}</span><div class="t">${t}${tag ? `<em>${tag}</em>` : ''}</div><p>${p}</p></div>`;
   const term = ([t, d]) => `<p style="margin:7px 0;font:500 16px/1.42 var(--body);color:#3a2418"><b style="font:800 14px var(--serif);color:#7a1a22">${t}:</b> ${d}</p>`;
   let body = '';
@@ -5077,17 +5159,20 @@ function renderPlaybill() {
     ${it('▣', 'The poster', 'the Blu-ray or DVD cover', 'A picture address for the film’s cover: search Google for the Blu-ray or the DVD.')}
     <p class="pb-note">The sub-genre is the film’s arena, shown with it on the reel and the Double Bill.</p>`;
   if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>The filter · agree to land, disagree to move</small></div>
-    ${it('1', 'Good?', 'yes → Great?', `${FILTER.start.s} Yes: on to outstanding. No: is it acceptable?`)}
-    ${it('2', 'Acceptable?', '2½★ · Alright', `${FILTER.acc.s} Yes: Alright. No (an objection I can’t ignore to the functioning or watchability): down.`)}
-    ${it('3', 'Great?', 'yes → Awesome?', `${FILTER.g8.s} Yes: on to artistry. No: is it impressive?`)}
-    ${it('4', 'Cool?', '3½★ · 3★', `${FILTER.g7.s} Yes: Cool (it elevates). No: Good.`)}
-    ${it('5', 'Awesome?', 'yes → Amazing?', `${FILTER.g9.s} Yes: on to affect. No: Great (it towers).`)}
-    ${it('6', 'Amazing?', '5★ · 4½★', `${fltS(FILTER.g10)} Yes: Amazing (it generates). No: Awesome (it monuments).`)}
-    ${it('↓', 'Down', '1½★ · Lame', `${FILTER.down.s} Agree: Lame. Disagree, it’s not worse than mediocre: Meh. Disagree, it’s neither: the bottom.`)}
-    ${it('▽', 'The bottom', '½★ · 1★', `${FILTER.bottom.s} Agree: Garbage. Disagree: Bad.`)}
-    <div class="pb-axis"><span>The ten levels</span></div>
-    ${MAG_LV.map(l => it(starNum(l) + '★', STAR_NAMES[l], '', esc(STAR_HOW[l]))).join('')}
+    ${it('1', 'Good?', 'yes → Great?', `${FILTER.start.s} Yes: on to outstanding. No: is it satisfactory?`)}
+    ${it('2', 'Great?', 'yes → Awesome?', `${FILTER.g8.s} Yes: on to artistry. No: is it impressive?`)}
+    ${it('3', 'Cool?', '3½★ · 3★', `${FILTER.g7.s} Yes: Cool (it elevates). No: Good.`)}
+    ${it('4', 'Awesome?', 'yes → Amazing?', `${FILTER.g9.s} Yes: on to affect. No: Great (it towers).`)}
+    ${it('5', 'Amazing?', '5★ · 4½★', `${fltS(FILTER.g10)} Yes: Amazing (it generates). No: Awesome (it monuments).`)}
+    ${it('6', 'Alright?', '2½★', `${FILTER.acc.s} Yes: Alright. No: is it objectionable?`)}
+    ${it('7', 'Lame?', '2★ · Meh if not', `${FILTER.obj.s} Yes: is it defective? No: Meh.`)}
+    ${it('8', 'Bad?', '1½★ · Lame if not', `${FILTER.def.s} Yes: is it irredeemable? No: Lame.`)}
+    ${it('9', 'Garbage?', '½★ · 1★', `${FILTER.irr.s} Yes: Garbage. No: Bad.`)}
+    <p class="pb-note">Every level, in detail, with why it isn’t the one above or below: Program Notes, The Levels.</p>
     <p class="pb-note">Then I lock the gate: the film goes down to its level’s showdowns, or waits in the queue.</p>`;
+  if (pbTab === 'L') body = `<div class="pb-sec">Program Notes · The Levels<small>What each one is, and why it isn’t the one above or below</small></div>
+    <p class="pb-note">Each level is a lens, not a checklist: a Great isn’t unartistic, but I view an Awesome through artistry. Every judgement is the overall balance as I experienced it, for what the film is trying to be: its sub-genre. “The standard” is the generic expectations of the genre.</p>
+    ${levelGuideHTML()}`;
   if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>Definitions · in my own words</small></div>
     ${PB.terms.map(term).join('')}
     <div class="pb-axis" style="margin-top:14px"><span>The showdown question</span></div>
