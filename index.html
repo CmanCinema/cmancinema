@@ -2690,16 +2690,23 @@ const STAR_HOW = {
   5: 'Satisfactory (as in acceptable): overall functioning fine and watchable, but not both a certain effectiveness and a certain appeal beyond the standard.',
   4: 'Not even satisfactory, but not worse than mediocre.', 3: 'Worse than just mediocre but not quite bad.', 2: 'Bad, but not irredeemable in attempt.', 1: 'Irredeemable in attempt.' };
 // the showdown: the level is settled; this sizes up the film's standing in its own sub-genre
-// the showdown at each level weighs the same things that made the level, as a comparison of my experience of each (no new criteria)
+// the showdown at each level: one holistic call on that level's outcome, my experience of one film against the other (never its components)
 const STAR_Q = {
-  10: 'In my experience, which film’s realization went further, on top of its admiration and reverence?',
-  9: 'In my experience, which film went higher in admiration and deeper in reverence?',
-  8: 'In my experience, which film came closer to excellence and to impact?',
-  7: 'In my experience, which film’s effectiveness and appeal were more especially so?',
-  6: 'In my experience, which film had the surer effectiveness and the appeal further beyond the standard?',
-  5: 'In my experience, which film was more soundly acceptable: functioning fine and watchable?',
+  10: 'Which film generated more in me?',
+  9: 'Which film stands as the greater landmark in my experience?',
+  8: 'Which film stood taller in my experience?',
+  7: 'Which film lifted my experience higher?',
+  6: 'Which film was more good, in my experience of it?',
+  5: 'Which film was more acceptable, in my experience of it?',
   4: 'Which is less Meh?', 3: 'Which is less Lame?', 2: 'Which is less Bad?', 1: 'Which is less Garbage?' };
-const STAR_CMP = { 10: 'went further in its realization, on top of admiration and reverence,', 9: 'went higher in admiration and deeper in reverence', 8: 'came closer to excellence and to impact', 7: 'was more especially effective and especially appealing', 6: 'had the surer effectiveness and the appeal further beyond the standard', 5: 'was more soundly acceptable', 4: 'is less Meh', 3: 'is less Lame', 2: 'is less Bad', 1: 'is less Garbage' };
+// what the outcomes mean
+const OUTCOMES = [
+  ['Elevates · Cool', 'It lifts the experience above just good: while I’m watching, it raises me up.'],
+  ['Towers · Great', 'It stands far above: it looms large in my experience and dominates the space it’s in.'],
+  ['Monuments · Awesome', 'It becomes a landmark: complete, fixed, worthy of standing before. I look up to it as a finished whole.'],
+  ['Generates · Amazing', 'It produces something in me beyond the film: through the realization, it keeps creating in me after it’s over (thoughts, ideas, a changed way of seeing).']
+];
+const STAR_CMP = { 10: 'generated more in me', 9: 'stands as the greater landmark in my experience', 8: 'stood taller in my experience', 7: 'lifted my experience higher', 6: 'was more good in my experience', 5: 'was more acceptable in my experience', 4: 'is less Meh', 3: 'is less Lame', 2: 'is less Bad', 1: 'is less Garbage' };
 // the filter: agree to land, disagree to move. The labels are results: I answer what's underneath, never "is it good?"
 const CHECKS = [
   ['Execution · effectiveness', 'For what it’s trying to be: is there a certain effectiveness? (Good) Is that effectiveness especially effective? (Cool) Does that effectiveness resemble excellence to me? (Great)'],
@@ -4187,7 +4194,7 @@ function renderAsk() {
   S.delay = 0;
   $('#screenCard').innerHTML = `<div class="k">The Screening Room · ${VIA_SHOW[S.via] || ''}${esc(A.title)} · the showdown · battle ${S.battles.length + 1} · your answer</div>
     <h2 class="db-q">${STAR_Q[l] || 'Which ranks higher?'}</h2>
-    <p class="db-sd">Both are ${STAR_NAMES[l] || ''} · <b>${l >= 5 ? 'my experience of one against the other' : `the less ${STAR_NAMES[l] || ''} ranks higher`}</b></p>
+    <p class="db-sd">Both are ${STAR_NAMES[l] || ''} · <b>${l >= 5 ? 'my experience of one against the other, as a whole' : `the less ${STAR_NAMES[l] || ''} ranks higher`}</b></p>
     ${doubleBillHTML(A, B, { ax, level: l, oppRank: q.oppRank, of: pool.length, arriving: true, tagA: VIA_SHOW[S.via] ? VIA_SHOW[S.via].replace(' · ', '') : 'The new film', tagB: `${lineup} · #${q.oppRank}` })}`;
   drum.innerHTML = pool.map(id => slotHTML(byId(id), false)).join('');
   drum.querySelectorAll('.slot').forEach(el => el.classList.toggle('peek', el.dataset.id === q.opp));
@@ -5061,7 +5068,8 @@ const PB = {
     ['Arena', 'The film’s specific sub-genre, from the Box Office.'],
     ['Results, not questions', 'The labels and what they mean (acceptable, good, elevated craft, a strong impression, great, awe) are results. I answer what’s underneath them.'],
     ...FILTER.start.defs.slice(0, 2), ...CHECKS, ['A whole new level', FILTER.pillars.note], ...FILTER.pillars.defs, ['The icing on the cake', FILTER.wonder.note], ...FILTER.wonder.defs.slice(1),
-    ['Showdown', 'Only films of the same level meet, and every showdown is my call. It weighs the same things that made the level, comparing my experience of one film against the other: nothing new. Meh and below, for now: which is less Meh, Lame, Bad or Garbage.'],
+    ...OUTCOMES,
+    ['Showdown', 'Only films of the same level meet, and every showdown is my call: one holistic call on the level’s outcome, my experience of one film against the other. Never its components. Meh and below, for now: which is less Meh, Lame, Bad or Garbage.'],
     ['Stats', 'Every number on a film comes from its battles and its place on the reel.'],
   ],
 };
@@ -5105,7 +5113,7 @@ function renderPlaybill() {
     body = `<div class="pb-sec">Act III · The Showdown<small>Same level only · always my call</small></div>
       <div class="pb-it here"><span class="n">?</span><div class="pb-q">${showdownStatement(ex[0], ex[1])}<i>Both are Great: ${esc(STAR_Q[8])}</i></div></div>
       ${it('⚖', 'Same level only', 'levels never meet', 'An 8 only battles 8s, a 3 only battles 3s. The level is settled by the filter; the showdowns sort each level from the inside.')}
-      ${it('↕', 'Its level’s own question', 'my experience', 'Each level’s showdown weighs what made that level, comparing my experience of one film against the other. Cool: more especially effective and appealing. Great: closer to excellence and impact. Awesome: higher in admiration, deeper in reverence. Amazing: further in the realization. Meh and below: which is less of it.')}
+      ${it('↕', 'Its level’s outcome', 'my experience', 'Each level’s showdown is one holistic call on that level’s outcome, never its components. Cool: which lifted my experience higher? Great: which stood taller? Awesome: which stands as the greater landmark? Amazing: which generated more in me? Meh and below: which is less of it.')}
       ${it('▤', 'One level, a binary search', 'a few showdowns', 'A new film meets its own level. Each showdown narrows its spot until it lands.')}
       ${it('⇅', 'The reel', 'top down', 'Amazing first, Garbage last, each level in my showdown order.')}
       ${it('🎞', 'The Double Bill', 'the screen', 'Reel numbers, peak, record and form, its spot in the level, the level and the arena.')}
