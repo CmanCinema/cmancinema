@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CmanCinema</title>
-<meta name="description" content="CmanCinema — a filter of statements lands every film on a level, Amazing to Garbage, and showdowns sort each level.">
+<meta name="description" content="CmanCinema — every film goes on one of ten levels, Masterpiece to Unbearable, judged against its own aim, and showdowns sort each level.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Special+Elite&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -2301,6 +2301,21 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 
 
 .jr:has(.jr-grid){max-width:1180px}
+#bxRoom:has(.jr-grid) .jr-head{max-width:1180px}
+.jr-overall{margin:0 auto 18px;max-width:620px;font:italic 15px/1.5 var(--serif);color:rgba(243,230,200,.7)}
+.lv-list{display:flex;flex-direction:column;gap:8px;text-align:left}
+.lv-row{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px;border-radius:14px;border:1px solid rgba(242,181,82,.14);background:rgba(0,0,0,.18);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.lv-row:hover,.lv-row:focus-visible{border-color:rgba(242,181,82,.5);background:rgba(242,181,82,.06);outline:none}
+.lv-row.on{border-color:#f2b552;background:linear-gradient(90deg,rgba(242,181,82,.18),rgba(0,0,0,.2));box-shadow:0 0 0 1px rgba(242,181,82,.35) inset}
+.lv-l b{display:block;font:600 21px/1.1 var(--serif);color:#fff3d6}
+.lv-l .srate{font-size:13px}
+.lv-m{display:flex;flex-direction:column;gap:3px}
+.lv-feel{font:italic 600 15.5px/1.35 var(--serif);color:#f3e6c8}
+.lv-aim{font:500 13px/1.45 var(--body);color:rgba(243,230,200,.62)}
+.lv-row.on .lv-aim{color:rgba(243,230,200,.85)}
+.lv-go{font:700 12px var(--serif);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;background:#f2b552;color:#1d1008;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.lv-go:hover{background:#ffd27a}
+@media (max-width:700px){.lv-row{grid-template-columns:1fr;gap:6px}.lv-go{justify-self:start}}
 .jr-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start;text-align:center}
 .jr-side{position:sticky;top:84px;text-align:left;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,240,210,.05),rgba(0,0,0,.22));border:1px solid rgba(242,181,82,.18);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .jr-side .jr-k.sub{margin-top:14px;color:rgba(242,181,82,.65)}
@@ -2841,7 +2856,7 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 /* =====================================================================
    CmanCinema
    Marquee → Lobby · Box Office (title, year, aim in two parts, aim details, poster)
-   → Memory Filter (three doors) → Projection Booth (ten levels, Amazing to Garbage, judged
+   → Memory Filter (three doors) → Projection Booth (ten levels, Masterpiece to Unbearable, judged
    against the film's own aim) → Auditorium (one v one showdowns against every film at the same
    level, each judged against its own aim) · Film Vault · Lost & Found · Game Room · Office
    ===================================================================== */
@@ -2864,67 +2879,54 @@ const uid = () => String(Date.now()) + Math.random().toString(36).slice(2, 8);
    ===================================================================== */
 /* Magnitude: the one classification. Top down, Incidental (5) heads the reel; All-encompassing (1) sits at the bottom. */
 const MAG_LV = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];   // the star levels, top of the reel first; showdowns sort each level from the inside
-const STAR_NAMES = { 10: 'Amazing', 9: 'Awesome', 8: 'Great', 7: 'Cool', 6: 'Good', 5: 'Alright', 4: 'Meh', 3: 'Lame', 2: 'Bad', 1: 'Garbage' };
+const STAR_NAMES = { 10: 'Masterpiece', 9: 'Amazing', 8: 'Great', 7: 'Good', 6: 'Okay', 5: 'Mediocre', 4: 'Bad', 3: 'Awful', 2: 'Painful', 1: 'Unbearable' };
+// each level is my reaction to the film (overall, or the majority of it, as it pertains to its aim), and what that means for the aim
+const LEVEL_FEEL = {
+  10: 'I’m in awe of it, through wonder and reverence.',
+  9: 'I’m amazed by it, through astonishment and surprise.',
+  8: 'I’m impressed by it: respect and admiration for its craft and execution.',
+  7: 'I’m pleased by it. I’m glad.',
+  6: 'I’m content with it: satisfied, not displeased.',
+  5: 'I’m unsatisfied.',
+  4: 'I’m displeased.',
+  3: 'I’m put off by something present in it.',
+  2: 'It hurts to watch.',
+  1: 'I can’t bear it.' };
+const LEVEL_AIM = {
+  10: 'It transcends normal expectations for its aim: deeply moving or vast.',
+  9: 'It surpasses expectations for its aim, in an unexpected, standout way.',
+  8: 'It exceeds baseline expectations for its aim through skill and execution. Not just a well-done film of its kind: what it decides to take on, and how it executes it, impresses me in itself.',
+  7: 'It meets expectations for its aim, with a positive engagement: approval.',
+  6: 'It fulfills the overall expectation of its aim: satisfactory, but not especially good.',
+  5: 'It falls short of its overall aim.',
+  4: 'It falls short, clearly below what’s wanted or expected.',
+  3: 'It falls short through presence: something there makes the overall aim take the hit.',
+  2: 'Its attempt is defective.',
+  1: 'Its attempt is irredeemable: beyond reach of reform, saving or rescue.' };
+const OVERALL = 'Judge the film overall, or by the majority of it, as it pertains to its aim: not a single scene or climax.';
 // how the filter gets there: each level's meaning, from the statements
-const STAR_HOW = {
-  10: 'Transcends normal expectations; deeply moving or vast.',
-  9: 'Surpasses expectations in an unexpected, standout way.',
-  8: 'Exceeds baseline expectations through skill and execution.',
-  7: 'Better than just “good” but not quite “great.”',
-  6: 'Does more than enough to meet the baseline standard for its aim: if not a 5 and not a 7, it falls here.',
-  5: 'Satisfactory but not especially “good”: it does enough to meet the baseline standard for its aim.',
-  4: 'Not satisfactory, and its attempt isn’t invalidated: if not a 5 and not invalidated, it falls here.',
-  3: 'Its overall attempt is invalidated, but it showed that it could achieve its aim.',
-  2: 'Its overall attempt is defective.',
-  1: 'Its overall attempt is irredeemable.' };
-// the showdown at each level: one holistic call on that level's outcome, my experience of one film against the other (never its components)
+const STAR_HOW = Object.fromEntries(Object.keys(LEVEL_FEEL).map(l => [l, `${LEVEL_FEEL[l]} ${LEVEL_AIM[l]}`]));
 const STAR_Q = {
-  10: 'Each against its own aim: which one transcends its normal expectations more, more deeply moving or vast?',
-  9: 'Each against its own aim: which one surpasses its expectations in the more unexpected, standout way?',
-  8: 'Each against its own aim: which one exceeds its baseline expectations more, through skill and execution?',
-  7: 'Each against its own aim: which one is further past just good?',
-  6: 'Each against its own aim: which one does more beyond enough to meet its baseline standard?',
-  5: 'Each against its own aim: which one meets its baseline standard more soundly?',
-  4: 'Each against its own aim: which one comes closer to satisfying it?',
-  3: 'Each against its own aim: which one showed more that it could achieve it?',
-  2: 'Each against its own aim: whose overall attempt is less defective?',
-  1: 'Each against its own aim: whose overall attempt is less irredeemable?' };
+  10: 'Which one is further beyond simply amazing me?',
+  9: 'Which one is further beyond simply impressing me?',
+  8: 'Which one is further beyond simply pleasing me?',
+  7: 'Which one is further beyond simply satisfying me?',
+  6: 'Which one is further from falling short of its aim?',
+  5: 'Which one is further from clearly displeasing me?',
+  4: 'Which one is further from the aim taking the hit through presence?',
+  3: 'Which one is further from a defective attempt?',
+  2: 'Which one is further from beyond saving?',
+  1: 'Which one is the less hopeless attempt?' };
 // what the outcomes mean
-const STAR_CMP = { 10: 'transcends its own expectations more than', 9: 'surpasses its own expectations in a more standout way than', 8: 'exceeds its own baseline expectations more than', 7: 'is further past just good for its own aim than', 6: 'does more beyond enough for its own aim than', 5: 'meets its own baseline standard more soundly than', 4: 'comes closer to satisfying its own aim than', 3: 'showed more that it could achieve its own aim than', 2: 'has a less defective attempt than', 1: 'has a less irredeemable attempt than' };
+const STAR_CMP = { 10: 'is further beyond simply amazing me than', 9: 'is further beyond simply impressing me than', 8: 'is further beyond simply pleasing me than', 7: 'is further beyond simply satisfying me than', 6: 'is further from falling short of its aim than', 5: 'is further from clearly displeasing me than', 4: 'is further from the aim taking the hit through presence than', 3: 'is further from a defective attempt than', 2: 'is further from beyond saving than', 1: 'is a less hopeless attempt than' };
 // the filter: start at Alright and step up or down, one statement at a time
 const EFFECT_DEFS = {
-  aim: ['Aim', 'What the film is trying to accomplish for itself. Its label (like Sci-fi Horror) is the marker for it.'],
+  aim: ['Aim', 'What the film is trying to accomplish for itself. Its label (like Sci-fi · Horror) is the marker for it.'],
+  overall: ['Overall', 'The film overall, or the majority of it, as it pertains to its aim: not a single scene or climax.'],
   expectations: ['Expectations', 'My reading of the aim.'],
-  satisfactory: ['Satisfactory', 'Does enough to meet the baseline standard for its aim.'],
-  good: ['Good', 'Does more than enough to meet the baseline standard for its aim.'],
-  notsat: ['Not satisfactory', 'Doesn’t do enough, or doesn’t suffice.'],
   transcends: ['Transcends', 'Going beyond existing limits or boundaries and becoming superior to a standard.'],
+  presence: ['Presence', 'Something there that I sense and don’t care for. It can sit in a Bad film or higher; it’s Awful when the overall aim takes the hit because of it.'],
   irredeemable: ['Irredeemable', 'Beyond reach of reform, saving or rescue.']
-};
-const FILTER = {
-  start: { s: 'It’s satisfactory, but not especially good.', defs: [EFFECT_DEFS.satisfactory], opts: [
-    ['Agree', '5', 'It does enough to meet the baseline standard for its aim, and not especially more.', 'Satisfactory'],
-    ['Disagree', 'up', 'It’s at least good: it does more than enough to meet the baseline standard for its aim.', 'More than enough'],
-    ['Disagree', 'down', 'It isn’t satisfactory: it doesn’t do enough, or doesn’t suffice.', 'Not enough']] },
-  up: { s: 'It’s better than just good, but not quite great.', opts: [
-    ['Agree', '7', 'Better than just good, not quite great.', 'Better than good'],
-    ['Disagree', '6', 'It’s good, no better than just good.', 'Just good'],
-    ['Disagree', 'top', 'It’s at least great: it exceeds baseline expectations through skill and execution.', 'Great, at least']] },
-  top: { s: 'It surpasses expectations in an unexpected, standout way.', defs: [EFFECT_DEFS.expectations], opts: [
-    ['Agree', 'peak', 'It surpasses them, unexpectedly and standing out.', 'Surpasses'],
-    ['Disagree', '8', 'It exceeds baseline expectations through skill and execution, and stops there.', 'Exceeds']] },
-  peak: { s: 'It transcends normal expectations: deeply moving or vast.', defs: [EFFECT_DEFS.transcends], opts: [
-    ['Agree', '10', 'It goes beyond the limits and becomes superior to the standard: deeply moving or vast.', 'Transcends'],
-    ['Disagree', '9', 'It surpasses them in a standout way, without transcending them.', 'Doesn’t transcend']] },
-  down: { s: 'Its overall attempt is invalidated.', defs: [EFFECT_DEFS.notsat], opts: [
-    ['Agree', 'low', 'Something invalidates the attempt as a whole.', 'Invalidated'],
-    ['Disagree', '4', 'Not satisfactory, but the attempt isn’t invalidated.', 'Not invalidated']] },
-  low: { s: 'It showed that it could achieve its aim.', opts: [
-    ['Agree', '3', 'Invalidated, but it showed it could achieve it.', 'Showed it could'],
-    ['Disagree', 'bottom', 'It never showed it could achieve its aim.', 'Never showed it']] },
-  bottom: { s: 'Its overall attempt is irredeemable.', defs: [EFFECT_DEFS.irredeemable], opts: [
-    ['Agree', '1', 'Beyond reach of reform, saving or rescue.', 'Irredeemable'],
-    ['Disagree', '2', 'Defective, but not beyond saving.', 'Defective']] }
 };
 // the Playbill's guide to the levels: what each is, why it isn't the one above or below, and the question that draws each line
 function levelGuideHTML() {
@@ -2932,12 +2934,6 @@ function levelGuideHTML() {
     + `<div class="pb-sec" style="margin-top:18px">The terms</div>${Object.values(EFFECT_DEFS).map(([k, v]) => `<p class="pb-lvi"><b>${esc(k)}</b>${esc(v)}</p>`).join('')}`;
 }
 // the statement in words: the film's aim goes into the top one
-function fltS(F, r) {
-  if (!F.s.includes('{sg}')) return F.s;
-  const g = r ? genreOf(r) : '';
-  const sg = g ? `${/^[aeiou]/i.test(g) ? 'an' : 'a'} ${g.toLowerCase()}` : 'that kind of';
-  return F.s.replace('{sg}', sg);
-}
 /* how to tell: process and made-up examples, so no real favourite tips the scale */
 const HOW_OPEN = { booth: false, sd: false, boothTab: 'ex', sdTab: 'ex' };
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('howto')) HOW_OPEN[d.dataset.how] = d.open; }, true);
@@ -2946,18 +2942,7 @@ document.addEventListener('click', e => {
   const d = t.closest('.howto'); d.dataset.tab = t.dataset.httab; HOW_OPEN[d.dataset.how + 'Tab'] = t.dataset.httab;
   d.querySelectorAll('[data-httab]').forEach(b => b.classList.toggle('on', b === t));
 });
-const FLT_UP = /^(up|top|peak)$/;
-function fltWalk(path) {
-  let node = 'start';
-  for (const [n, c] of (Array.isArray(path) ? path : [])) {
-    if (n !== node || !FILTER[n]) return { node: 'start', star: null };
-    if (!FILTER[n].opts.some(o => o[1] === c)) return { node: 'start', star: null };
-    if (/^\d+$/.test(c)) return { node: null, star: +c };
-    node = c;
-  }
-  return { node, star: null };
-}
-const starOut = l => STAR_NAMES[l] ? l / 2 : null;   // the level as stars out of 5, in halves (Amazing 5 … Garbage ½)
+const starOut = l => STAR_NAMES[l] ? l / 2 : null;   // the level as stars out of 5, in halves (Masterpiece 5 … Unbearable ½)
 const starNum = l => STAR_NAMES[l] ? (l === 1 ? '½' : l % 2 ? (l - 1) / 2 + '½' : String(l / 2)) : '';
 const starTag = l => STAR_NAMES[l] ? `${STAR_NAMES[l]} · ${starNum(l)}★` : '—';
 const lineupName = (ax, l) => ax === 'M' ? (STAR_NAMES[l] ? `${STAR_NAMES[l]} level` : 'reel') : `${ax}${l} lineup`;
@@ -3083,9 +3068,15 @@ const levelLine = f => fmtScore(f.score);
 
 /* ---------- the reel's memory: records, entry, peak, reign — replayed from the log ---------- */
 function blankStat() { return { w: 0, l: 0, n: 0, entry: null, peak: null, low: null, reign: 0, form: [], hold: 0 }; }
+// a retake can meet the same film again: only the latest call between two films counts in records
+function liveMatches() {
+  const latest = new Map();
+  db.matches.forEach(m => { const k = [m.a, m.b].sort().join('|'), c = latest.get(k); if (!c || m.at >= c.at) latest.set(k, m); });
+  return [...latest.values()];
+}
 function wheelStats() {
   const st = new Map(), get = id => { if (!st.has(id)) st.set(id, blankStat()); return st.get(id); };
-  db.matches.slice().sort((x, y) => x.at - y.at).forEach(m => {
+  liveMatches().sort((x, y) => x.at - y.at).forEach(m => {
     if (m.even) return;   // too close to call: no win, no loss
     const a = get(m.a), b = get(m.b), aw = m.winner === m.a;
     a.n++; b.n++;
@@ -3792,7 +3783,7 @@ function openProfile(id, show) {
       ${lastNote ? `<div class="dc pdc"><span class="dc-k">The latest decisive consideration${lastNote.vs ? ` · vs ${esc(titleOf(lastNote.vs))}` : ''}</span><p class="dc-note">“${esc(lastNote.note)}”</p></div>` : ''}
       ${entries.length ? `<div style="margin-top:10px"><button class="btn-line" data-vaultfilm>Its showdowns are in the Film Vault · ${entries.length} show${entries.length === 1 ? '' : 's'}</button></div>` : ''}
       ${editor ? `<div class="pacts">${busy ? `<span class="why">${esc(workflowLabel())}. Finish it before opening another film.</span>` : active && active.film.id === id ? `<span class="why">This film is in the workflow now.</span><button class="btn-line" data-goto="${active.stage === 'booth' ? 'booth' : 'auditorium'}">Return to it</button>` : `
-        ${evaluated(f) ? '<button class="btn-line" data-tk="edit" title="No rewatch: take the filter again">Retake the filter</button>' : ''}${st.overall ? '<button class="btn-gold" data-ticketopen>Buy another ticket</button>' : '<button class="btn-gold" data-queuego>Put it on the reel</button>'}
+        ${evaluated(f) && f.pos != null ? '<button class="btn-line" data-retake title="No rewatch: same level, its showdowns again">Retake the reel</button>' : ''}${evaluated(f) ? '<button class="btn-line" data-tk="edit" title="No rewatch: back to the booth">Back to the booth</button>' : ''}${st.overall ? '<button class="btn-gold" data-ticketopen>Buy another ticket</button>' : '<button class="btn-gold" data-queuego>Put it on the reel</button>'}
         ${entries.length ? '<button class="btn-line" data-watchlast>▶ Watch its show</button>' : ''}
         <button class="linkish" data-remove style="margin-left:auto">Remove from collection</button>`}</div>` : ''}
       <div id="confirmBox">${show === 'ticket' && editor && !active && st.overall ? ticketChoice(f) : ''}</div>
@@ -3857,6 +3848,11 @@ $('#sheet').addEventListener('click', e => {
   if (e.target.closest('[data-queuego]')) { closeSheet(); return sendToWheel(id); }
   if (e.target.closest('[data-vaultfilm]')) { closeSheet(); vaultKind = ''; vaultQuery = ''; vaultCan = id; vaultShifts = false; vaultJump = true; goTo('vault'); return setTimeout(() => { const b = $('#vBench'); if (b) b.scrollIntoView({ block: 'start' }); }, 450); }
   if (e.target.closest('[data-watchlast]')) { closeSheet(); return replayShow(VAULT.filter(v => v.film === id).sort((a, b) => b.at - a.at)[0]); }
+  if (e.target.closest('[data-retake]')) {   // same level, its showdowns again: not a rewatch, filed as a rerun
+    if (!canEdit() || active) return toast(active ? `${active.film.title} is still in progress` : 'Sign in to edit');
+    beginWorkflow(id, 'spot'); closeSheet(); goTo('auditorium');
+    return;
+  }
   const tk = e.target.closest('[data-tk]');
   if (tk) {
     if (!canEdit() || active) return;
@@ -3972,7 +3968,7 @@ function clearDraft() { try { localStorage.removeItem('cmancinema_booth_draft_v1
 function startBooth() {
   const f = active?.film || {}, r = raw(f.id) || {};
   // the filter only writes to the film when the gate is locked, so cancelling has nothing to put back
-  bt = { film: f.id, mode: active?.mode, score: null, fp: active?.mode === 'edit' && fltWalk(r.fpath).star ? r.fpath.map(x => x.slice()) : [] };
+  bt = { film: f.id, mode: active?.mode, score: active?.mode === 'edit' && evaluated(r) ? r.mag : null };
 }
 function lockedNotice(where) {
   const visitor = !canEdit();
@@ -4002,70 +3998,36 @@ function renderBooth() {
   $('#boothDark').hidden = !!open; $('#bxRoom').hidden = !open;
   if (!open) { $('#boothDark').innerHTML = lockedNotice('The Projection Booth'); return; }
   const r = bxFilm(), f = active.film; if (!r) return;
-  const W = fltWalk(bt.fp); bt.score = W.star;
   $('#bxHead').innerHTML = `${r.poster ? `<img class="jr-post" src="${esc(r.poster)}" alt="">` : '<span class="jr-post none" aria-hidden="true"></span>'}
-    <div class="jr-id"><span class="jr-k">The Projection Booth · ${active.mode === 'rewrite' ? 'a new stance' : active.mode === 'edit' ? 'retaking the filter' : 'evaluation'}</span><h2>${esc(f.title)}</h2><span class="jr-m">${esc([f.year, genreOf(r)].filter(Boolean).join(' · '))}</span></div>`;
-  const key = W.star ? 'land' + W.star : W.node + bt.fp.length;
-  $('#b2Panel').innerHTML = fltHTML(r, W);
-  if (renderBooth.last !== key) { const st = $('#b2Panel .jr-stage'); if (st) st.classList.add('jr-in'); renderBooth.last = key; }
+    <div class="jr-id"><span class="jr-k">The Projection Booth · ${active.mode === 'rewrite' ? 'a new stance' : active.mode === 'edit' ? 'back in the booth' : 'evaluation'}</span><h2>${esc(f.title)}</h2><span class="jr-m">${esc([f.year, genreOf(r)].filter(Boolean).join(' · '))}</span></div>`;
+  $('#b2Panel').innerHTML = pickHTML(r);
   $('#b2Foot').innerHTML = `<button class="bx-link" data-cancelwf>${active.mode === 'new' && !evaluated(r) && !r.watched ? 'Withdraw this ticket' : 'Cancel · put everything back'}</button>`;
 }
-const FLT_RANGE = { start: [1, 10], up: [6, 10], top: [8, 10], peak: [9, 10], down: [1, 4], low: [1, 3], bottom: [1, 2] };
-const fltRange = v => /^\d+$/.test(v) ? [+v, +v] : FLT_RANGE[v];
 function aimHTML(r) {
   const a = genreOf(r); if (!a) return '';
   return `<aside class="jr-side"><span class="jr-k">Its aim</span><b class="jr-aimlab">${esc(a)}</b>${r.aimNote ? `<span class="jr-k sub">Aim details</span><div class="aimd-body">${esc(r.aimNote.trim())}</div>` : '<p class="jr-noaim">No aim details yet. Add them from its profile or the back of its showdown card.</p>'}</aside>`;
 }
+function pickHTML(r) {
+  const sel = bt.score >= 1 && bt.score <= 10 ? bt.score : null, was = evaluated(r) ? r.mag : null, onReel = db.wheel.includes(r.id);
+  const row = l => `<div class="lv-row ${sel === l ? 'on' : ''}" data-lvpick="${l}" role="radio" aria-checked="${sel === l}" tabindex="0">
+      <div class="lv-l"><b>${STAR_NAMES[l]}</b>${starsHTML(starOut(l))}</div>
+      <div class="lv-m"><span class="lv-feel">${esc(LEVEL_FEEL[l])}</span><span class="lv-aim">${esc(LEVEL_AIM[l])}</span></div>
+      ${sel === l ? `<button class="lv-go" data-fl="lock">${active.mode === 'edit' && was === l ? 'Keep it here ✓' : 'To the showdowns ▶'}</button>` : ''}
+    </div>`;
+  return `<div class="jr-stage"><div class="jr-grid"><div class="jr-col">
+      <p class="jr-s">Which one is it?</p>
+      <p class="jr-overall">${esc(OVERALL)}</p>
+      <div class="lv-list" role="radiogroup" aria-label="The ten levels">${MAG_LV.map(row).join('')}</div>
+      ${active.mode === 'edit' && was ? `<p class="jr-hint">Now ${STAR_NAMES[was]}.${onReel ? ' A new level takes it off the reel to meet that level’s showdowns.' : ''}</p>` : ''}
+    </div>${aimHTML(r)}</div></div>${fieldHTML()}`;
+}
 // the path, in a word or two per answer
-const fltOpt = (n, c) => (FILTER[n].opts.find(o => o[1] === c) || []);
-const fltAgree = (n, c) => fltOpt(n, c)[0] === 'Agree';
 function fieldHTML() {
   const r = bxFilm(); if (!r) return '';
   const k = genreOf(r); if (!k) return '';
   const fs = db.wheel.map(id => raw(id)).filter(f => f && f.id !== r.id && evaluated(f) && genreOf(f).toLowerCase() === k.toLowerCase());
   const body = fs.length ? MAG_LV.filter(l => fs.some(f => f.mag === l)).map(l => `<span class="jr-fl"><b>${STAR_NAMES[l]}</b> ${fs.filter(f => f.mag === l).map(f => esc(f.title)).join(', ')}</span>`).join('') : '<span class="jr-fl none">None on the reel yet · this one starts the field</span>';
   return `<div class="jr-field"><span class="jr-k">The field · ${esc(k)}</span>${body}</div>`;
-}
-function fltRail(lo, hi, land) {
-  return `<div class="jr-rail" aria-label="The ten levels">${MAG_LV.slice().reverse().map(l => `<div class="jr-t ${land === l ? 'land' : l >= lo && l <= hi ? 'in' : 'out'}" data-lv="${l}"><i></i><span>${STAR_NAMES[l]}</span></div>`).join('')}</div><p class="jr-range">${land ? STAR_NAMES[land] : lo === hi ? STAR_NAMES[lo] : `${STAR_NAMES[lo]} to ${STAR_NAMES[hi]}`}</p>`;
-}
-function fltPath(r, live) {
-  if (!bt.fp.length) return '';
-  return `<nav class="jr-path" aria-label="Your answers so far">${bt.fp.map(([n, c], i) => `<button class="jr-step ${fltAgree(n, c) ? 'y' : 'n'}" data-fl="back" data-i="${i}" title="Change: ${esc(fltS(FILTER[n], r))}"><span>${esc(fltOpt(n, c)[3] || '')}</span></button>`).join('<i class="jr-arrow" aria-hidden="true">›</i>')}${live ? '<i class="jr-arrow" aria-hidden="true">›</i><span class="jr-step now"><span>?</span></span>' : ''}</nav>`;
-}
-function fltHTML(r, W) {
-  const was = evaluated(r) ? r.mag : null, onReel = db.wheel.includes(r.id);
-  if (!W.star) {
-    const F = FILTER[W.node], [lo, hi] = FLT_RANGE[W.node], terms = F.defs || [];
-    const choice = ([t, v, mean]) => {
-      const land = /^\d+$/.test(v), [a, b] = fltRange(v), agree = t === 'Agree', d = [null, mean];
-      const to = land ? `<span class="jr-to land">Lands at <b>${STAR_NAMES[+v]}</b>${starsHTML(starOut(+v))}</span>`
-        : `<span class="jr-to">${FLT_UP.test(v) ? '↑' : '↓'} Toward <b>${a === b ? STAR_NAMES[a] : `${STAR_NAMES[b]} – ${STAR_NAMES[a]}`}</b></span>`;
-      return `<button class="jr-c ${agree ? 'agree' : 'disagree'}" data-fl="pick" data-v="${v}" data-lo="${a}" data-hi="${b}"><span class="jr-verb">${agree ? 'Agree' : 'Disagree'}</span><span class="jr-mean">${d ? esc(d[1]) : agree ? 'The statement fits it.' : 'It doesn’t go that far.'}</span>${to}</button>`;
-    };
-    return `${fltRail(lo, hi, null)}${fltPath(r, true)}
-      <div class="jr-stage jn-${W.node}"><div class="jr-grid"><div class="jr-col">
-        <span class="jr-k">Statement ${bt.fp.length + 1} · do you agree?</span>
-        <p class="jr-s">${esc(fltS(F, r))}</p>
-        ${F.note ? `<p class="jr-note">${esc(F.note)}</p>` : ''}
-        ${terms.length ? `<dl class="jr-terms">${terms.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-        <div class="jr-choices n${F.opts.length}">${F.opts.slice().sort((x, y) => fltRange(x[1])[0] - fltRange(y[1])[0]).map(choice).join('')}</div>
-        ${bt.fp.length ? `<button class="jr-back bx-link" data-fl="back" data-i="${bt.fp.length - 1}">← Back one</button>` : ''}
-      </div>${aimHTML(r)}</div></div>${fieldHTML()}`;
-  }
-  const l = W.star;
-  return `${fltRail(l, l, l)}${fltPath(r, false)}
-    <div class="jr-stage arrive">
-      <span class="jr-k">It arrives at</span>
-      <div class="jr-stars">${starsHTML(starOut(l), 'lit big')}</div>
-      <h3 class="jr-lv">${STAR_NAMES[l]}</h3>
-      <p class="jr-how">${esc(STAR_HOW[l])}</p>
-      <div class="jr-lock">
-      ${active.mode === 'edit' ? `<button class="bx-seal" data-fl="lock">Save the level<small>${was === l ? `stays ${STAR_NAMES[l]}` : onReel ? `now ${STAR_NAMES[l]} · it meets that level’s showdowns` : `now ${STAR_NAMES[l]}`}</small></button>`
-      : `<button class="bx-seal" data-fl="lock">Lock the gate at ${STAR_NAMES[l]}<small>straight to the showdowns with films of its aim</small></button><button class="bx-link" data-fl="lockq">or lock it and leave it in the queue</button>`}
-      </div>
-      <button class="jr-back bx-link" data-fl="restart">Start the filter over</button>
-    </div>${fieldHTML()}`;
 }
 // pointing at a choice lights the levels it leads to
 ['mouseover', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
@@ -4077,13 +4039,16 @@ function fltHTML(r, W) {
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-fl]'); if (!b || !bt || !active || !canEdit()) return;
   const r = bxFilm(); if (!r) return;
-  const k = b.dataset.fl, W = fltWalk(bt.fp);
-  if (k === 'pick') { if (!W.node) return; bt.fp = bt.fp.concat([[W.node, b.dataset.v]]); const L = fltWalk(bt.fp).star; if (L) { bt.score = L; r.fpath = bt.fp.map(x => x.slice()); return lockGate(false); } }
-  else if (k === 'back') bt.fp = bt.fp.slice(0, Math.max(0, +b.dataset.i || 0));
-  else if (k === 'restart') bt.fp = [];
-  else if (k === 'lock' || k === 'lockq') { if (!W.star) return; bt.score = W.star; r.fpath = bt.fp.map(x => x.slice()); return lockGate(k === 'lockq'); }
-  renderBooth();
+  const k = b.dataset.fl;
+  if (k === 'lock' || k === 'lockq') { if (!(bt.score >= 1 && bt.score <= 10)) return; delete r.fpath; return lockGate(k === 'lockq'); }
 });
+['click', 'keydown'].forEach(ev => document.addEventListener(ev, e => {
+  if (ev === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+  if (e.target.closest && e.target.closest('[data-fl]')) return;
+  const row = e.target.closest && e.target.closest('[data-lvpick]'); if (!row || !bt || !active || !canEdit()) return;
+  if (ev === 'keydown') e.preventDefault();
+  bt.score = +row.dataset.lvpick; renderBooth();
+}));
 
 /* how your aim ratings spread across your films: information only */
 
@@ -4276,7 +4241,7 @@ function setScreenBg(A, B) {
   const key = (A ? A.id : '') + '|' + (B ? B.id : ''); h.dataset.pair = key;
 }
 // the Double Bill: both films' numbers, fight-card style, on the posters
-const VIA_SHOW = { edit: 'Update · ', rewrite: 'Rerun · ', spot: 'Rerun · ', rescreen: 'Re-screening · ', reorder: 'Reorder only · not recorded · ', strike: 'Strike · ' };
+const VIA_SHOW = { edit: 'Update · ', rewrite: 'Rerun · ', spot: 'Retake · ', rescreen: 'Re-screening · ', reorder: 'Reorder only · not recorded · ', strike: 'Strike · ' };
 
 /* ---------- the full picture, carried from the booth into the auditorium ---------- */
 function boothPanelHTML(f) {
@@ -4375,7 +4340,7 @@ function renderAsk() {
   S.delay = 0;
   $('#screenCard').innerHTML = `<div class="k">The Screening Room · ${VIA_SHOW[S.via] || ''}${esc(A.title)} · the showdown · battle ${S.battles.length + 1} · your answer</div>
     <h2 class="db-q">${STAR_Q[l] || 'Which ranks higher?'}</h2>
-    <p class="db-sd">Both are ${STAR_NAMES[l] || ''} · <b>each against its own aim · flip a card for the details of its aim</b></p>
+    <p class="db-sd">Both are ${STAR_NAMES[l] || ''} · <b>each against its own aim, overall · flip a card for the details of its aim</b></p>
     ${doubleBillHTML(A, B, { ax, level: l, oppRank: q.oppRank, of: pool.length, arriving: true, tagA: VIA_SHOW[S.via] ? VIA_SHOW[S.via].replace(' · ', '') : 'The new film', tagB: `${lineup} · #${q.oppRank}` })}`;
   drum.innerHTML = pool.map(id => slotHTML(byId(id), false)).join('');
   drum.querySelectorAll('.slot').forEach(el => el.classList.toggle('peek', el.dataset.id === q.opp));
@@ -4514,7 +4479,7 @@ function renderFinal() {
         <div class="cell"><b>${STAR_NAMES[A.M] || '—'}</b><span>${A.M ? starNum(A.M) + ' of 5 stars' : 'Level'}</span></div>
       </div>
       ${st.stars != null ? `<div class="starline" style="font-size:24px;letter-spacing:.1em;color:var(--gold-hi)">${starText(st.stars)} <span style="font:600 16px var(--serif);letter-spacing:.1em">${st.stars.toFixed(1)}</span></div>` : ''}
-      ${ln && ln.M ? `<p class="filed">It landed #${ln.M} of ${ln.mOf} at ${STAR_NAMES[ln.ml] || 'its level'} · the reel runs Amazing down to Garbage</p>` : !S.battles.length ? '' : modern ? `<p class="filed">${calls ? `${calls} of ${S.battles.length} battle${S.battles.length === 1 ? ' was' : 's were'} your call` : 'The verdicts decided every battle'}</p>`
+      ${ln && ln.M ? `<p class="filed">It landed #${ln.M} of ${ln.mOf} at ${STAR_NAMES[ln.ml] || 'its level'} · the reel runs Masterpiece down to Unbearable</p>` : !S.battles.length ? '' : modern ? `<p class="filed">${calls ? `${calls} of ${S.battles.length} battle${S.battles.length === 1 ? ' was' : 's were'} your call` : 'The verdicts decided every battle'}</p>`
         : close ? `<p class="filed">Closest battle: ${esc(byId(close.opp)?.title || '')}, by ${close.margin} · ${(FACTOR_NAME[close.key] || 'the math').toLowerCase()} decided it</p>` : ''}
       ${S.battles.some(b => b.note) ? `<div class="dc"><span class="dc-k">Your decisive considerations</span>${S.battles.filter(b => b.note).map(b => `<p class="dc-note"><b>vs ${esc(titleOf(b.opp))}</b> “${esc(b.note)}”</p>`).join('')}</div>` : ''}
       <p class="filed" style="font-size:15px;opacity:.75">Every battle is filed in its can in the Film Vault.</p>
@@ -4818,7 +4783,7 @@ $('#vault').addEventListener('click', e => {
 const span = ms => { const h = Math.floor(ms / 3600000), d = Math.floor(h / 24); return d ? `${d}d ${h % 24}h` : h ? `${h}h` : `${Math.max(1, Math.round(ms / 60000))}m`; };
 let hsBoard = 'top', grBump = 'auto', grCell = '', grMet = '';
 const HS_BOARDS = [['top', 'Top'], ['climb', 'Climbers'], ['calls', 'Wins'], ['reign', 'Reign']];
-const callsWon = id => db.matches.filter(m => m.ax && m.winner === id).length;
+const callsWon = id => liveMatches().filter(m => m.ax && m.winner === id).length;
 const GR = { claim: '#b3263a', case: '#bc8628', place: '#9085e9', seam: '#199e70' };
 const svgEl = (t, a, inner) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${typeof v === 'string' ? esc(v) : v}"`).join(' ')}>${inner || ''}</${t}>`;
 const tipAttr = lines => `data-tip="${esc(lines.join('|'))}"`;
@@ -4923,7 +4888,7 @@ function renderGame() {
     return;
   }
   const ms = db.matches, H = reelHistory(), starOf = new Map(ranked.map(f => [f.id, +f.M || 0]));
-  const nLF = db.lostfound.length, seen = n + UNEVALUATED.length + nLF, mM = ms.filter(m => m.ax === 'M').length;
+  const nLF = db.lostfound.length, seen = n + UNEVALUATED.length + nLF, mM = liveMatches().filter(m => m.ax === 'M').length;
   const met = new Set(ms.map(m => [m.a, m.b].sort().join('|')));
   let pairs = 0, asked = 0;
   ['M'].forEach(ax => LV[ax].forEach(l => { const a = ladderOf(ax, l).filter(id => byId(id)); for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { pairs++; if (met.has([a[i], a[j]].sort().join('|'))) asked++; } }));
@@ -4944,7 +4909,7 @@ function renderGame() {
     <div class="gr-grid">
       ${tiles}
       ${grCard(8, 'The reel, show by show', 'Every film’s spot on the reel after each show, top to bottom as it was then. Hover a line to follow one film.', `<div id="grBump" class="gr-scroll">${bumpHTML(H, ranked)}</div>`, grTabs('bump', [['all', 'All films'], ['top', 'Top 10']], grBump === 'auto' ? (ranked.length > 60 ? 'top' : 'all') : grBump))}
-      ${grCard(6, 'The levels', 'How many films sit at each level, Amazing down to Garbage.', sdAgreeHTML(ranked))
+      ${grCard(6, 'The levels', 'How many films sit at each level, Masterpiece down to Unbearable.', sdAgreeHTML(ranked))
         + grCard(6, 'Aims', 'Aims on the reel, with their average star.', arenasHTML(ranked))}
       ${grCard(12, 'Aim leaders', 'Filter the reel by aim: who leads each one.', `<div id="grLeaders">${leadersHTML(ranked)}</div>`)}
       ${grCard(5, 'The leaders', 'The top, the climbers, the most wins and the longest reigns, with each film’s path on the reel.', `<div id="hsIn">${hsRows(H)}</div>`, grTabs('hs', HS_BOARDS, hsBoard))}
@@ -5226,8 +5191,8 @@ document.addEventListener('visibilitychange', () => document.body.classList.togg
 const PB = {
   terms: [
     ['Current Integrated View', 'My conceptual understanding of the runtime, shaped and molded from the experience(s) I had with the film. Only one view.'],
-    ['The filter', 'Start at Alright and step up or down, agreeing or disagreeing, until the film lands on one of ten levels.'],
-    ['Level', 'Amazing, Awesome, Great, Cool, Good, Alright, Meh, Lame, Bad, Garbage: 5 stars down to ½, in halves.'],
+    ['The booth', 'I select the level that matches my reaction to the film, overall, as it pertains to its aim.'],
+    ['Level', 'Masterpiece, Amazing, Great, Good, Okay, Mediocre, Bad, Awful, Painful, Unbearable: 5 stars down to ½, in halves.'],
     ...Object.values(EFFECT_DEFS),
     ['The lineup', 'Built by showdowns. A new film meets every film at its level, each judged against its own aim, until its spot is found. A film changes level only through the filter.'],
     ['Stats', 'Every number on a film comes from its place: among its aim, at its level, on the reel, and how high it has been.'],
@@ -5253,22 +5218,18 @@ function renderPlaybill() {
     ${it('◐', 'Aim', 'always two parts', 'What the film is trying to accomplish for itself, written like the old sub-genre in two parts: Sci-fi · Horror. The Box Office asks Google: “(Film, Year) sub-genre if it were its aim.” Under it, an optional Aim details box, no word limit.')}
     ${it('▣', 'The poster', 'the Blu-ray or DVD cover', 'A picture address for the film’s cover: search Google for the Blu-ray or the DVD.')}
     <p class="pb-note">The aim shows with the film on the reel and the Double Bill, and its details live on the back of its showdown card.</p>`;
-  if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>Start at Alright · step up or down</small></div>
-    ${it('1', 'Alright?', '2½★ · up · down', `${FILTER.start.s} Agree: Alright. Disagree, more than enough: up. Disagree, not enough: down.`)}
-    ${it('2', 'Cool?', '3½★ · 3★ · up', `${FILTER.up.s} Agree: Cool. Disagree, just good: Good. Disagree, great at least: up.`)}
-    ${it('3', 'Awesome?', 'up · 4★', `${FILTER.top.s} Agree: on to transcends. Disagree: Great.`)}
-    ${it('4', 'Amazing?', '5★ · 4½★', `${FILTER.peak.s} Agree: Amazing. Disagree: Awesome.`)}
-    ${it('5', 'Meh?', '2★ · down', `${FILTER.down.s} Disagree: Meh. Agree: down.`)}
-    ${it('6', 'Lame?', '1½★ · down', `${FILTER.low.s} Agree: Lame. Disagree: down.`)}
-    ${it('7', 'Garbage?', '½★ · 1★', `${FILTER.bottom.s} Agree: Garbage. Disagree: Bad.`)}
+  if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>Select the level</small></div>
+    <p class="pb-note">${esc(OVERALL)}</p>
+    ${MAG_LV.map(l => it(starNum(l) + '★', STAR_NAMES[l], LEVEL_FEEL[l], LEVEL_AIM[l])).join('')}
+    <p class="pb-note">The moment I select a level, the film goes straight to the showdowns in the Auditorium.</p>
     <p class="pb-note">Every level and every term, in my words: Program Notes, The Levels.</p>
     <p class="pb-note">The moment it lands on a level, it goes straight to the showdowns in the Auditorium, against the films of its own aim at that level.</p>`;
-  if (pbTab === 'L') body = `<div class="pb-sec">Program Notes · The Levels<small>What each one is, and why it isn’t the one above or below</small></div>
+  if (pbTab === 'L') body = `<div class="pb-sec">Program Notes · The Levels<small>Each level is my reaction to the film, and what it means for the aim</small></div>
     <p class="pb-note">Every level is judged against the film’s own aim: what it’s trying to accomplish for itself. Expectations are my reading of that aim.</p>
     ${levelGuideHTML()}`;
   if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>Definitions · in my own words</small></div>
     ${PB.terms.map(term).join('')}
-    <p class="pb-note">The reel runs Amazing at the top down to Garbage, each level in the order I’ve arranged.</p>`;
+    <p class="pb-note">The reel runs Masterpiece at the top down to Unbearable, each level in its showdown order.</p>`;
   if (pbTab === 'Q') {
     body = `<div class="pb-sec">Act III · The Showdown<small>Head to head in the Auditorium · every call is mine</small></div>
       ${it('1', 'Straight from the booth', 'every film at its level', 'Landing on a level sends the film straight to the Auditorium. It meets the films at that level, whatever their aim, one at a time, until its spot is found.')}
@@ -5279,7 +5240,8 @@ function renderPlaybill() {
   }
   if (pbTab === 'E') body = `<div class="pb-sec">Epilogue · After the Show<small>What happens to a film once it’s on the reel</small></div>
     ${it('↻', 'A new stance', 'buy another ticket', 'Back to the booth, as if I rewatched it. Take the filter again, then it meets its aim again in the Auditorium.')}
-    ${it('✎', 'Retake the filter', 'no rewatch', 'Same level: nothing changes. A new level: it comes off the reel and meets that level’s showdowns.')}
+    ${it('↻', 'Retake the reel', 'no rewatch', 'Same level, its showdowns again: it comes off its spot and meets the films at its level once more. Filed as a retake, not a new stance.')}
+      ${it('✎', 'Back to the booth', 'no rewatch', 'Same level: nothing changes. A new level: it comes off the reel and meets that level’s showdowns.')}
     ${it('⟲', 'Start fresh', 'the Office', 'A backup downloads first. Then every level, the reel, its order and the Vault history are cleared. The film list always stays.')}
     ${it('✕', 'Dump the reel', 'the Office', 'Clears the reel and its order. Each film keeps its level, aim and year, and waits to be put back on the reel.')}
     ${it('🗄', 'The archives', 'the Film Vault', 'Earlier reels, from before the filter, are filed in the vault and never used for ranking.')}`;
@@ -5358,7 +5320,7 @@ function renderOffice() {
         <div class="hits" id="oHits"></div></div>
 
       <div class="ledger wide"><span class="tabk">The rule book</span><h3>The reel</h3>
-        <p>The reel runs Amazing down to Garbage. The filter sets each film’s level, and you arrange each level by hand, each aim in its own order first. To place a film again, buy it another ticket and take the filter again; to clear them all, dump the reel.</p>
+        <p>The reel runs Masterpiece down to Unbearable. The booth sets each film’s level, and its showdowns set its place. To place a film again, buy it another ticket and take the filter again; to clear them all, dump the reel.</p>
         ${officeMsg.weights ? `<div class="okline">${esc(officeMsg.weights)}</div>` : ''}</div>
 
       <div class="ledger danger"><span class="tabk">The house lights</span><h3>Dump the reel</h3>
