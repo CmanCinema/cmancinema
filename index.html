@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CmanCinema</title>
-<meta name="description" content="CmanCinema — every film goes on one of ten levels, Masterpiece to Unbearable, judged against its own aim, and showdowns sort each level.">
+<meta name="description" content="CmanCinema — every film is placed in one of ten tiers, Sight and Sound ballot to Razzie Worst Picture, then ranked inside its tier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Special+Elite&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -2312,6 +2312,49 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .lv-m{display:flex;flex-direction:column;gap:3px}
 .lv-feel{font:italic 600 15.5px/1.35 var(--serif);color:#f3e6c8}
 .lv-aim{font:500 13px/1.45 var(--body);color:rgba(243,230,200,.62)}
+/* the Film star rating scale: tier symbols, placement tests, ranking */
+.tart{display:inline-block;vertical-align:middle;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.tart.inl{margin:0 4px 0 2px}
+.fc-medal.tiered{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fc-medal.tiered .tart{width:44px;height:44px}
+.tart.big{display:block;margin:0 auto 8px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.flagb{display:inline-block;padding:1px 7px;border-radius:999px;background:#b8862b;color:#1a0f08;font:800 11px var(--serif);letter-spacing:.04em;vertical-align:middle}
+.pl-stage{max-width:820px;margin:0 auto}
+.pl-path{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;list-style:none;margin:0 0 16px;padding:0}
+.pl-path li button{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid rgba(232,194,90,.35);background:rgba(255,255,255,.05);color:rgba(243,230,200,.85);font:600 12.5px var(--body);cursor:pointer}
+.pl-path li button:hover{border-color:rgba(232,194,90,.8)}
+.pl-path li button b{color:#e8c25a}
+.pl-path li.now{padding:4px 11px;border-radius:999px;border:1px dashed rgba(232,194,90,.5);color:#e8c25a;font:700 12.5px var(--body)}
+.pl-test{text-align:center}
+.pl-name{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px 0 12px;font:800 clamp(22px,3vw,30px)/1.2 var(--serif);color:#f3e6c8}
+.pl-text{max-width:720px;margin:0 auto 20px;text-align:left;font:500 17px/1.6 var(--body);color:rgba(243,230,200,.9)}
+.pl-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:0 auto 14px}
+.pl-c{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(232,194,90,.35);background:rgba(255,255,255,.04);color:#f3e6c8;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.pl-c:hover,.pl-c:focus-visible{border-color:#e8c25a;background:rgba(232,194,90,.1);transform:translateY(-1px)}
+.pl-ct{font:800 16px/1.3 var(--serif)}
+.pl-cd{display:flex;align-items:center;gap:6px;font:500 13px/1.35 var(--body);color:rgba(243,230,200,.7)}
+.pl-land{text-align:center;padding:6px 0 10px}
+.pl-land h3{margin:2px 0 6px;font:800 clamp(26px,4vw,38px)/1.1 var(--serif);color:#f3e6c8}
+.pl-mean{margin:10px auto 4px;max-width:560px;font:italic 500 18px/1.45 var(--serif);color:rgba(243,230,200,.9)}
+.pl-cap{margin:0 auto 14px;max-width:560px;font:500 13px/1.45 var(--body);color:rgba(243,230,200,.6)}
+.pl-flag{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;font:600 14px var(--body);color:rgba(243,230,200,.85);cursor:pointer}
+.pl-land .lv-go{display:inline-block;margin:0 auto 10px}
+.pl-land .bx-link,.pl-test .bx-link{display:block;margin:6px auto 0}
+@media (max-width:640px){.pl-choices{grid-template-columns:1fr}.pl-text{font-size:15.5px}}
+#screenCard .rk-text{max-width:820px;margin:2px auto 6px;font:500 15.5px/1.5 var(--body);color:rgba(243,230,200,.9)}
+#screenCard .db-q .tart{margin-right:6px}
+.bo3{max-width:760px;margin:10px auto 4px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.bo3-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.25)}
+.bo3-q{font:500 14px/1.4 var(--body);color:rgba(243,230,200,.9)}
+.bo3-q b{color:#e8c25a;margin-right:6px}
+.bo3-b{display:flex;gap:6px;flex-wrap:wrap}
+.bo3-b button{padding:5px 11px;border-radius:999px;border:1px solid rgba(232,194,90,.45);background:transparent;color:#f3e6c8;font:600 13px var(--body);cursor:pointer}
+.bo3-b button.on{background:#e8c25a;color:#1a0f08;border-color:#e8c25a}
+.bo3-go{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:4px;font:700 15px var(--serif);color:#f3e6c8}
+.bo3-n{margin:2px 0 0;text-align:center;font:italic 13px var(--serif);color:rgba(243,230,200,.6)}
+.pb-lvh .tart{margin-right:8px}
+.pb-it .n .tart{width:30px;height:30px}
+
 .lv-row.on .lv-aim{color:rgba(243,230,200,.85)}
 .lv-go{font:700 12px var(--serif);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;background:#f2b552;color:#1d1008;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .lv-go:hover{background:#ffd27a}
@@ -2696,7 +2739,6 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
   <button data-go="booth">Projection Booth</button>
   <button data-go="auditorium">Auditorium</button>
   <button data-go="vault">Film Vault</button>
-  <button data-go="lostfound">Lost &amp; Found</button>
   <button data-go="gameroom">Game Room</button>
   <button data-go="office">Office</button>
 </nav>
@@ -2716,7 +2758,7 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
       <div class="sign">
         <div class="bulbs" id="signBulbs"></div>
         <h1>CmanCinema</h1>
-        <div class="sub">The filter. The level. The showdown.</div>
+        <div class="sub">The placement. The tier. The ranking.</div>
       </div>
       <div class="letterboard">
         <div id="nowShowing">NOW SHOWING</div>
@@ -2769,11 +2811,6 @@ button.tp{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
               <div><label for="fTitle">Film title</label><input id="fTitle" placeholder="e.g. Casablanca" maxlength="90"></div>
               <div><label for="fYear">Year</label><input id="fYear" inputmode="numeric" maxlength="4" placeholder="1942"></div>
             </div>
-            <label for="fG1">Aim <span style="text-transform:none;letter-spacing:0;font-weight:500;font-style:italic">· always two parts</span></label>
-            <div class="aim-box"><span class="aim-q" id="aimQ">The film (year) sub-genre if it were its aim</span><a class="dvd-btn" id="genreBtn" href="#" target="_blank" rel="noopener">Ask Google ↗</a></div>
-            <div class="genre2"><input id="fG1" placeholder="Sci-fi" maxlength="24" list="dlG1"><i>·</i><input id="fG2" placeholder="Horror" maxlength="24" list="dlG2"></div><datalist id="dlG1"></datalist><datalist id="dlG2"></datalist>
-            <label for="fAimNote">Aim details <span style="text-transform:none;letter-spacing:0;font-weight:500;font-style:italic">· optional, no word limit</span></label>
-            <textarea id="fAimNote" class="aim-details" rows="3" placeholder="What it’s trying to accomplish for itself, in more detail."></textarea>
             <label>Poster</label>
             <div class="cover-src"><a class="dvd-btn" id="bluBtn" href="#" target="_blank" rel="noopener">Find the Blu-ray on Google ↗</a><a class="dvd-btn" id="dvdBtn" href="#" target="_blank" rel="noopener">Find the DVD on Google ↗</a></div>
             <input id="fPoster" placeholder="Paste the picture address here" inputmode="url">
@@ -2879,59 +2916,92 @@ const uid = () => String(Date.now()) + Math.random().toString(36).slice(2, 8);
    ===================================================================== */
 /* Magnitude: the one classification. Top down, Incidental (5) heads the reel; All-encompassing (1) sits at the bottom. */
 const MAG_LV = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];   // the star levels, top of the reel first; showdowns sort each level from the inside
-const STAR_NAMES = { 10: 'Masterpiece', 9: 'Amazing', 8: 'Great', 7: 'Good', 6: 'Okay', 5: 'Mediocre', 4: 'Bad', 3: 'Awful', 2: 'Painful', 1: 'Unbearable' };
-// each level is my reaction to the film (overall, or the majority of it, as it pertains to its aim), and what that means for the aim
-const LEVEL_FEEL = {
-  10: 'I’m in awe of it, through wonder and reverence.',
-  9: 'I’m amazed by it, through astonishment and surprise.',
-  8: 'I’m impressed by it: respect and admiration for its craft and execution.',
-  7: 'I’m pleased by it. I’m glad.',
-  6: 'I’m content with it: satisfied, not displeased.',
-  5: 'I’m unsatisfied.',
-  4: 'I’m displeased.',
-  3: 'I’m put off by something present in it.',
-  2: 'It hurts to watch.',
-  1: 'I can’t bear it.' };
-const LEVEL_AIM = {
-  10: 'It transcends normal expectations for its aim: deeply moving or vast.',
-  9: 'It surpasses expectations for its aim, in an unexpected, standout way.',
-  8: 'It exceeds baseline expectations for its aim through skill and execution. Not just a well-done film of its kind: what it decides to take on, and how it executes it, impresses me in itself.',
-  7: 'It meets expectations for its aim, with a positive engagement: approval.',
-  6: 'It fulfills the overall expectation of its aim: satisfactory, but not especially good.',
-  5: 'It falls short of its overall aim.',
-  4: 'It falls short, clearly below what’s wanted or expected.',
-  3: 'It falls short through presence: something there makes the overall aim take the hit.',
-  2: 'Its attempt is defective.',
-  1: 'Its attempt is irredeemable: beyond reach of reform, saving or rescue.' };
-const OVERALL = 'Judge the film overall, or by the majority of it, as it pertains to its aim: not a single scene or climax.';
-// how the filter gets there: each level's meaning, from the statements
-const STAR_HOW = Object.fromEntries(Object.keys(LEVEL_FEEL).map(l => [l, `${LEVEL_FEEL[l]} ${LEVEL_AIM[l]}`]));
-const STAR_Q = {
-  10: 'Which one is further beyond simply amazing me?',
-  9: 'Which one is further beyond simply impressing me?',
-  8: 'Which one is further beyond simply pleasing me?',
-  7: 'Which one is further beyond simply satisfying me?',
-  6: 'Which one is further from falling short of its aim?',
-  5: 'Which one is further from clearly displeasing me?',
-  4: 'Which one is further from the aim taking the hit through presence?',
-  3: 'Which one is further from a defective attempt?',
-  2: 'Which one is further from beyond saving?',
-  1: 'Which one is the less hopeless attempt?' };
-// what the outcomes mean
-const STAR_CMP = { 10: 'is further beyond simply amazing me than', 9: 'is further beyond simply impressing me than', 8: 'is further beyond simply pleasing me than', 7: 'is further beyond simply satisfying me than', 6: 'is further from falling short of its aim than', 5: 'is further from clearly displeasing me than', 4: 'is further from the aim taking the hit through presence than', 3: 'is further from a defective attempt than', 2: 'is further from beyond saving than', 1: 'is a less hopeless attempt than' };
-// the filter: start at Alright and step up or down, one statement at a time
-const EFFECT_DEFS = {
-  aim: ['Aim', 'What the film is trying to accomplish for itself. Its label (like Sci-fi · Horror) is the marker for it.'],
-  overall: ['Overall', 'The film overall, or the majority of it, as it pertains to its aim: not a single scene or climax.'],
-  expectations: ['Expectations', 'My reading of the aim.'],
-  transcends: ['Transcends', 'Going beyond existing limits or boundaries and becoming superior to a standard.'],
-  presence: ['Presence', 'Something there that I sense and don’t care for. It can sit in a Bad film or higher; it’s Awful when the overall aim takes the hit because of it.'],
-  irredeemable: ['Irredeemable', 'Beyond reach of reform, saving or rescue.']
-};
-// the Playbill's guide to the levels: what each is, why it isn't the one above or below, and the question that draws each line
+const STAR_NAMES = { 10: 'Sight and Sound', 9: 'AFI 100', 8: 'Empire 500', 7: 'Criterion', 6: 'Certified Fresh', 5: 'Redbox', 4: 'Rotten', 3: 'Bargain Bin', 2: 'IMDb Bottom 100', 1: 'Razzie' };
+// the ten tiers, each named after a real list or label that captures its feel (the scale, Dec 19 2026)
+const TIER_FULL = { 10: 'Sight and Sound ballot', 9: 'AFI 100', 8: 'Empire 500', 7: 'The Criterion Collection', 6: 'Certified Fresh', 5: 'Redbox', 4: 'Rotten', 3: 'Bargain Bin', 2: 'IMDb Bottom 100', 1: 'Razzie Worst Picture' };
+const TIER_MEAN = {
+  10: 'My all-time top 10, the films that define my taste',
+  9: 'Prestigious masterpieces I’d put in my personal canon',
+  8: 'Notable, great films worth talking about for years',
+  7: 'Curated, memorable films worth seeking out',
+  6: 'Good, plus well made or easy to recommend',
+  5: 'Fine for one night, forgotten by the next',
+  4: 'More misses than hits',
+  3: 'Bad, and nobody wants it',
+  2: 'Genuinely awful',
+  1: 'My 10 worst films ever' };
+const TIER_CAP = { 10: 10, 9: 90, 8: 400, 7: 750, 6: 1250, 5: 1250, 4: 750, 3: 400, 2: 90, 1: 10 };
+const TIER_RANGE = { 10: '#1–10', 9: '#11–100', 8: '#101–500', 7: '#501–1,250', 6: '#1,251–2,500', 5: '#2,501–3,750', 4: '#3,751–4,500', 3: '#4,501–4,900', 2: '#4,901–4,990', 1: '#4,991–5,000' };
+const STAR_HOW = TIER_MEAN;
+/* Step 1 · placement: start at Certified Fresh; pass and climb, fail and take the tests going down. Exact full wording, every time. */
+const PLACE = {
+  cf: { name: 'Certified Fresh vs. Redbox', sub: 'The starting point',
+    text: 'The film must be good (effective at what it’s trying to do), plus either well made (the overall craft holds up; one standout isn’t enough) or easy to recommend (I could suggest it to most people without many caveats). Good alone makes it Fresh, not Certified.',
+    yes: { t: 'It passes', d: 'Good, plus well made or easy to recommend', to: 'crit' }, no: { t: 'It doesn’t pass', d: 'Not good, or good alone', to: 'kiosk' } },
+  crit: { name: 'Criterion vs. Certified Fresh', sub: 'Going up · the seek-out test',
+    text: 'On a free night with nothing planned, would I choose to sit down and start it from the beginning (Criterion), or just watch it when it comes up (Certified Fresh)? The question is who starts the watch, not how badly I want to; a real pull counts. Catching it partway through, or watching because someone else put it on, doesn’t count. It’s about the whole film pulling me in, flaws and all, not whether every part is great. If I’m not sure, picture the film with a Criterion spine number on my shelf to help decide.',
+    yes: { t: 'I’d start it from the beginning', d: 'Criterion', to: 'mag' }, no: { t: 'I’d just watch it when it comes up', d: 'Certified Fresh', to: 6 } },
+  mag: { name: 'Empire 500 vs. Criterion', sub: 'Going up · the magazine test',
+    text: 'Picture my own “greatest films” issue of Empire. Would the film look right in it? If yes, it’s Empire 500. Being great within its genre isn’t the same as being one of the greatest films. If I’m not sure, ask whether I keep bringing it up years later and hold other films up against it, to help decide.',
+    yes: { t: 'Yes, it looks right in it', d: 'Empire 500', to: 'hole' }, no: { t: 'No', d: 'Criterion', to: 7 } },
+  hole: { name: 'AFI 100 vs. Empire 500', sub: 'Going up · the hole test',
+    text: 'Picture my own AFI 100 and imagine someone looking it over and asking, “Where’s this film?” Would I agree that’s a real omission? AFI films are must-includes; Empire films are great picks I wouldn’t miss if another film took their spot.',
+    yes: { t: 'Yes, that’s a real omission', d: 'AFI 100', to: 'ballot' }, no: { t: 'No, I wouldn’t miss it', d: 'Empire 500', to: 8 } },
+  ballot: { name: 'Sight and Sound vs. AFI 100', sub: 'Going up · the ballot test',
+    text: 'Sight and Sound asks each voter for a personal top 10, once a decade. If they asked me to submit my ballot today, would this film be on it as one of the 10 that define my taste? If the ballot is full, it has to beat my #10 film in the decade test to get in; if it wins, the #10 drops to AFI 100.',
+    yes: { t: 'Yes, it’s on my ballot', d: 'Sight and Sound', to: 10 }, no: { t: 'No', d: 'AFI 100', to: 9 } },
+  kiosk: { name: 'Redbox vs. Rotten', sub: 'Going down · the kiosk test',
+    text: 'Picture that I already rented and watched the film from a Redbox kiosk for a couple of bucks. Would I want my money back? If no (“I wouldn’t argue for it back”), it’s Redbox. If yes (“I’d like it back”), it drops below Redbox.',
+    yes: { t: 'No · “I wouldn’t argue for it back”', d: 'Redbox', to: 5 }, no: { t: 'Yes · “I’d like it back”', d: 'Below Redbox', to: 'bin' } },
+  bin: { name: 'Rotten vs. Bargain Bin', sub: 'Going down · the bin test',
+    text: 'Picture the film in a $5 bargain bin. Is there anything in it, like a performance, a scene, or an idea, that would make me or someone else pick it up? If yes, it stays Rotten, because it failed but still had some hits. If it would sit in the bin forever because nobody wants it, it drops to Bargain Bin.',
+    yes: { t: 'Yes, something would get it picked up', d: 'Rotten', to: 4 }, no: { t: 'No, nobody wants it', d: 'Below Rotten', to: 'infamy' } },
+  infamy: { name: 'Bargain Bin vs. IMDb Bottom 100', sub: 'Going down · the infamy test',
+    text: 'If someone told me they were about to watch it, would I step in and tell them to skip it? “Don’t. Seriously, watch anything else” means IMDb Bottom 100. The warning has to carry real weight. With so few spots, this is a film I’d genuinely steer someone away from, not just one I disliked. Bargain Bin films get ignored. IMDb Bottom 100 films get warned about. If not, it stays in Bargain Bin.',
+    yes: { t: 'No, I wouldn’t step in', d: 'Bargain Bin', to: 3 }, no: { t: 'Yes · “Don’t. Seriously, watch anything else”', d: 'Below Bargain Bin', to: 'trophy' } },
+  trophy: { name: 'IMDb Bottom 100 vs. Razzie', sub: 'Going down · the trophy test',
+    text: 'Picture my own Razzie ceremony. If someone asked, “What’s the worst movie you’ve ever seen?”, would this film be one of the first titles I’d name, a real contender for the trophy? If yes, it’s Razzie. If it’s awful but other films come to mind first, it stays in IMDb Bottom 100. Razzie Worst Picture is the absolute floor, reserved for my 10 worst films ever.',
+    yes: { t: 'No, other films come to mind first', d: 'IMDb Bottom 100', to: 2 }, no: { t: 'Yes, one of the first I’d name', d: 'Razzie', to: 1 } } };
+/* Step 2 · ranking: one question per tier, from its own symbol (Redbox ranks by the test just above it). The film that ranks higher is closer to the tier above. */
+const RANK = {
+  10: ['The decade test', 'The poll only runs every 10 years, so which of these two am I more sure would still be on my ballot 10 years from now? That one ranks higher.'],
+  9: ['The revision test', 'AFI revised its list in 2007, and some films climbed while others fell, so if my AFI 100 got a revised edition, which of these two would be more likely to climb? That one ranks higher.'],
+  8: ['The cover test', 'If Empire put one of these two on the cover of its “greatest films” issue, which would it be? That one ranks higher.'],
+  7: ['The shelf test', 'My Criterion shelf is full, and one of these two has to come off. Which would I have a harder time taking off? That one ranks higher.'],
+  6: ['The Golden Tomato test', 'At this year’s Golden Tomato Awards, both of these are up for the top prize. Which one takes home the Golden Tomato? This means the stronger all-around film, where good, well made, and easy to recommend come together most fully, the one I’d most confidently stand behind as the better film. That one ranks higher.'],
+  5: ['Best of three', 'Neither film has to actually meet these. Compare which one comes closer on each: good (which is more effective at what it’s trying to do?), well made (which has the stronger craft?), and easy to recommend (which would need fewer caveats?). Every category needs a winner, even if it’s close. Whichever wins two of three ranks higher. Redbox ranks by the test above it, because it is defined by just missing Certified Fresh.'],
+  4: ['The 59% test', 'On Rotten Tomatoes, 60% or higher is Fresh, so a film at 59% is one point short, the closest call possible. Both of these are Rotten, but one of them is sitting at 59%. Which one is it? In other words, which came closest to winning me over? When I weigh the good against the bad, which one nearly tipped the other way? That one ranks higher.'],
+  3: ['The make-room test', 'The $5 bin is full, and the store has to throw one of these two out to make room for new stock, so which one goes in the trash? That one ranks lower.'],
+  2: ['The climb-off test', 'My Bottom 100 is a live list, and films can climb off it when they’re re-rated, so if I re-rated both of these, which one is more likely to climb off? That one ranks higher.'],
+  1: ['The ceremony test', 'At my own Razzie ceremony, both of these are nominated for Worst Picture, so which one takes home the trophy? The winner ranks lower.'] };
+const RANK_LOWER = { 3: true, 1: true };   // here the film you pick ranks lower
+const RANK_PICK = { 10: 'Still on my ballot in 10 years', 9: 'More likely to climb', 8: 'On the cover', 7: 'Harder to take off', 6: 'Takes home the Golden Tomato', 5: 'Wins best of three', 4: 'Sitting at 59%', 3: 'Goes in the trash', 2: 'More likely to climb off', 1: 'Takes home the trophy' };
+const BO3 = [['good', 'Good', 'Which is more effective at what it’s trying to do?'], ['made', 'Well made', 'Which has the stronger craft?'], ['rec', 'Easy to recommend', 'Which would need fewer caveats?']];
+const STAR_Q = Object.fromEntries(Object.entries(RANK).map(([l, [n, t]]) => [l, `${STAR_NAMES[l]} · ${n}`]));
+// what the outcome means, for the filed line: the first film ranks higher
+const STAR_CMP = { 10: 'is surer to still be on my ballot in 10 years than', 9: 'is more likely to climb in a revised edition than', 8: 'makes the cover over', 7: 'is harder to take off the shelf than', 6: 'takes home the Golden Tomato over', 5: 'wins best of three over', 4: 'is the one sitting at 59%, not', 3: 'stays in the bin; the store trashes', 2: 'is more likely to climb off than', 1: 'loses the trophy to' };
+const OTHER_RULES = [
+  ['The tier sets the stars', 'A film’s rating comes from its tier. Its rank only sets the order within that tier.'],
+  ['Caps, not quotas', 'A tier’s size is the most films it can hold. A tier can stay partly empty on purpose.'],
+  ['Flags', 'If I’m unsure about a placement, or a film starts to feel like it belongs in a different tier, I flag it. Nothing moves automatically. A flagged film gets its placement test again once its tier has more films to compare against.'],
+  ['Full tiers', 'When a full tier takes a new film, one film moves out. In the top half, the bottom film drops to the top of the tier below. In the bottom half, the top film moves up to the bottom of the tier above. The #10 Sight and Sound film drops to the top of AFI 100. The least-bad Razzie film moves up to the bottom of the IMDb Bottom 100.'],
+  ['Unfinished films', 'I rate a film I quit if I gave it a fair chance and the film itself drove me away.'] ];
+/* each tier's own symbol: original art in the spirit of its list, not the real logo */
+const TIER_ART = {
+  10: '<path d="M14 6h30l6 6v42H14z" fill="#f6ecd2" stroke="#2a1a10" stroke-width="2.4"/><path d="M44 6v6h6" fill="none" stroke="#2a1a10" stroke-width="2.4"/><circle cx="32" cy="22" r="7" fill="none" stroke="#2a1a10" stroke-width="2.2"/><circle cx="32" cy="22" r="2.6" fill="#2a1a10"/><path d="M20 35h24M20 41h24M20 47h16" stroke="#9b7a3c" stroke-width="2.2" stroke-linecap="round"/><path d="M40 44l4 4 8-10" fill="none" stroke="#b01e2a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  9: '<path d="M32 54c-12-4-20-14-20-28" fill="none" stroke="#c9a24a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 54c12-4 20-14 20-28" fill="none" stroke="#c9a24a" stroke-width="2.6" stroke-linecap="round"/>' + [0, 1, 2, 3, 4].map(i => { const y = 46 - i * 8; return `<ellipse cx="${15 + i * 0.6}" cy="${y}" rx="4.2" ry="2.2" transform="rotate(-40 ${15 + i * .6} ${y})" fill="#c9a24a"/><ellipse cx="${49 - i * 0.6}" cy="${y}" rx="4.2" ry="2.2" transform="rotate(40 ${49 - i * .6} ${y})" fill="#c9a24a"/>`; }).join('') + '<text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="15" fill="#2a1a10">100</text>',
+  8: '<rect x="14" y="6" width="36" height="50" rx="2" fill="#7a1a22" stroke="#2a1a10" stroke-width="2.2"/><rect x="18" y="11" width="28" height="7" fill="#f6ecd2"/><path d="M32 24l3.2 6.6 7.2 1-5.2 5 1.3 7.2L32 40.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#e8c25a"/><path d="M18 50h28" stroke="#f6ecd2" stroke-width="2" stroke-linecap="round"/>',
+  7: '<path d="M8 56h48" stroke="#2a1a10" stroke-width="2.6" stroke-linecap="round"/>' + [['#1b1b1b', 10, 14], ['#d8cdb4', 17, 10], ['#7a1a22', 23, 16], ['#2e4a5a', 31, 12], ['#c9a24a', 38, 14], ['#1b1b1b', 45, 10]].map(([c, x, h]) => `<rect x="${x}" y="${12 + (16 - h)}" width="6.4" height="${40 - (16 - h)}" fill="${c}" stroke="#2a1a10" stroke-width="1.2"/><rect x="${x + 1.4}" y="${48 - (16 - h) / 4}" width="3.6" height="3" fill="#f6ecd2" opacity=".85"/>`).join(''),
+  6: '<path d="M32 6l5 4 6-1 2 6 6 3-1 6 4 5-4 5 1 6-6 3-2 6-6-1-5 4-5-4-6 1-2-6-6-3 1-6-4-5 4-5-1-6 6-3 2-6 6 1z" fill="#c03a2b" stroke="#2a1a10" stroke-width="1.6"/><circle cx="32" cy="30" r="13" fill="#f6ecd2"/><path d="M32 22c-6 2-8 8-6 14 5 0 9-4 9-10" fill="#4f8a3a"/><path d="M31 37c1-6 2-10 5-14" fill="none" stroke="#2f5a22" stroke-width="1.6"/><path d="M24 48l-4 10 6-3 3 5 3-10M40 48l4 10-6-3-3 5-3-10" fill="#c03a2b" stroke="#2a1a10" stroke-width="1.2"/>',
+  5: '<rect x="16" y="6" width="32" height="52" rx="3" fill="#a81c24" stroke="#2a1a10" stroke-width="2.2"/><rect x="21" y="12" width="22" height="14" rx="1.5" fill="#1d2a33"/><path d="M24 22h8" stroke="#7fd1e8" stroke-width="2" stroke-linecap="round"/><rect x="21" y="32" width="22" height="4" rx="1" fill="#2a1a10"/><circle cx="32" cy="46" r="6" fill="#e9e4da" stroke="#2a1a10" stroke-width="1.4"/><circle cx="32" cy="46" r="1.6" fill="#2a1a10"/>',
+  4: '<path d="M14 40c0-12 8-22 18-22s18 10 18 22c0 8-8 14-18 14s-18-6-18-14z" fill="#5f7a2a" stroke="#2a1a10" stroke-width="2"/><path d="M8 50c6-2 8 4 14 2M42 52c6 2 8-4 14-2" fill="none" stroke="#5f7a2a" stroke-width="3" stroke-linecap="round"/><path d="M26 18c2-6 4-8 6-8 2 0 3 3 2 8" fill="#7a5a2a"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="11" fill="#f6ecd2">59%</text>',
+  3: '<path d="M10 26h44l-5 30H15z" fill="none" stroke="#2a1a10" stroke-width="2.4"/>' + [16, 22, 28, 34, 40, 46].map(x => `<path d="M${x} 26l${x < 32 ? 1 : -1} 30" stroke="#2a1a10" stroke-width="1.2"/>`).join('') + '<path d="M13 36h38M14 46h36" stroke="#2a1a10" stroke-width="1.2"/><rect x="34" y="8" width="20" height="13" rx="2" transform="rotate(12 44 14)" fill="#f2c94c" stroke="#2a1a10" stroke-width="1.6"/><text x="44" y="18.5" text-anchor="middle" transform="rotate(12 44 14)" font-family="Georgia,serif" font-weight="800" font-size="9" fill="#2a1a10">$5</text><rect x="16" y="18" width="12" height="10" transform="rotate(-14 22 23)" fill="#8a7a66" stroke="#2a1a10" stroke-width="1.2"/>',
+  2: '<path d="M32 6l26 46H6z" fill="#f2c94c" stroke="#2a1a10" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 20v16" stroke="#2a1a10" stroke-width="4" stroke-linecap="round"/><path d="M26 32l6 7 6-7" fill="none" stroke="#2a1a10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="49" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="8.5" fill="#2a1a10">100</text>',
+  1: '<path d="M20 8h24v10c0 8-5 14-12 14s-12-6-12-14z" fill="#b98a2e" stroke="#2a1a10" stroke-width="2"/><path d="M20 12h-6c0 6 3 10 7 11M44 12h6c0 6-3 10-7 11" fill="none" stroke="#2a1a10" stroke-width="2"/><path d="M29 18l4 4-3 4 4 3" fill="none" stroke="#2a1a10" stroke-width="1.6"/><path d="M29 32h6v10h-6z" fill="#b98a2e" stroke="#2a1a10" stroke-width="1.6"/><rect x="20" y="42" width="24" height="7" rx="1.5" fill="#5a3a1a" stroke="#2a1a10" stroke-width="1.6"/><circle cx="46" cy="52" r="5" fill="#8a1c3a"/><circle cx="43" cy="50" r="2.4" fill="#a8274a"/><circle cx="48.5" cy="49.5" r="2.2" fill="#a8274a"/><circle cx="46" cy="54.5" r="2.2" fill="#a8274a"/>' };
+const tierArt = (l, size = 40, cls = '') => TIER_ART[l] ? `<svg class="tart ${cls}" viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-label="${esc(TIER_FULL[l])}">${TIER_ART[l]}</svg>` : '';
+// the Playbill's guide to the tiers
 function levelGuideHTML() {
-  return MAG_LV.map(l => `<div class="pb-lv"><div class="pb-lvh"><span class="pb-lvn">${starsHTML(starOut(l))}</span><b>${STAR_NAMES[l]}</b></div><p class="pb-lvi">${esc(STAR_HOW[l])}</p></div>`).join('')
-    + `<div class="pb-sec" style="margin-top:18px">The terms</div>${Object.values(EFFECT_DEFS).map(([k, v]) => `<p class="pb-lvi"><b>${esc(k)}</b>${esc(v)}</p>`).join('')}`;
+  return MAG_LV.map(l => `<div class="pb-lv"><div class="pb-lvh">${tierArt(l, 44)}<span class="pb-lvn">${starsHTML(starOut(l))}</span><b>${TIER_FULL[l]}</b></div><p class="pb-lvi">${esc(TIER_MEAN[l])}<br><small>${TIER_RANGE[l]} when full · cap ${TIER_CAP[l].toLocaleString()} films</small></p></div>`).join('');
 }
 // the statement in words: the film's aim goes into the top one
 /* how to tell: process and made-up examples, so no real favourite tips the scale */
@@ -2945,7 +3015,7 @@ document.addEventListener('click', e => {
 const starOut = l => STAR_NAMES[l] ? l / 2 : null;   // the level as stars out of 5, in halves (Masterpiece 5 … Unbearable ½)
 const starNum = l => STAR_NAMES[l] ? (l === 1 ? '½' : l % 2 ? (l - 1) / 2 + '½' : String(l / 2)) : '';
 const starTag = l => STAR_NAMES[l] ? `${STAR_NAMES[l]} · ${starNum(l)}★` : '—';
-const lineupName = (ax, l) => ax === 'M' ? (STAR_NAMES[l] ? `${STAR_NAMES[l]} level` : 'reel') : `${ax}${l} lineup`;
+const lineupName = (ax, l) => ax === 'M' ? (STAR_NAMES[l] ? `${STAR_NAMES[l]} tier` : 'reel') : `${ax}${l} lineup`;
 const X_LV = [5, 4, 3, 2, 1, 0], Y_LV = [5, 4, 3, 2, 1];
 // a verb for how it bears on the film's aim (X) or on viewing (Y), and each film's own aim.
    // Conquered and Unscathed: more ranks higher · from Compromised down: less ranks higher
@@ -3049,7 +3119,16 @@ function normalize(d) {
   }
   if ((d.v || 0) < 13) d.films.forEach(f => { delete f.fpath; if (evaluated(f)) { delete f.score; delete f.sv; delete f.mag; } });   // the new definitions: every level is chosen again
   if ((d.v || 0) < 13 && d.wheel.length) { d.archives.push({ at: Date.now(), why: 'The new ten-level definitions: every film is placed again', wheel: d.wheel, matches: d.matches, wheelLog: d.wheelLog, ladders: d.ladders }); d.wheel = []; d.matches = []; d.wheelLog = []; d.ties = {}; d.ladders = { M: {} }; d.sgOrder = {}; d.workflow = null; }
-  d.v = 13;
+  if ((d.v || 0) < 14) {
+    // the Film star rating scale: ten tiers placed by test and ranked by each tier's own question. The old reel is archived and every film is placed again.
+    if (d.wheel.length || d.matches.length || d.wheelLog.length) d.archives.push({ at: Date.now(), why: 'The Film star rating scale replaced the ten levels: every film is placed again', wheel: d.wheel, matches: d.matches, wheelLog: d.wheelLog, ladders: d.ladders });
+    d.wheel = []; d.matches = []; d.wheelLog = []; d.ties = {}; d.ladders = { M: {} }; d.sgOrder = {}; d.workflow = null;
+    d.films.forEach(f => { delete f.score; delete f.sv; delete f.mag; delete f.fpath; delete f.unsorted; delete f.tofit; delete f.flag; });
+    // the Memory Filter is gone: whatever it held in Lost & Found waits for the booth like any other film
+    (d.lostfound || []).forEach(e => { if (!d.films.some(f => f.id === e.id || (String(f.title).toLowerCase() === String(e.title).toLowerCase() && String(f.year || '') === String(e.year || '')))) d.films.push({ id: e.id, title: e.title, year: e.year, poster: e.poster, watched: true, added: e.at || Date.now() }); });
+    d.lostfound = [];
+  }
+  d.v = 14;
   return d;
 }
 let db = normalize(null);
@@ -3057,7 +3136,7 @@ let COLL = [], VAULT = [], UNEVALUATED = [], QUEUE = [], WSTAT = new Map();
 const raw = id => db.films.find(f => f.id === id);
 const evaluated = f => { if (!f) return false; const m = f.mag ?? f.M; return (f.sv ?? f.SV) === 5 && Number.isInteger(m) && m >= 1 && m <= 10; };   // a star from the filter (sv 5)
 function styleFor(id) { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 6; }
-const genreOf = f => Array.isArray(f.genre) ? f.genre.filter(Boolean).join(' ') : (f.genre || '');
+const genreOf = () => '';   // the aim is retired: nothing on the site groups or labels films by it
 /* the Lobby no longer filters by aim */
 const focusKey = () => '';
 const inFocus = f => !!focusKey() && genreOf(f).toLowerCase() === focusKey().toLowerCase();
@@ -3199,7 +3278,7 @@ function computeInfluence() {
   });
 }
 // in a lineup: the films below it, and how many it actually faced and beat
-const laneText = f => { const r = LANES[f.id]; return r ? `#${r.Ml} of ${r.Mn} at ${STAR_NAMES[f.M] || 'its level'} · #${r.M} on the reel` : '—'; };
+const laneText = f => { const r = LANES[f.id]; return r ? `#${r.Ml} of ${r.Mn} in ${STAR_NAMES[f.M] || 'its tier'} · #${r.M} on the reel` : '—'; };
 /* place a review: two showdowns. First the claim, against every film in its X lineup; then the case, against
    every film in its Y lineup. Each meeting asks you that level's question; a binary search keeps it short. */
 function placementStart(f, mode) { return { f, mode, ax: null, pool: null, lo: 0, hi: 0, battles: [], ask: null, done: { M: null }, pools: {}, order: db.wheel.filter(x => x !== f.id && byId(x)) }; }
@@ -3229,7 +3308,7 @@ function placementRun(P) {
 const placementDone = P => P.done.M != null;
 // the line filed with each showdown
 function showdownReason(ax, l, W, L, even) {
-  if (ax === 'M') return even ? `${STAR_NAMES[l] || ''}: too close to call, so ${esc(L.title)} was placed just below ${esc(W.title)}.` : `${STAR_NAMES[l] || ''}: ${esc(W.title)} ${STAR_CMP[l] || 'ranks higher'} than ${esc(L.title)}. Your call.`; return even ? `${ax === 'X' ? 'Condition' : 'Recommendation'} · ${ax}${l}: too close to call, so ${esc(L.title)} was placed just below ${esc(W.title)}.` : `${ax === 'X' ? 'Condition' : 'Recommendation'} · ${ax}${l}: ${argueCase(W, L, ax)}`; }
+  if (ax === 'M') return even ? `${STAR_NAMES[l] || ''}: too close to call, so ${esc(L.title)} was placed just below ${esc(W.title)}.` : `${STAR_NAMES[l] || ''}: ${esc(W.title)} ${STAR_CMP[l] || 'ranks higher than'} ${esc(L.title)}. Your call.`; return even ? `${ax === 'X' ? 'Condition' : 'Recommendation'} · ${ax}${l}: too close to call, so ${esc(L.title)} was placed just below ${esc(W.title)}.` : `${ax === 'X' ? 'Condition' : 'Recommendation'} · ${ax}${l}: ${argueCase(W, L, ax)}`; }
 // every answer can be taken back until the placement is saved
 function snapshot(P) { P.hist ||= []; P.hist.push({ ax: P.ax, lo: P.lo, hi: P.hi, pool: P.pool, n: P.battles.length, ask: P.ask, doneM: P.done.M }); }
 // taking back the answer that finished a placement: the film comes off the reel and out of both lineups
@@ -3258,6 +3337,21 @@ function answerCall(P, pick, note, even) {
   if (even) { P.lo = P.hi = q.oppRank; } else if (newAbove) P.hi = q.oppRank - 1; else P.lo = q.oppRank;
   return placementRun(P);
 }
+/* full tiers: one film moves out. Top half, the bottom film drops to the top of the tier below;
+   bottom half, the top film moves up to the bottom of the tier above. Caps, not quotas. */
+function enforceCaps() {
+  const moves = [];
+  const move = (id, from, to, top) => {
+    const r = raw(id); if (!r) return;
+    const a = ladderOf('M', from), i = a.indexOf(id); if (i >= 0) a.splice(i, 1);
+    r.mag = r.score = to; if (top) ladderOf('M', to).unshift(id); else ladderOf('M', to).push(id);
+    moves.push({ film: id, from, to });
+  };
+  [1, 2, 3, 4, 5].forEach(l => { const a = ladderOf('M', l); while (a.length > TIER_CAP[l] && l < 10) move(a[0], l, l + 1, false); });
+  [10, 9, 8, 7, 6].forEach(l => { const a = ladderOf('M', l); while (a.length > TIER_CAP[l] && l > 1) move(a[a.length - 1], l, l - 1, true); });
+  if (moves.length) { db.wheel = MAG_LV.flatMap(l => ladderOf('M', l)); db.wheelLog.push({ id: 'wl:' + uid(), type: 'order', order: db.wheel.slice(), via: 'cap', at: Date.now() + 5 }); }
+  return moves;
+}
 const insertBefore = (arr, before, id) => { const i = before ? arr.indexOf(before) : -1; if (i < 0) arr.push(id); else arr.splice(i, 0, id); };
 // a finished placement goes into both lineups, then onto the reel, into the log and the vault
 function commitPlacement(P) {
@@ -3278,7 +3372,9 @@ function commitPlacement(P) {
   insertBefore(ladderOf('M', f.M), succ, id);
   db.wheel = P.order.concat(id);
   rebuild();
-  const pos = db.wheel.indexOf(id), lad = ladderOf('M', f.M), lanes = { M: lad.indexOf(id) + 1, mOf: lad.length, ml: f.M };
+  P.capMoves = enforceCaps(); if (P.capMoves.length) rebuild();
+  if (P.capMoves.length) setTimeout(() => toast(P.capMoves.map(m => `${TIER_FULL[m.from]} was full: ${titleOf(m.film)} ${m.to < m.from ? 'drops to the top of' : 'moves up to the bottom of'} ${TIER_FULL[m.to]}`).join(' · '), 7000), 400);
+  const fM = (byId(id) || f).M, pos = db.wheel.indexOf(id), lad = ladderOf('M', fM), lanes = { M: lad.indexOf(id) + 1, mOf: lad.length, ml: fM };
   db.wheelLog.push({ id: pid, type: 'place', film: id, pos, of: db.wheel.length, via: P.mode, at: t + P.battles.length + 1, lanes, pools: { M: P.pools.M } });
   // other films can shift when the lanes re-pair; the shifts are filed as moves (records, peaks and reigns follow them)
   const was = wheelBefore(null), moves = shiftMoves(was, db.wheel);
@@ -3581,7 +3677,7 @@ function renderLobby() {
       ${(focusKey() ? [...QUEUE.filter(inFocus), ...QUEUE.filter(f => !inFocus(f))] : QUEUE).map(f => `<div class="row" data-film="${f.id}" role="button" tabindex="0"><span class="rk">—</span>${posterHTML(f)}<span class="t">${esc(f.title)}<small>${esc(f.year || '')}</small>${canTicket() ? `<button class="btn-gold ev-btn" data-queue="${esc(f.id)}">Send to the reel</button>` : ''}</span></div>`).join('')}</div>` : ''}
     ${(() => { const cls = [], un = focusKey() ? [...UNEVALUATED.filter(inFocus), ...UNEVALUATED.filter(f => !inFocus(f))] : UNEVALUATED;
       const row = (f, btn) => `<div class="row" style="cursor:default"><span class="rk">—</span>${posterHTML({ ...f, year: String(f.year || '') })}<span class="t">${esc(f.title)}<small>${esc(f.year || '')}</small>${canTicket() ? `<button class="btn-line ev-btn" data-evaluate="${esc(f.id)}">${btn}</button>` : ''}</span></div>`;
-      return (cls.length ? `<div class="waiting"><h3>Leveled · waiting for the showdown</h3><p>Through the booth, with its level.</p>${cls.map(f => row(f, 'Back to the booth')).join('')}</div>` : '')
+      return (cls.length ? `<div class="waiting"><h3>Placed · waiting to be ranked</h3><p>Through the placement tests, with its tier.</p>${cls.map(f => row(f, 'Back to the booth')).join('')}</div>` : '')
         + (un.length ? `<div class="waiting"><h3>Awaiting evaluation</h3><p>Admitted, but not yet through the projection booth.${focusKey() ? ` ${esc(focusKey())} first.` : ''}</p>${un.map((f, i) => (focusKey() && i && inFocus(un[i - 1]) && !inFocus(f) ? '<p class="focus-sep">Other aims</p>' : '') + row(f, 'Evaluate')).join('')}</div>` : ''); })()}`;
   renderBill();
   $('#lSearch').addEventListener('input', e => { lobbyQuery = e.target.value; lobbyPage = 1; renderBill(); });
@@ -3589,7 +3685,7 @@ function renderLobby() {
 function rowHTML(f, rank, stars) {
   const st = standing(f), mv = moveOf(st, rank);
   return `<div class="row ${f.id === justPlaced ? 'mine' : ''}" data-film="${f.id}" role="button" tabindex="0"><span class="rk">${rank}</span>${posterHTML(f)}
-    <span class="t">${esc(f.title)}${strikeBadge(f)}<small>${esc(f.year || '')}${STAR_NAMES[f.M] ? ` · <b class="lv-tag">${STAR_NAMES[f.M]}</b> ${starsHTML(starOut(f.M))}` : ''}</small>${canTicket() ? `<button class="tk-btn" data-ticket="${esc(f.id)}">Buy another ticket</button>` : ''}</span>
+    <span class="t">${esc(f.title)}${strikeBadge(f)}<small>${esc(f.year || '')}${STAR_NAMES[f.M] ? ` · ${tierArt(f.M, 24, 'inl')}<b class="lv-tag">${STAR_NAMES[f.M]}</b> ${starsHTML(starOut(f.M))}${raw(f.id)?.flag ? ' <span class="flagb" title="Flagged: unsure about this placement">⚑</span>' : ''}` : ''}</small>${canTicket() ? `<button class="tk-btn" data-ticket="${esc(f.id)}">Buy another ticket</button>` : ''}</span>
     <span class="gp">${st.n ? `${st.w}–${st.l}` : 'Unmatched'}${mv ? ' · ' + moveText(mv) : ''}${st.form.length ? formHTML(st.form) : ''}</span></div>`;
 }
 
@@ -3644,7 +3740,7 @@ function lineupHTML(withPaste = true, open = true) {
   if (!canEdit() || !db.wheel.length) return '';
   const on = db.wheel.map(raw).filter(Boolean), keys = [...new Map(on.map(f => [sgK(f), genreOf(f)])).entries()].filter(([k]) => k).sort((a, b) => a[1].localeCompare(b[1]));
   if (!arrView || (arrView !== '__reel' && !keys.some(([k]) => k === arrView))) arrView = (focusKey() && keys.some(([k]) => k === focusKey().toLowerCase())) ? focusKey().toLowerCase() : (keys[0] ? keys[0][0] : '__reel');
-  const sel = `<select data-arrview aria-label="What to arrange">${keys.map(([k, n]) => `<option value="${esc(k)}" ${arrView === k ? 'selected' : ''}>${esc(n)} · ${on.filter(f => sgK(f) === k).length}</option>`).join('')}<option value="__reel" ${arrView === '__reel' ? 'selected' : ''}>The whole reel · ${on.length}</option></select>`;
+  const sel = !keys.length ? '' : `<select data-arrview aria-label="What to arrange">${keys.map(([k, n]) => `<option value="${esc(k)}" ${arrView === k ? 'selected' : ''}>${esc(n)} · ${on.filter(f => sgK(f) === k).length}</option>`).join('')}<option value="__reel" ${arrView === '__reel' ? 'selected' : ''}>The whole reel · ${on.length}</option></select>`;
   const reel = arrView === '__reel';
   const btns = (id, upOk, dnOk, upWhy, dnWhy) => `<span class="arr-btns"><button data-arr="${esc(id)}" data-dir="-1" ${upOk ? '' : 'disabled'} title="${upWhy || 'Move up'}" aria-label="Move up">▲</button><button data-arr="${esc(id)}" data-dir="1" ${dnOk ? '' : 'disabled'} title="${dnWhy || 'Move down'}" aria-label="Move down">▼</button></span>`;
   const sameNote = 'Same aim: change their order in its own view';
@@ -3655,12 +3751,12 @@ function lineupHTML(withPaste = true, open = true) {
     return `<div class="arr-lv"><div class="arr-h"><b>${STAR_NAMES[l]}</b>${starsHTML(starOut(l))}<span class="arr-acts"></span></div>${ids.map((id, i) => {
       const f = raw(id), up = i > 0, dn = i < ids.length - 1;
       const upWhy = '', dnWhy = '';
-      return `<div class="arr-row"><span class="arr-n">${db.wheel.indexOf(id) + 1}</span><span class="arr-t">${esc(f.title)}<small>${esc(f.year || '')}${reel ? ` · ${esc(genreOf(f))}` : ''}</small></span>${btns(id, up, dn, upWhy, dnWhy)}</div>`;
+      return `<div class="arr-row"><span class="arr-n">${db.wheel.indexOf(id) + 1}</span><span class="arr-t">${esc(f.title)}<small>${esc(f.year || '')}</small></span>${btns(id, up, dn, upWhy, dnWhy)}</div>`;
     }).join('')}</div>`;
   }).join('');
   const paste = '';
-  return `<details class="arr" ${open ? 'open' : ''}><summary><b>The lineup</b><span>by aim or the whole reel · ▲▼ to nudge by hand</span></summary>
-    <div class="arr-top">${sel}<p>${reel ? 'Every film on the reel, level by level, in showdown order.' : 'This aim’s films, level by level, in their reel order.'}</p></div>
+  return `<details class="arr" ${open ? 'open' : ''}><summary><b>The lineup</b><span>tier by tier · ▲▼ to nudge by hand</span></summary>
+    <div class="arr-top">${sel}<p>Every film on the reel, tier by tier, in ranking order.</p></div>
     ${levels}${paste}</details>`;
 }
 let STG = { l: 0, sel: null };
@@ -3679,9 +3775,9 @@ function renderReelStage() {
   ['#desk', '#audDark', '#checkIn', '#dcBar'].forEach(q => { $(q).hidden = true; });
   $('#stage').classList.add('showing', 'idle');
   ['#rvMine', '#rvOpp'].forEach(x => { $(x).hidden = false; $(x).classList.remove('flipped', 'win', 'lose', 'arrive', 'duelc'); $(x).classList.add('fcard'); });
-  const sel = `<select data-arrview aria-label="Which reel">${keys.map(([k, n]) => `<option value="${esc(k)}" ${arrView === k ? 'selected' : ''}>${esc(n)} · ${on.filter(f => sgK(f) === k).length}</option>`).join('')}<option value="__reel" ${reel ? 'selected' : ''}>The whole reel · ${on.length}</option></select>`;
+  const sel = !keys.length ? '' : `<select data-arrview aria-label="Which reel">${keys.map(([k, n]) => `<option value="${esc(k)}" ${arrView === k ? 'selected' : ''}>${esc(n)} · ${on.filter(f => sgK(f) === k).length}</option>`).join('')}<option value="__reel" ${reel ? 'selected' : ''}>The whole reel · ${on.length}</option></select>`;
   if (!lv.length) {
-    $('#screenCard').innerHTML = `<div class="k">The Auditorium · the reel</div><h2 class="db-q">The reel is empty</h2><p class="db-sd">Lock a film in the booth and it comes here to meet its aim.</p>`;
+    $('#screenCard').innerHTML = `<div class="k">The Auditorium · the reel</div><h2 class="db-q">The reel is empty</h2><p class="db-sd">Place a film in the booth and it comes here to be ranked in its tier.</p>`;
     drum.innerHTML = ''; $('#endTop').innerHTML = ''; $('#endBot').innerHTML = '';
     $('#rvMine').innerHTML = ''; $('#rvMine').hidden = true; $('#rvOpp').innerHTML = ed ? nextHTML(null, reel, []) : ''; $('#tape').innerHTML = ''; return;
   }
@@ -3692,7 +3788,7 @@ function renderReelStage() {
   const gname = reel ? '' : genreOf(raw(ids[0])), name = reel ? `${STAR_NAMES[STG.l]} reel` : `${gname} ${STAR_NAMES[STG.l]}s`;
   $('#screenCard').innerHTML = `<div class="k">The Auditorium · the reel${QUEUE.length ? ` · ${QUEUE.length} waiting for their showdown` : ''}</div>
     <h2 class="db-q">${esc(reel ? 'The whole reel' : gname)} · ${STAR_NAMES[STG.l]}</h2>
-    <p class="db-sd">${reel ? 'Every aim at this level, in reel order' : 'Its own order first, at each level'} · <b>tap a frame to bring it to the gate</b></p>
+    <p class="db-sd">Ranked inside its tier · <b>tap a frame to bring it to the gate</b></p>
     <div class="stg-pick">${sel}<div class="stg-lv">${lv.map(([l, x]) => `<button class="${l === STG.l ? 'on' : ''}" data-stgl="${l}"><b>${STAR_NAMES[l]}</b><small>${x.length}</small></button>`).join('')}</div></div>`;
   drum.innerHTML = ids.map(id => slotHTML(byId(id), id === STG.sel)).join('');
   drum.querySelectorAll('.slot').forEach(el => { el.setAttribute('role', 'button'); el.tabIndex = 0; });
@@ -3756,7 +3852,7 @@ let confirming = null;
 function ticketChoice(f) {
   return `<div class="confirm"><b style="font:800 14px var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi)">Buy another ticket · ${esc(f.title)}</b>
     <div class="tk-opts">
-      <button class="tk-opt" data-tk="rewrite"><b>I rewatched it · take a new stance</b><span>A true rewatch. Back to the booth to place it again. Landing a level takes it off the reel and reruns its showdowns, filed as a new screening.</span></button>
+      <button class="tk-opt" data-tk="rewrite"><b>I rewatched it · take a new stance</b><span>A true rewatch. Back to the booth for the placement test again. Landing a tier takes it off the reel and ranks it again, filed as a new screening.</span></button>
     </div>
     <div class="btns"><button class="btn-line" data-no>Not now</button></div></div>`;
 }
@@ -3776,14 +3872,14 @@ function openProfile(id, show) {
       </div>
       ${(() => { const sh = shiftsOf(f.id); return sh.length ? `<div class="pinf"><div class="pinf-r">Reel shifts: ${sh.length} · last ${shiftText(sh[sh.length - 1].d, sh[sh.length - 1].cause)}</div></div>` : ''; })()}
       <div class="sub" style="font-size:16px">${st.n ? `${st.n} showdown${st.n === 1 ? '' : 's'}` : 'No showdowns yet'}${st.entry ? ` · entered at #${st.entry}` : ''}${strikeBadge(f)}</div>
-      <div class="pscore"><div class="lab">Level <b>${STAR_NAMES[f.M] || '—'}</b> <small>${starsHTML(starOut(f.M))}</small></div><div class="fc-eq"><span>Its spot <b>${laneText(f)}</b></span>${f.genre ? `<span>Aim <b>${esc(f.genre)}</b></span>` : ''}</div>
+      <div class="pscore"><div class="lab">${tierArt(f.M, 34)} Tier <b>${TIER_FULL[f.M] || '—'}</b> <small>${starsHTML(starOut(f.M))}</small>${raw(f.id)?.flag ? ' <span class="flagb" title="Flagged: unsure about this placement">⚑ Flagged</span>' : ''}</div><div class="fc-eq"><span>Its spot <b>${laneText(f)}</b></span></div>
         <div class="pform"><span>Form · last five</span>${formHTML(st.form)}</div></div>
       ${profBoothHTML(f)}
-      ${editor ? `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn-line" data-brief>${f.genre ? 'Edit aim' : 'Add aim'}</button><button class="btn-line" data-poster>${f.poster ? 'Change poster' : 'Add poster'}</button></div>` : ''}
+      ${editor ? `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${evaluated(f) ? `<button class="btn-line" data-flagt>${raw(f.id)?.flag ? 'Remove the flag' : '⚑ Flag this placement'}</button>` : ''}<button class="btn-line" data-poster>${f.poster ? 'Change poster' : 'Add poster'}</button></div>` : ''}
       ${lastNote ? `<div class="dc pdc"><span class="dc-k">The latest decisive consideration${lastNote.vs ? ` · vs ${esc(titleOf(lastNote.vs))}` : ''}</span><p class="dc-note">“${esc(lastNote.note)}”</p></div>` : ''}
       ${entries.length ? `<div style="margin-top:10px"><button class="btn-line" data-vaultfilm>Its showdowns are in the Film Vault · ${entries.length} show${entries.length === 1 ? '' : 's'}</button></div>` : ''}
       ${editor ? `<div class="pacts">${busy ? `<span class="why">${esc(workflowLabel())}. Finish it before opening another film.</span>` : active && active.film.id === id ? `<span class="why">This film is in the workflow now.</span><button class="btn-line" data-goto="${active.stage === 'booth' ? 'booth' : 'auditorium'}">Return to it</button>` : `
-        ${evaluated(f) && f.pos != null ? '<button class="btn-line" data-retake title="No rewatch: same level, its showdowns again">Retake the reel</button>' : ''}${evaluated(f) ? '<button class="btn-line" data-tk="edit" title="No rewatch: back to the booth">Back to the booth</button>' : ''}${st.overall ? '<button class="btn-gold" data-ticketopen>Buy another ticket</button>' : '<button class="btn-gold" data-queuego>Put it on the reel</button>'}
+        ${evaluated(f) && f.pos != null ? '<button class="btn-line" data-retake title="No rewatch: same tier, ranked again">Rank it again</button>' : ''}${evaluated(f) ? `<button class="btn-line" data-tk="edit" title="No rewatch: take its placement test again">${raw(f.id)?.flag ? '⚑ ' : ''}Take the placement test again</button>` : ''}${st.overall ? '<button class="btn-gold" data-ticketopen>Buy another ticket</button>' : '<button class="btn-gold" data-queuego>Put it on the reel</button>'}
         ${entries.length ? '<button class="btn-line" data-watchlast>▶ Watch its show</button>' : ''}
         <button class="linkish" data-remove style="margin-left:auto">Remove from collection</button>`}</div>` : ''}
       <div id="confirmBox">${show === 'ticket' && editor && !active && st.overall ? ticketChoice(f) : ''}</div>
@@ -3804,9 +3900,7 @@ function profBoothHTML(f) {
     <div class="pmq-in">
       <span class="pmq-k">Its place</span>
       <div class="pss">
-        ${cell(`#${ord.indexOf(f.id) + 1}<small>/${ord.length}</small>`, `In ${esc(genreOf(r) || 'its aim')}`)}
-        ${cell(`#${sameLv.indexOf(f.id) + 1}<small>/${sameLv.length}</small>`, `${lvl} ${esc(genreOf(r))}`)}
-        ${cell(L.Ml ? `#${L.Ml}<small>/${L.Mn}</small>` : '—', `At ${lvl}`)}
+        ${cell(L.Ml ? `#${L.Ml}<small>/${L.Mn}</small>` : '—', `In ${lvl}`)}
         ${cell(`#${db.wheel.indexOf(f.id) + 1}<small>/${db.wheel.length}</small>`, 'On the reel')}
         ${cell(st.peak ? `#${st.peak}` : '—', 'Highest spot')}
         ${cell(st.entry ? `#${st.entry}` : '—', 'Where it entered')}
@@ -3819,7 +3913,7 @@ $('#sheet').addEventListener('click', e => {
   if (e.target.id === 'sheet' || e.target.closest('.x')) return closeSheet();
   const id = $('#sheet').dataset.id, f = byId(id);
   if (!f) return closeSheet();
-  if (e.target.closest('[data-brief]')) { if (!canEdit()) return; closeSheet(); return briefOpen(id, 'edit'); }
+  if (e.target.closest('[data-flagt]')) { if (!canEdit()) return; const r = raw(id); if (!r) return; if (r.flag) delete r.flag; else r.flag = true; rebuild(); persist(); toast(r.flag ? `${r.title} · flagged · nothing moves until you take its placement test again` : `${r.title} · flag removed`); return openProfile(id); }
   if (e.target.closest('[data-ticketopen]')) { $('#confirmBox').innerHTML = ticketChoice(f); return; }
   if (e.target.closest('[data-poster]')) {
     if (!canEdit()) return;
@@ -3873,15 +3967,13 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); $('#a
 /* =====================================================================
    BOX OFFICE
    ===================================================================== */
-const fTitle = $('#fTitle'), fYear = $('#fYear'), fPoster = $('#fPoster'), fG1 = $('#fG1'), fG2 = $('#fG2'), fAimNote = $('#fAimNote');
+const fTitle = $('#fTitle'), fYear = $('#fYear'), fPoster = $('#fPoster');
 const aimQuery = (t, y) => `${t || 'The film'}${y ? ` (${y})` : ''} sub-genre if it were its aim`;
 const capWord = w => w.trim().replace(/\s+/g, ' ').replace(/(^|[\s-])\S/g, m => m.toUpperCase());
 function boUpdate() {
   const t = fTitle.value.trim(), y = fYear.value.trim();
   $('#dvdBtn').href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent((t || 'classic movie') + ' ' + y + ' DVD');
   $('#bluBtn').href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent((t || 'classic movie') + ' ' + y + ' Blu-ray');
-  $('#aimQ').textContent = aimQuery(t, y);
-  $('#genreBtn').href = 'https://www.google.com/search?q=' + encodeURIComponent(aimQuery(t, y));
   const ty = `${t || 'film'}${y ? ' ' + y : ''}`;
   $('#pvPoster').outerHTML = posterHTML({ title: t || 'Your film', year: y, poster: fPoster.value.trim(), style: 2 }, 170).replace('class="poster', 'id="pvPoster" class="poster');
 }
@@ -3893,7 +3985,7 @@ function renderBoxOffice() {
   $('#boClosed').hidden = !closed;
   $('#printBtn').disabled = !!closed;
 }
-[fTitle, fYear, fPoster, fG1, fG2].forEach(i => i.addEventListener('input', () => { if (i === fYear) fYear.value = fYear.value.replace(/\D/g, ''); $('#boErr').textContent = ''; boUpdate(); }));
+[fTitle, fYear, fPoster].forEach(i => i.addEventListener('input', () => { if (i === fYear) fYear.value = fYear.value.replace(/\D/g, ''); $('#boErr').textContent = ''; boUpdate(); }));
 $('#ticketForm').addEventListener('submit', e => { e.preventDefault(); printTicket(); });
 $('#printBtn').addEventListener('click', printTicket);
 boUpdate();
@@ -3906,16 +3998,12 @@ function printTicket() {
   if (!t) { $('#boErr').textContent = 'The box office needs a title before it prints a ticket.'; fTitle.focus(); return; }
   if (y && !/^(18|19|20|21)\d{2}$/.test(y)) { $('#boErr').textContent = 'Use a four-digit year, like 1940, or leave it blank.'; fYear.focus(); return; }
   if (p && !/^https:\/\//i.test(p)) { $('#boErr').textContent = 'Paste an address that starts with https://'; fPoster.focus(); return; }
-  const g1 = capWord(fG1.value), g2 = capWord(fG2.value);
-  if (!g1 || !g2) { $('#boErr').textContent = 'Give the aim in two parts, like Sci-fi · Horror or Silent · Comedy.'; (g1 ? fG2 : fG1).focus(); return; }
   const dupe = db.films.find(f => String(f.title).trim().toLowerCase() === t.toLowerCase() && String(f.year || '') === y);
   if (dupe) { $('#boErr').textContent = 'That film is already in the collection — open it from the lobby to re-evaluate.'; return; }
-  const lost = db.lostfound.find(f => String(f.title).trim().toLowerCase() === t.toLowerCase() && String(f.year || '') === y);
-  if (lost) { $('#boErr').textContent = 'That film is in Lost & Found — if you’ve rewatched it, use “Rewatched it” there.'; return; }
   const no = db.films.length + 1;
-  pending = { id: 'manual:' + uid(), title: t, year: y, poster: p, genre: [g1, g2], ...(fAimNote.value.trim() ? { aimNote: fAimNote.value.trim() } : {}), watched: false, added: Date.now() };
+  pending = { id: 'manual:' + uid(), title: t, year: y, poster: p, watched: false, added: Date.now() };
   $('#ticketZone').innerHTML = `<div class="ticket" id="ticket">
-      <div class="t-main">${posterHTML(pending, 62)}<div><div class="admit">Admit one</div><div class="t-title">${esc(t)}</div><div class="t-meta">${esc(y || 'Year unknown')} · ${esc(g1 + ' ' + g2)} · Ticket Nº ${no}</div></div></div>
+      <div class="t-main">${posterHTML(pending, 62)}<div><div class="admit">Admit one</div><div class="t-title">${esc(t)}</div><div class="t-meta">${esc(y || 'Year unknown')} · Ticket Nº ${no}</div></div></div>
       <div class="t-stub"><img src="${LOGO_S}" alt=""><b>Nº ${no}</b><span>CmanCinema</span></div></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => $('#ticket').classList.add('out')));
   $('#takeSeat').classList.add('show');
@@ -3923,16 +4011,15 @@ function printTicket() {
 }
 $('#takeSeat').addEventListener('click', () => {
   if (!pending || !canEdit() || active) return;
-  mfOpen({ src: 'new', film: pending });
+  admitPending();
 });
 function focusFill() {}
-function clearTicket() { $('#ticketZone').innerHTML = ''; $('#takeSeat').classList.remove('show'); fTitle.value = fYear.value = fPoster.value = fG1.value = fG2.value = fAimNote.value = ''; focusFill(); boUpdate(); }
+function clearTicket() { $('#ticketZone').innerHTML = ''; $('#takeSeat').classList.remove('show'); fTitle.value = fYear.value = fPoster.value = ''; focusFill(); boUpdate(); }
 /* suggestions for each half of the aim, from the aims already in the collection */
 function boGenreLists() {
   const parts = i => [...new Set(db.films.map(f => Array.isArray(f.genre) ? f.genre[i] : String(f.genre || '').split(/[,·]\s*|\s+/)[i]).filter(Boolean).map(capWord))].sort();
   $('#dlG1').innerHTML = parts(0).map(x => `<option value="${esc(x)}">`).join(''); $('#dlG2').innerHTML = parts(1).map(x => `<option value="${esc(x)}">`).join('');
 }
-[fG1, fG2].forEach(i => { i.addEventListener('focus', boGenreLists); });
 function admitPending() {
   if (!pending || !canEdit() || active) return;
   const tk = $('#ticket'); if (tk) tk.classList.add('torn');
@@ -3968,7 +4055,7 @@ function clearDraft() { try { localStorage.removeItem('cmancinema_booth_draft_v1
 function startBooth() {
   const f = active?.film || {}, r = raw(f.id) || {};
   // the filter only writes to the film when the gate is locked, so cancelling has nothing to put back
-  bt = { film: f.id, mode: active?.mode, score: active?.mode === 'edit' && evaluated(r) ? r.mag : null };
+  bt = { film: f.id, mode: active?.mode, score: null, node: 'cf', path: [], flag: !!r.flag };
 }
 function lockedNotice(where) {
   const visitor = !canEdit();
@@ -3999,36 +4086,55 @@ function renderBooth() {
   if (!open) { $('#boothDark').innerHTML = lockedNotice('The Projection Booth'); return; }
   const r = bxFilm(), f = active.film; if (!r) return;
   $('#bxHead').innerHTML = `${r.poster ? `<img class="jr-post" src="${esc(r.poster)}" alt="">` : '<span class="jr-post none" aria-hidden="true"></span>'}
-    <div class="jr-id"><span class="jr-k">The Projection Booth · ${active.mode === 'rewrite' ? 'a new stance' : active.mode === 'edit' ? 'back in the booth' : 'evaluation'}</span><h2>${esc(f.title)}</h2><span class="jr-m">${esc([f.year, genreOf(r)].filter(Boolean).join(' · '))}</span></div>`;
+    <div class="jr-id"><span class="jr-k">The Projection Booth · ${active.mode === 'rewrite' ? 'a new stance' : active.mode === 'edit' ? 'back in the booth' : 'placement'}</span><h2>${esc(f.title)}</h2><span class="jr-m">${esc([f.year, genreOf(r)].filter(Boolean).join(' · '))}</span></div>`;
   $('#b2Panel').innerHTML = pickHTML(r);
   $('#b2Foot').innerHTML = `<button class="bx-link" data-cancelwf>${active.mode === 'new' && !evaluated(r) && !r.watched ? 'Withdraw this ticket' : 'Cancel · put everything back'}</button>`;
 }
-function aimHTML(r) {
-  const a = genreOf(r); if (!a) return '';
-  return `<aside class="jr-side"><span class="jr-k">Its aim</span><b class="jr-aimlab">${esc(a)}</b>${r.aimNote ? `<span class="jr-k sub">Aim details</span><div class="aimd-body">${esc(r.aimNote.trim())}</div>` : '<p class="jr-noaim">No aim details yet. Add them from its profile or the back of its showdown card.</p>'}</aside>`;
-}
+function aimHTML() { return ''; }
 function pickHTML(r) {
-  const sel = bt.score >= 1 && bt.score <= 10 ? bt.score : null, was = evaluated(r) ? r.mag : null, onReel = db.wheel.includes(r.id);
-  const row = l => `<div class="lv-row ${sel === l ? 'on' : ''}" data-lvpick="${l}" role="radio" aria-checked="${sel === l}" tabindex="0">
-      <div class="lv-l"><b>${STAR_NAMES[l]}</b>${starsHTML(starOut(l))}</div>
-      <div class="lv-m"><span class="lv-feel">${esc(LEVEL_FEEL[l])}</span><span class="lv-aim">${esc(LEVEL_AIM[l])}</span></div>
-      ${sel === l ? `<button class="lv-go" data-fl="lock">${active.mode === 'edit' && was === l ? 'Keep it here ✓' : 'To the showdowns ▶'}</button>` : ''}
-    </div>`;
-  return `<div class="jr-stage"><div class="jr-grid"><div class="jr-col">
-      <p class="jr-s">Which one is it?</p>
-      <p class="jr-overall">${esc(OVERALL)}</p>
-      <div class="lv-list" role="radiogroup" aria-label="The ten levels">${MAG_LV.map(row).join('')}</div>
-      ${active.mode === 'edit' && was ? `<p class="jr-hint">Now ${STAR_NAMES[was]}.${onReel ? ' A new level takes it off the reel to meet that level’s showdowns.' : ''}</p>` : ''}
-    </div>${aimHTML(r)}</div></div>${fieldHTML()}`;
+  const was = evaluated(r) ? r.mag : null, onReel = db.wheel.includes(r.id);
+  bt.node ||= 'cf'; bt.path ||= [];
+  const crumbs = bt.path.length ? `<ol class="pl-path">${bt.path.map((p, i) => `<li><button data-plto="${i}" title="Go back to this test">${esc(PLACE[p.node].name.split(' vs. ')[0])}<b>${p.ans === 'yes' ? '✓' : '✗'}</b></button></li>`).join('')}${bt.score ? '' : '<li class="now">?</li>'}</ol>` : '';
+  if (bt.score >= 1 && bt.score <= 10) {
+    const l = bt.score, full = ladderOf('M', l).filter(id => id !== r.id && byId(id)).length >= TIER_CAP[l];
+    return `<div class="jr-stage pl-stage">${crumbs}
+      <div class="pl-land">${tierArt(l, 120, 'big')}<span class="jr-k">It lands in</span><h3>${TIER_FULL[l]}</h3>${starsHTML(starOut(l))}<p class="pl-mean">${esc(TIER_MEAN[l])}</p>
+        <p class="pl-cap">${TIER_RANGE[l]} when full · cap ${TIER_CAP[l].toLocaleString()}${full ? ` · <b>full:</b> ${l >= 6 ? 'whichever film ends up at the bottom drops to the top of the tier below' : 'whichever film ends up at the top moves up to the bottom of the tier above'}` : ''}</p>
+        <label class="pl-flag"><input type="checkbox" data-plflag ${bt.flag ? 'checked' : ''}> Flag it · I’m unsure about this placement</label>
+        <button class="lv-go" data-fl="lock">${active.mode === 'edit' && was === l ? 'Keep it here ✓' : 'To the ranking ▶'}</button>
+        <button class="bx-link" data-plback>← Back one test</button>
+        ${active.mode === 'edit' && was ? `<p class="jr-hint">Now ${TIER_FULL[was]}.${onReel && was !== l ? ' A new tier takes it off the reel to be ranked in the new one.' : ''}</p>` : ''}</div></div>`;
+  }
+  const T = PLACE[bt.node], opt = (k, o) => `<button class="pl-c ${k}" data-pl="${k}"><span class="pl-ct">${esc(o.t)}</span><span class="pl-cd">${typeof o.to === 'number' ? `${tierArt(o.to, 26)} Lands in ${esc(TIER_FULL[o.to])}` : `→ ${esc(o.d)} · next test`}</span></button>`;
+  const [a, b] = T.name.split(' vs. ').map(n => +Object.keys(STAR_NAMES).find(k => STAR_NAMES[k] === n) || null);
+  return `<div class="jr-stage pl-stage">${crumbs}
+    <div class="pl-test"><span class="jr-k">Step 1 · Placement · ${esc(T.sub)}</span>
+      <h3 class="pl-name">${a ? tierArt(a, 34) : ''}${esc(T.name)}${b ? tierArt(b, 34) : ''}</h3>
+      <p class="pl-text">${esc(T.text)}</p>
+      <div class="pl-choices">${opt('yes', T.yes)}${opt('no', T.no)}</div>
+      ${bt.path.length ? '<button class="bx-link" data-plback>← Back one test</button>' : ''}
+      ${active.mode === 'edit' && was ? `<p class="jr-hint">Now ${TIER_FULL[was]} · taking the placement test again.</p>` : ''}</div></div>`;
 }
+function plAnswer(k) {
+  const T = PLACE[bt.node], o = T[k]; if (!o) return;
+  bt.path.push({ node: bt.node, ans: k });
+  if (typeof o.to === 'number') bt.score = o.to; else bt.node = o.to;
+  renderBooth();
+}
+function plBack(i) {
+  if (!bt.path.length) return;
+  const to = i == null ? bt.path.length - 1 : i;
+  bt.node = bt.path[to].node; bt.path = bt.path.slice(0, to); bt.score = null; renderBooth();
+}
+document.addEventListener('click', e => {
+  if (!bt || !active || !canEdit() || current !== 'booth') return;
+  const c = e.target.closest && e.target.closest('[data-pl]'); if (c) return plAnswer(c.dataset.pl);
+  const t = e.target.closest && e.target.closest('[data-plto]'); if (t) return plBack(+t.dataset.plto);
+  if (e.target.closest && e.target.closest('[data-plback]')) return plBack();
+});
+document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-plflag]') && bt) bt.flag = e.target.checked; });
 // the path, in a word or two per answer
-function fieldHTML() {
-  const r = bxFilm(); if (!r) return '';
-  const k = genreOf(r); if (!k) return '';
-  const fs = db.wheel.map(id => raw(id)).filter(f => f && f.id !== r.id && evaluated(f) && genreOf(f).toLowerCase() === k.toLowerCase());
-  const body = fs.length ? MAG_LV.filter(l => fs.some(f => f.mag === l)).map(l => `<span class="jr-fl"><b>${STAR_NAMES[l]}</b> ${fs.filter(f => f.mag === l).map(f => esc(f.title)).join(', ')}</span>`).join('') : '<span class="jr-fl none">None on the reel yet · this one starts the field</span>';
-  return `<div class="jr-field"><span class="jr-k">The field · ${esc(k)}</span>${body}</div>`;
-}
+function fieldHTML() { return ''; }
 // pointing at a choice lights the levels it leads to
 ['mouseover', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
   const c = e.target.closest && e.target.closest('.jr-c'), L = document.querySelector('#booth .jr-rail'); if (!L) return;
@@ -4040,15 +4146,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-fl]'); if (!b || !bt || !active || !canEdit()) return;
   const r = bxFilm(); if (!r) return;
   const k = b.dataset.fl;
-  if (k === 'lock' || k === 'lockq') { if (!(bt.score >= 1 && bt.score <= 10)) return; delete r.fpath; return lockGate(k === 'lockq'); }
+  if (k === 'lock' || k === 'lockq') { if (!(bt.score >= 1 && bt.score <= 10)) return; delete r.fpath; if (bt.flag) r.flag = true; else delete r.flag; return lockGate(k === 'lockq'); }
 });
-['click', 'keydown'].forEach(ev => document.addEventListener(ev, e => {
-  if (ev === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-  if (e.target.closest && e.target.closest('[data-fl]')) return;
-  const row = e.target.closest && e.target.closest('[data-lvpick]'); if (!row || !bt || !active || !canEdit()) return;
-  if (ev === 'keydown') e.preventDefault();
-  bt.score = +row.dataset.lvpick; renderBooth();
-}));
+
 
 /* how your aim ratings spread across your films: information only */
 
@@ -4063,8 +4163,8 @@ function sdRetune() { return false; }   // nothing to balance: the score is one 
 function sdAgreeHTML(ranked) {
   const n = MAG_LV.map(l => [l, ranked.filter(f => f.M === l).length]), mx = Math.max(1, ...n.map(x => x[1]));
   if (!ranked.length) return '<p class="gr-empty">Shows up once films are on the reel.</p>';
-  return `<div class="gr-meters">${n.map(([l, k]) => `<div class="gr-mrow"><span>${starNum(l)}★ ${STAR_NAMES[l]}</span><span class="gr-meter"><i data-tip="${STAR_NAMES[l]}|${k} film${k === 1 ? '' : 's'}" style="width:${k / mx * 100}%;background:${GR.case}"></i></span><b>${k}</b></div>`).join('')}</div>
-    <p class="gr-note">Each level is arranged by hand, aim by aim.</p>`;
+  return `<div class="gr-meters">${n.map(([l, k]) => `<div class="gr-mrow"><span>${tierArt(l, 20, 'inl')}${starNum(l)}★ ${STAR_NAMES[l]}</span><span class="gr-meter"><i data-tip="${STAR_NAMES[l]}|${k} film${k === 1 ? '' : 's'}" style="width:${k / mx * 100}%;background:${GR.case}"></i></span><b style="white-space:nowrap">${k} <small>/ ${TIER_CAP[l].toLocaleString()}</small></b></div>`).join('')}</div>
+    <p class="gr-note">How many films each tier holds, against its cap.</p>`;
 }
 
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('#b2Steps-gone li')) e.target.click(); });
@@ -4109,7 +4209,7 @@ function lockGate(stay) {
   if (stay) { endWorkflow(); rebuild(); persist(); toast(`${t} · locked at ${fmtScore(l)} · waits in the queue`); return goTo('lobby'); }
   db.workflow.stage = 'check'; db.workflow.spin = null; db.workflow.from = null; clearDraft(); bt = null;
   rebuild(); syncActive(); persist();
-  toast(`${t} · locked at ${fmtScore(l)} · it meets its aim`);
+  toast(`${t} · placed in ${TIER_FULL[l]} · now it’s ranked`);
   goTo('auditorium');
 }
 function cancelWorkflow() {
@@ -4181,7 +4281,7 @@ function spinAll() {
     const f = byId(q.id); if (!f || f.pos != null) continue;
     const P = placementRun(placementStart(f, 'queue'));
     if (P.ask) {
-      if (k) toast(`${k} film${k === 1 ? '' : 's'} placed with no showdown · now ${f.title} meets its aim`);
+      if (k) toast(`${k} film${k === 1 ? '' : 's'} placed with no showdown · now ${f.title} is ranked`);
       return launchPlacement(P, true);
     }
     commitPlacement(P); k++;
@@ -4202,6 +4302,18 @@ function startShow(info) {
   if (current === 'auditorium') { enterAuditorium(); $('#auditorium').scrollTo({ top: 0, behavior: 'smooth' }); }
   else { SHOW.delay = reduceMotion ? 0 : 1500; goTo('auditorium'); }   // let the curtain open before the first battle
 }
+// Redbox ranks by the test above it: good, well made, easy to recommend, a winner in each, two of three
+function bo3HTML(A, B) {
+  const P = SHOW.P, v = (P.bo3 ||= {}), done = BO3.every(([k]) => v[k]);
+  const wins = id => BO3.filter(([k]) => v[k] === id).length, W = done ? (wins(A.id) >= 2 ? A : B) : null;
+  return `<div class="bo3">${BO3.map(([k, n, q]) => `<div class="bo3-r"><span class="bo3-q"><b>${n}</b> ${esc(q)}</span><span class="bo3-b">${[A, B].map(f => `<button class="${v[k] === f.id ? 'on' : ''}" data-bo3="${k}" data-who="${esc(f.id)}">${esc(f.title)}</button>`).join('')}</span></div>`).join('')}
+    ${done ? `<div class="bo3-go"><span>${esc(W.title)} wins ${wins(W.id)} of 3</span><button class="btn-gold" data-call="${esc(W.id)}">It ranks higher ▶</button></div>` : '<p class="bo3-n">Every category needs a winner, even if it’s close.</p>'}</div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-bo3]'); if (!b || !SHOW || !SHOW.P || SHOW.phase !== 'ask') return;
+  (SHOW.P.bo3 ||= {})[b.dataset.bo3] = b.dataset.who;
+  const el = document.querySelector('#screenCard .bo3'); if (el) el.outerHTML = bo3HTML(byId(SHOW.film), byId(SHOW.P.ask.opp));
+});
 function slotHTML(f, me) {
   return `<div class="slot ${me ? 'me' : ''}" data-id="${esc(f.id)}"><span class="rk"></span>${posterHTML(f)}<div><div class="nm">${esc(f.title)}</div><div class="yr"><span class="ax-x">${fmtScore(f.score)}</span></div></div></div>`;
 }
@@ -4213,15 +4325,14 @@ function showCard(f, o) {
     <div class="face front">
       <div class="fc-art">${posterHTML(f)}<div class="fc-shade"></div>
         <div class="fc-ribbon">${o.label}</div>
-        <div class="fc-medal ${o.win ? 'hi' : ''}"><b>${fmtScore(f.M)}</b><span>${f.M ? starNum(f.M) + '★' : 'Level'}</span></div>
+        <div class="fc-medal tiered ${o.win ? 'hi' : ''}">${f.M ? tierArt(f.M, 44) : ''}<span>${f.M ? starNum(f.M) + '★' : 'Tier'}</span></div>
         <div class="fc-title"><div class="ti">${esc(f.title)}</div><div class="me">${esc(f.year || '')}${f.genre ? ' · ' + esc(f.genre) : ''}</div>
-          <div class="lvl"><span class="cbadge ax-x">Level · ${fmtScore(f.M)}</span>${f.genre ? `<span class="cbadge ax-y">Aim · ${esc(f.genre)}</span>` : ''}</div></div>
+          <div class="lvl"><span class="cbadge ax-x">${tierArt(f.M, 18)} ${esc(TIER_FULL[f.M] || '')}</span></div></div>
         ${o.stamp ? `<div class="stamp-big ${o.stamp.cls}">${o.stamp.text}</div>` : ''}
       </div>
       <div class="fc-body">
-        ${o.call ? `<div class="cta-flip"><button class="cta-turn" data-ctaflip aria-label="Flip to its aim">↻</button><div class="cta-card">
-          <button class="duel-cta" data-call="${esc(f.id)}"><span class="cta-t">${o.call}</span><small><span>Make this call</span><span>Ranks higher ›</span></small></button>
-          <div class="cta-back aimback"><span class="k">Aim · ${esc(genreOf(raw(f.id) || f) || 'not set')}</span><textarea class="aim-note" data-aimnote="${esc(f.id)}" placeholder="The details of its aim: what it’s trying to accomplish for itself. No word limit.">${esc((raw(f.id) || {}).aimNote || '')}</textarea></div></div></div>` : ''}
+        ${o.call ? `<div class="cta-flip"><div class="cta-card">
+          <button class="duel-cta" data-call="${esc(f.id)}"><span class="cta-t">${o.call}</span><small><span>${esc(RANK_PICK[f.M] || 'Make this call')}</span><span>${RANK_LOWER[f.M] ? 'Ranks lower ›' : 'Ranks higher ›'}</span></small></button></div></div>` : ''}
         <div class="fc-stats"><div><b>${rank}</b><span>Reel</span></div><div><b>${st.peak ? '#' + st.peak : '—'}</b><span>Peak</span></div>
           <div><b>${st.n ? `${st.w}–${st.l}` : '—'}</b><span>Record</span></div><div><b>${formHTML(st.form)}</b><span>Form</span></div></div>
         ${boothPanelHTML(f)}
@@ -4272,8 +4383,8 @@ function doubleBillHTML(A, B, o) {
     return side === 'a' ? m + txt : txt + m;
   };
   if (ax) rows += row(ax === 'M' ? 'Its spot' : lineupName(ax, l), spot(A, ax, true), spot(B, ax, true), '', 'ax-x');
-  rows += row('Level', starTag(raw(A.id)?.mag), starTag(raw(B.id)?.mag), '')
-    + row('Aim', esc(A.genre || '—'), esc(B.genre || '—'), '');
+  rows += row('Tier', starTag(raw(A.id)?.mag), starTag(raw(B.id)?.mag), '')
+    ;
   const met = db.matches.filter(m => ((m.a === A.id && m.b === B.id) || (m.a === B.id && m.b === A.id)) && (!o.pid || m.place !== o.pid)).sort((x, y) => x.at - y.at), last = met[met.length - 1];
   const h2h = !met.length ? 'Never met before' : `Met ${met.length === 1 ? 'once' : met.length + ' times'} · ${esc(titleOf(last.winner))} took the ${last.ax === 'M' ? 'last showdown' : 'last one'}`;
   return `<div class="dbill">
@@ -4316,7 +4427,7 @@ function renderShowFrame() {
   if (S.phase === 'final' || !S.battles.length) return renderFinal();
   const b = S.battles[S.step], B = byId(b.opp), pool = (b.ax && S.pools && S.pools[b.ax]) || S.order, lineup = b.ax ? lineupName(b.ax, b.level) : 'reel';
   $('#screenCard').innerHTML = `<div class="k">The Screening Room · ${VIA_SHOW[S.via] || ''}${esc(A.title)} · ${b.ax === 'M' ? 'the showdown · ' : ''}battle ${S.step + 1} of ${S.battles.length}${pendingCall(S) ? '+' : ''}</div>
-    ${b.ax ? `<h2 class="db-q">${STAR_Q[b.level] || 'Which ranks higher?'}</h2><p class="db-sd">${b.even ? 'Too close to call' : `The ${STAR_NAMES[b.level] || ''} level · your call`}</p>` : `<h2 class="bt-h">${esc(A.title)} <i>vs</i> ${esc(B.title)}</h2>`}
+    ${b.ax ? `<h2 class="db-q">${STAR_Q[b.level] || 'Which ranks higher?'}</h2><p class="db-sd">${b.even ? 'Too close to call' : `${esc((RANK[b.level] || [])[1] || '')} · your call`}</p>` : `<h2 class="bt-h">${esc(A.title)} <i>vs</i> ${esc(B.title)}</h2>`}
     ${doubleBillHTML(A, B, { ax: b.ax, level: b.level, oppRank: b.oppRank, of: pool.length, arriving: true, pid: S.pid, tagA: S.replay ? 'The arrival' : 'The new film', tagB: b.ax ? `${lineup} · #${b.oppRank}` : `On the reel · #${b.oppRank}` })}
     <div class="dq"><span id="bfactor">&nbsp;</span><p id="breason">&nbsp;</p></div>
     <div class="ph-nav"><button data-shprev ${S.step > 0 ? '' : 'disabled'} aria-label="Previous showdown">◀</button><span>Showdown ${S.step + 1} of ${S.battles.length} · your call</span><button data-shnext aria-label="Next showdown">▶</button></div>`;
@@ -4336,16 +4447,18 @@ function renderShowFrame() {
 }
 // the show stops: a showdown in the film's lineup, and you answer that level's question
 function renderAsk() {
-  const S = SHOW, A = byId(S.film), q = S.P.ask, B = byId(q.opp), ax = q.ax, l = q.level, pool = S.P.pools[ax] || [], lineup = ax === 'M' && STAR_NAMES[l] ? `${STAR_NAMES[l]} level` : lineupName(ax, l);
+  const S = SHOW, A = byId(S.film), q = S.P.ask, B = byId(q.opp), ax = q.ax, l = q.level, pool = S.P.pools[ax] || [], lineup = ax === 'M' && STAR_NAMES[l] ? `${STAR_NAMES[l]} tier` : lineupName(ax, l);
   S.delay = 0;
   $('#screenCard').innerHTML = `<div class="k">The Screening Room · ${VIA_SHOW[S.via] || ''}${esc(A.title)} · the showdown · battle ${S.battles.length + 1} · your answer</div>
-    <h2 class="db-q">${STAR_Q[l] || 'Which ranks higher?'}</h2>
-    <p class="db-sd">Both are ${STAR_NAMES[l] || ''} · <b>each against its own aim, overall · flip a card for the details of its aim</b></p>
+    <h2 class="db-q">${tierArt(l, 34)} ${STAR_Q[l] || 'Which ranks higher?'}</h2>
+    <p class="rk-text">${esc((RANK[l] || [])[1] || '')}</p>
+    <p class="db-sd">Step 2 · Ranking · both are in ${esc(TIER_FULL[l] || '')}${RANK_LOWER[l] ? ' · <b>the film you pick ranks lower</b>' : ''}</p>
+    ${l === 5 ? bo3HTML(A, B) : ''}
     ${doubleBillHTML(A, B, { ax, level: l, oppRank: q.oppRank, of: pool.length, arriving: true, tagA: VIA_SHOW[S.via] ? VIA_SHOW[S.via].replace(' · ', '') : 'The new film', tagB: `${lineup} · #${q.oppRank}` })}`;
   drum.innerHTML = pool.map(id => slotHTML(byId(id), false)).join('');
   drum.querySelectorAll('.slot').forEach(el => el.classList.toggle('peek', el.dataset.id === q.opp));
-  $('#rvMine').innerHTML = duelCard(A, { label: 'The new film', call: argueCase(A, B, ax) });
-  $('#rvOpp').innerHTML = duelCard(B, { label: `The ${lineup} · #${q.oppRank}`, call: argueCase(B, A, ax) });
+  $('#rvMine').innerHTML = duelCard(A, { label: 'The new film', call: l === 5 ? null : argueCase(A, B, ax) });
+  $('#rvOpp').innerHTML = duelCard(B, { label: `The ${lineup} · #${q.oppRank}`, call: l === 5 ? null : argueCase(B, A, ax) });
   setScreenBg(A, B); renderDcBar();
   $('#endTop').innerHTML = `Top of the ${lineup}<span>#1</span>`;
   $('#endBot').innerHTML = `Bottom of the ${lineup}<span>#${pool.length}</span>`;
@@ -4357,7 +4470,9 @@ function renderAsk() {
 function makeCall(pick, even) {
   const S = SHOW; if (!S || S.phase !== 'ask' || !S.P || S.P.turned) return;
   const n0 = S.battles.length, note = String(($('#cqNote') && $('#cqNote').value) || S.P.draft || '').trim();
-  S.P.draft = '';
+  S.P.draft = ''; S.P.bo3 = null;
+  // in the Bargain Bin and the Razzie, the film you pick (trashed, or the trophy winner) ranks lower
+  if (!even && RANK_LOWER[S.P.ask.level]) pick = pick === S.film ? S.P.ask.opp : S.film;
   answerCall(S.P, pick, note, even);
   if (placementDone(S.P)) { const info = commitPlacement(S.P); S.pos = info.pos; S.of = info.of; S.pid = info.pid; }
   persist();
@@ -4386,7 +4501,7 @@ function playBattle() {
       else { $(winSel).classList.add('win'); $(loseSel).classList.add('lose');
         hd(winSel).insertAdjacentHTML('beforeend', `<div class="stamp-big win">Wins<small>${stampSub(b)}</small></div>`);
         hd(loseSel).insertAdjacentHTML('beforeend', '<div class="stamp-big lose">Falls</div>'); }
-      $('#bfactor').textContent = b.auto ? 'The standing decides it' : b.ax ? 'Your call on the aim decides it' : `${FACTOR_NAME[b.key] || 'The math'} decides it`;
+      $('#bfactor').textContent = b.auto ? 'The standing decides it' : b.ax ? 'Your call decides it' : `${FACTOR_NAME[b.key] || 'The math'} decides it`;
       $('#breason').innerHTML = (b.reason || liveReason(b)) + (b.note ? `<span class="bnote">“${esc(b.note)}”</span>` : '');
       $('#tape').innerHTML = tapeHTML();
       if (!S.paused) at(2600, nextBattle);
@@ -4475,11 +4590,11 @@ function renderFinal() {
       <div class="grid">
         <div class="cell"><b>${st.overall ? '#' + st.overall : '—'}</b><span>${st.overall ? 'Of ' + st.of : 'Off the reel'}</span></div>
         <div class="cell"><b>${w}–${l}</b><span>${S.via === 'reorder' ? 'Reorder · not recorded' : 'This show'}</span></div>
-        <div class="cell"><b>${lr.Ml ? '#' + lr.Ml : '—'}</b><span>${lr.Ml ? `Of ${lr.Mn} at ${STAR_NAMES[A.M] || 'its level'}` : 'Its spot'}</span></div>
-        <div class="cell"><b>${STAR_NAMES[A.M] || '—'}</b><span>${A.M ? starNum(A.M) + ' of 5 stars' : 'Level'}</span></div>
+        <div class="cell"><b>${lr.Ml ? '#' + lr.Ml : '—'}</b><span>${lr.Ml ? `Of ${lr.Mn} in ${STAR_NAMES[A.M] || 'its tier'}` : 'Its spot'}</span></div>
+        <div class="cell"><b>${STAR_NAMES[A.M] || '—'}</b><span>${A.M ? starNum(A.M) + ' of 5 stars' : 'Tier'}</span></div>
       </div>
       ${st.stars != null ? `<div class="starline" style="font-size:24px;letter-spacing:.1em;color:var(--gold-hi)">${starText(st.stars)} <span style="font:600 16px var(--serif);letter-spacing:.1em">${st.stars.toFixed(1)}</span></div>` : ''}
-      ${ln && ln.M ? `<p class="filed">It landed #${ln.M} of ${ln.mOf} at ${STAR_NAMES[ln.ml] || 'its level'} · the reel runs Masterpiece down to Unbearable</p>` : !S.battles.length ? '' : modern ? `<p class="filed">${calls ? `${calls} of ${S.battles.length} battle${S.battles.length === 1 ? ' was' : 's were'} your call` : 'The verdicts decided every battle'}</p>`
+      ${ln && ln.M ? `<p class="filed">It landed #${ln.M} of ${ln.mOf} in ${TIER_FULL[ln.ml] || 'its tier'} · the reel runs Sight and Sound down to Razzie</p>` : !S.battles.length ? '' : modern ? `<p class="filed">${calls ? `${calls} of ${S.battles.length} battle${S.battles.length === 1 ? ' was' : 's were'} your call` : 'The verdicts decided every battle'}</p>`
         : close ? `<p class="filed">Closest battle: ${esc(byId(close.opp)?.title || '')}, by ${close.margin} · ${(FACTOR_NAME[close.key] || 'the math').toLowerCase()} decided it</p>` : ''}
       ${S.battles.some(b => b.note) ? `<div class="dc"><span class="dc-k">Your decisive considerations</span>${S.battles.filter(b => b.note).map(b => `<p class="dc-note"><b>vs ${esc(titleOf(b.opp))}</b> “${esc(b.note)}”</p>`).join('')}</div>` : ''}
       <p class="filed" style="font-size:15px;opacity:.75">Every battle is filed in its can in the Film Vault.</p>
@@ -4896,8 +5011,8 @@ function renderGame() {
   const avgStars = N ? avg([...starOf.values()]) : null;
   const tiles = `
     <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">On the reel</span><b class="gr-big">${N}<small>of ${seen} seen</small></b><span class="gr-sub">${QUEUE.length ? `${QUEUE.length} waiting in the queue` : 'nothing in the queue'}${nLF ? ` · ${nLF} in Lost &amp; Found` : ''}</span>${sparkSVG(H.map(h => h.order.length))}</section>
-    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Showdowns</span><b class="gr-big">${mM}</b><span class="gr-sub">across ${new Set(ranked.map(f => sgK(raw(f.id)))).size} aims, every one your call</span></section>
-    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Levels in use</span><b class="gr-big">${new Set(ranked.map(f => f.M)).size}<small>of 10</small></b><span class="gr-sub">${ranked.length ? `most films: ${STAR_NAMES[[...MAG_LV].sort((a, b) => ranked.filter(f => f.M === b).length - ranked.filter(f => f.M === a).length)[0]]}` : 'nothing on the reel yet'}</span></section>
+    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Ranking calls</span><b class="gr-big">${mM}</b><span class="gr-sub">every one your call, in each tier’s own question</span></section>
+    <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Tiers in use</span><b class="gr-big">${new Set(ranked.map(f => f.M)).size}<small>of 10</small></b><span class="gr-sub">${ranked.length ? `most films: ${STAR_NAMES[[...MAG_LV].sort((a, b) => ranked.filter(f => f.M === b).length - ranked.filter(f => f.M === a).length)[0]]}` : 'nothing on the reel yet'}</span></section>
     <section class="gr-card gr-tile" style="--span:3"><span class="gr-tl">Average star</span><b class="gr-big">${avgStars != null ? (avgStars / 2).toFixed(1) : '—'}<small>★ of 5</small></b><span class="gr-sub">${ranked.length ? `median: ${fmtScore(ranked[Math.floor(N / 2)].M)}` : 'nothing on the reel yet'}</span></section>`;
   const dec = {}; ranked.forEach(f => { const yr = parseInt(f.year); if (!isNaN(yr)) { const d = Math.floor(yr / 10) * 10; (dec[d] ||= []).push(starOf.get(f.id)); } });
   const dk = Object.keys(dec).sort();
@@ -4909,12 +5024,9 @@ function renderGame() {
     <div class="gr-grid">
       ${tiles}
       ${grCard(8, 'The reel, show by show', 'Every film’s spot on the reel after each show, top to bottom as it was then. Hover a line to follow one film.', `<div id="grBump" class="gr-scroll">${bumpHTML(H, ranked)}</div>`, grTabs('bump', [['all', 'All films'], ['top', 'Top 10']], grBump === 'auto' ? (ranked.length > 60 ? 'top' : 'all') : grBump))}
-      ${grCard(6, 'The levels', 'How many films sit at each level, Masterpiece down to Unbearable.', sdAgreeHTML(ranked))
-        + grCard(6, 'Aims', 'Aims on the reel, with their average star.', arenasHTML(ranked))}
-      ${grCard(12, 'Aim leaders', 'Filter the reel by aim: who leads each one.', `<div id="grLeaders">${leadersHTML(ranked)}</div>`)}
+      ${grCard(12, 'The tiers', 'How many films sit in each tier, Sight and Sound down to Razzie.', sdAgreeHTML(ranked))}
       ${grCard(5, 'The leaders', 'The top, the climbers, the most wins and the longest reigns, with each film’s path on the reel.', `<div id="hsIn">${hsRows(H)}</div>`, grTabs('hs', HS_BOARDS, hsBoard))}
       ${grCard(6, 'By decade', 'Films on the reel by release decade, with their average stars.', decades)}
-      ${grCard(12, 'The Memory Filter', `${nLF ? `${nLF} film${nLF === 1 ? '' : 's'} seen but not rated, by the door that stopped ${nLF === 1 ? 'it' : 'them'}.` : 'Every film so far has made it through all three doors.'}`, lf, '<button class="gr-btn" data-goto="lostfound">Lost &amp; Found</button>')}
     </div>
     <div class="gr-tip" id="grTip" hidden></div>`;
 }
@@ -4985,8 +5097,10 @@ $('#brief').addEventListener('click', async e => {
 
 /* the argument card: each film measured against its opponent, each tied to its own aim */
 /* the showdown statement: each film judged on its own aim */
+// the call on each card, in its tier's own terms: what picking this film means
+const CALL_SAYS = { 10: 'is surer to still be on my ballot in 10 years', 9: 'is more likely to climb in a revised edition', 8: 'goes on the cover', 7: 'is harder to take off the shelf', 6: 'takes home the Golden Tomato', 5: 'wins best of three', 4: 'is the one sitting at 59%', 3: 'goes in the trash', 2: 'is more likely to climb off', 1: 'takes home the trophy' };
 function showdownStatement(A, B) {
-  const l = A.M; return `${esc(A.title)} <b>${STAR_CMP[l] || 'ranks higher'}</b> than ${esc(B.title)}.`;
+  const l = A.M; return `${esc(A.title)} <b>${CALL_SAYS[l] || 'ranks higher'}</b>.`;
 }
 function argueCase(A, B) { return showdownStatement(A, B); }
 
@@ -5190,15 +5304,13 @@ document.addEventListener('visibilitychange', () => document.body.classList.togg
 /* the program: every term in your own words */
 const PB = {
   terms: [
-    ['Current Integrated View', 'My conceptual understanding of the runtime, shaped and molded from the experience(s) I had with the film. Only one view.'],
-    ['The booth', 'I select the level that matches my reaction to the film, overall, as it pertains to its aim.'],
-    ['Level', 'Masterpiece, Amazing, Great, Good, Okay, Mediocre, Bad, Awful, Painful, Unbearable: 5 stars down to ½, in halves.'],
-    ...Object.values(EFFECT_DEFS),
-    ['The lineup', 'Built by showdowns. A new film meets every film at its level, each judged against its own aim, until its spot is found. A film changes level only through the filter.'],
-    ['Stats', 'Every number on a film comes from its place: among its aim, at its level, on the reel, and how high it has been.'],
+    ['The scale', 'Every film gets a half-star rating, 0.5★ to 5★, based on which tier it belongs in. Within each tier, films are ranked in order. The brackets are built around a lifetime of about 5,000 films.'],
+    ['The tiers', 'Each tier is named after a real list or label that captures its feel. The scale is symmetrical: the split between the top and bottom halves falls at #2,500, and each tier below the middle mirrors one above it in size.'],
+    ['Two steps', 'Every film goes through two steps, in this order: placement, then ranking. Always ask each test in its exact full wording, every time.'],
+    ...OTHER_RULES,
   ],
 };
-let pbTab = 'F';
+let pbTab = 'M';
 /* where you are decides what lights up: the film in the booth or at the showdown */
 function pbHere() {
   if (current === 'auditorium' && SHOW && byId(SHOW.film)) return { M: byId(SHOW.film).M };
@@ -5206,47 +5318,39 @@ function pbHere() {
 }
 function renderPlaybill() {
   const here = pbHere();
-  const tabs = [['F', 'Prologue', 'Memory Filter'], ['B', 'Act I', 'Box Office'], ['M', 'Act II', 'The Booth'], ['L', 'Notes', 'The Levels'], ['C', 'Interlude', 'Compass'], ['Q', 'Act III', 'The Showdown'], ['E', 'Epilogue', 'After the Show']];
+  const tabs = [['B', 'Act I', 'Box Office'], ['M', 'Act II', 'Placement'], ['L', 'Notes', 'The Ten Tiers'], ['C', 'Interlude', 'Compass'], ['Q', 'Act III', 'Ranking'], ['E', 'Epilogue', 'After the Show']];
   const it = (n, t, tag, p, cls = '') => `<div class="pb-it ${cls}"><span class="n">${n}</span><div class="t">${t}${tag ? `<em>${tag}</em>` : ''}</div><p>${p}</p></div>`;
   const term = ([t, d]) => `<p style="margin:7px 0;font:500 16px/1.42 var(--body);color:#3a2418"><b style="font:800 14px var(--serif);color:#7a1a22">${t}:</b> ${d}</p>`;
+  const test = k => { const T = PLACE[k]; return `<div class="pb-it"><span class="n">${T.sub.includes('up') ? '↑' : T.sub.includes('down') ? '↓' : '●'}</span><div class="t">${esc(T.name)}<em>${esc(T.sub)}</em></div><p>${esc(T.text)}</p></div>`; };
   let body = '';
-  if (pbTab === 'F') body = `<div class="pb-sec">Prologue · The Memory Filter<small>For rating eligibility · three doors before the booth</small></div>
-    ${[1, 2, 3].map(d => `<div class="pb-it"><span class="n">${d}</span><div class="t">${DOORS[d].name}</div><p>${DOORS[d].q}</p></div>
-      <div style="margin:0 0 6px 56px">${LF.filter(c => c.door === d).map(c => `<p style="margin:6px 0;font:500 15px/1.4 var(--body);color:#3a2418"><b style="font:800 14px var(--serif);color:#7a1a22">No → ${c.name}:</b> ${c.d}</p>`).join('')}</div>`).join('')}
-    <p class="pb-note">Pass all three doors and the film is rating eligible. Stopped at any door, it is seen for Letterboxd but not rated, and goes to Lost &amp; Found.</p>`;
-  if (pbTab === 'B') body = `<div class="pb-sec">Act I · The Box Office<small>What a film brings with it to the booth</small></div>
-    ${it('◐', 'Aim', 'always two parts', 'What the film is trying to accomplish for itself, written like the old sub-genre in two parts: Sci-fi · Horror. The Box Office asks Google: “(Film, Year) sub-genre if it were its aim.” Under it, an optional Aim details box, no word limit.')}
+  if (pbTab === 'B') body = `<div class="pb-sec">Act I · The Box Office<small>Title, year and poster, then straight to the booth</small></div>
+    ${it('▣', 'The ticket', 'title · year', 'The film’s title and year print its ticket.')}
     ${it('▣', 'The poster', 'the Blu-ray or DVD cover', 'A picture address for the film’s cover: search Google for the Blu-ray or the DVD.')}
-    <p class="pb-note">The aim shows with the film on the reel and the Double Bill, and its details live on the back of its showdown card.</p>`;
-  if (pbTab === 'M') body = `<div class="pb-sec">Act II · The Booth<small>Select the level</small></div>
-    <p class="pb-note">${esc(OVERALL)}</p>
-    ${MAG_LV.map(l => it(starNum(l) + '★', STAR_NAMES[l], LEVEL_FEEL[l], LEVEL_AIM[l])).join('')}
-    <p class="pb-note">The moment I select a level, the film goes straight to the showdowns in the Auditorium.</p>
-    <p class="pb-note">Every level and every term, in my words: Program Notes, The Levels.</p>
-    <p class="pb-note">The moment it lands on a level, it goes straight to the showdowns in the Auditorium, against the films of its own aim at that level.</p>`;
-  if (pbTab === 'L') body = `<div class="pb-sec">Program Notes · The Levels<small>Each level is my reaction to the film, and what it means for the aim</small></div>
-    <p class="pb-note">Every level is judged against the film’s own aim: what it’s trying to accomplish for itself. Expectations are my reading of that aim.</p>
+    <p class="pb-note">${esc(OTHER_RULES[4][1])}</p>`;
+  if (pbTab === 'M') body = `<div class="pb-sec">Act II · Placement<small>Step 1 · start at Certified Fresh, climb while it passes, take the tests going down if it doesn’t</small></div>
+    <p class="pb-note">Start at Certified Fresh. If the film passes, take the test for the tier above, and keep going up until it fails one. If it doesn’t pass, take the tests going down until one says the film stays. The film lands in the last tier where it fit.</p>
+    <div class="pb-sec" style="margin-top:14px">The starting point</div>${test('cf')}
+    <div class="pb-sec" style="margin-top:14px">Going up</div>${['crit', 'mag', 'hole', 'ballot'].map(test).join('')}
+    <div class="pb-sec" style="margin-top:14px">Going down</div>${['kiosk', 'bin', 'infamy', 'trophy'].map(test).join('')}`;
+  if (pbTab === 'L') body = `<div class="pb-sec">Program Notes · The Ten Tiers<small>Each named after a real list or label · caps, not quotas</small></div>
+    <p class="pb-note">Every film gets a half-star rating, 0.5★ to 5★, based on which tier it belongs in. Within each tier, films are ranked in order. The split between the top and bottom halves falls at #2,500, and each tier below the middle mirrors one above it in size.</p>
     ${levelGuideHTML()}`;
-  if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>Definitions · in my own words</small></div>
-    ${PB.terms.map(term).join('')}
-    <p class="pb-note">The reel runs Masterpiece at the top down to Unbearable, each level in its showdown order.</p>`;
-  if (pbTab === 'Q') {
-    body = `<div class="pb-sec">Act III · The Showdown<small>Head to head in the Auditorium · every call is mine</small></div>
-      ${it('1', 'Straight from the booth', 'every film at its level', 'Landing on a level sends the film straight to the Auditorium. It meets the films at that level, whatever their aim, one at a time, until its spot is found.')}
-      ${it('?', 'The question', 'one per level', 'Each showdown compares each film against its own aim, through its level’s definition. At Great: “which one exceeds its baseline expectations more, through skill and execution?” The back of each card holds the details of its aim.')}
-      ${it('⚖', 'Levels stay put', 'only the filter', 'Showdowns only change order inside a level. A film changes level only by taking the filter again.')}
-      ${it('▲', 'Nudging by hand', 'optional', 'The ▲▼ arrows on the reel adjust an order without a showdown.')}
-      ${it('🥫', 'The Film Vault', 'every showdown', 'Each call is filed: records, form and every show are in the Vault.')}`;
-  }
-  if (pbTab === 'E') body = `<div class="pb-sec">Epilogue · After the Show<small>What happens to a film once it’s on the reel</small></div>
-    ${it('↻', 'A new stance', 'buy another ticket', 'Back to the booth, as if I rewatched it. Take the filter again, then it meets its aim again in the Auditorium.')}
-    ${it('↻', 'Retake the reel', 'no rewatch', 'Same level, its showdowns again: it comes off its spot and meets the films at its level once more. Filed as a retake, not a new stance.')}
-      ${it('✎', 'Back to the booth', 'no rewatch', 'Same level: nothing changes. A new level: it comes off the reel and meets that level’s showdowns.')}
-    ${it('⟲', 'Start fresh', 'the Office', 'A backup downloads first. Then every level, the reel, its order and the Vault history are cleared. The film list always stays.')}
-    ${it('✕', 'Dump the reel', 'the Office', 'Clears the reel and its order. Each film keeps its level, aim and year, and waits to be put back on the reel.')}
-    ${it('🗄', 'The archives', 'the Film Vault', 'Earlier reels, from before the filter, are filed in the vault and never used for ranking.')}`;
+  if (pbTab === 'C') body = `<div class="pb-sec">Interlude · The Compass<small>How the scale works · the other rules</small></div>
+    ${PB.terms.map(term).join('')}`;
+  if (pbTab === 'Q') body = `<div class="pb-sec">Act III · Ranking<small>Step 2 · one question per tier, drawn from its own symbol</small></div>
+    <p class="pb-note">Rank the film against the others already in its tier. The film that ranks higher is the one closer to the tier above (in Sight and Sound, closer to my #1). Start with the film in the middle of the tier, then move up or down one matchup at a time until the film finds its spot.</p>
+    ${MAG_LV.map(l => it(tierArt(l, 30), `${esc(TIER_FULL[l])} · ${esc(RANK[l][0])}`, RANK_LOWER[l] ? 'the pick ranks lower' : '', esc(RANK[l][1]))).join('')}
+    <p class="pb-note">Every call is filed in the Film Vault.</p>`;
+  if (pbTab === 'E') body = `<div class="pb-sec">Epilogue · After the Show<small>What happens to a film once it’s ranked</small></div>
+    ${it('⚑', 'Flags', 'nothing moves automatically', esc(OTHER_RULES[2][1]))}
+    ${it('⇅', 'Full tiers', 'one film moves out', esc(OTHER_RULES[3][1]))}
+    ${it('↻', 'A new stance', 'buy another ticket', 'A true rewatch: the placement test again, then it’s ranked in its tier, filed as a new screening.')}
+    ${it('✎', 'Take the placement test again', 'no rewatch', 'Same tier: nothing changes. A new tier: it comes off the reel and is ranked in the new one.')}
+    ${it('↻', 'Rank it again', 'no rewatch', 'Same tier, ranked again from the middle. Filed as a retake; only the latest call between two films counts in the records.')}
+    ${it('⟲', 'Start fresh', 'the Office', 'A backup downloads first. Then every tier, the reel, its order and the Vault history are cleared. The film list always stays.')}
+    ${it('🗄', 'The archives', 'the Film Vault', 'Earlier reels, from before this scale, are filed in the vault and never used for ranking.')}`;
   $('#pbCard').innerHTML = `<button class="pb-x" data-pbx aria-label="Close">✕</button>
-    <div class="pb-h"><div class="k">CmanCinema presents</div><h2>Playbill</h2><div class="s">The program for every evaluation and every showdown</div></div>
+    <div class="pb-h"><div class="k">CmanCinema presents</div><h2>Playbill</h2><div class="s">The program for every placement and every ranking</div></div>
     <div class="pb-tabs">${tabs.map(([k, a, b]) => `<button class="${pbTab === k ? 'on' : ''}" data-pbt="${k}"><b>${a}</b>${b}</button>`).join('')}</div>
     <div class="pb-body" id="pbBody">${body}</div>`;
   const h = $('#pbBody .here'); if (h && pbTab === 'M') h.scrollIntoView({ block: 'center' });
@@ -5255,7 +5359,7 @@ function openPlaybill() {
   const here = pbHere();
   if (current === 'auditorium') pbTab = 'Q';
   else if (current === 'booth') pbTab = 'M';
-  else if (current === 'boxoffice' || current === 'lostfound') pbTab = 'F';
+  else if (current === 'boxoffice') pbTab = 'B';
   renderPlaybill(); $('#playbill').classList.add('show');
 }
 function closePlaybill() { const p = $('#playbill'); if (p) p.classList.remove('show'); }
@@ -5302,7 +5406,7 @@ function renderOffice() {
         <p>Download everything — films, stances, the reel and its matchups, lists and the Film Vault — as one file.</p>
         <div class="figs"><div><b>${db.films.length}</b><span>Films</span></div><div><b>${db.matches.length}</b><span>Battles</span></div><div><b>${nV}</b><span>Shows</span></div></div>
         <div class="btnrow2"><button class="btn-ink solid" data-o="export">Download backup</button></div>
-        <div class="ask" style="margin-top:12px"><b>Start fresh.</b> A backup downloads first, then every level, the reel, its order and the Vault history are cleared. Your film list (titles, years, aims, posters) always stays, and every film waits for the filter.
+        <div class="ask" style="margin-top:12px"><b>Start fresh.</b> A backup downloads first, then every level, the reel, its order and the Vault history are cleared. Your film list (titles, years, aims, posters) always stays, and every film waits for its placement test.
           <div class="btnrow2"><button class="btn-ink" data-o="fresh2">Clear everything ranked</button></div>
           ${officeMsg.fresh ? `<div class="${officeMsg.fresh.startsWith('✓') ? 'okline' : 'badline'}">${esc(officeMsg.fresh)}</div>` : ''}</div>
         ${officeMsg.backup ? `<div class="okline">${esc(officeMsg.backup)}</div>` : ''}</div>
@@ -5320,11 +5424,11 @@ function renderOffice() {
         <div class="hits" id="oHits"></div></div>
 
       <div class="ledger wide"><span class="tabk">The rule book</span><h3>The reel</h3>
-        <p>The reel runs Masterpiece down to Unbearable. The booth sets each film’s level, and its showdowns set its place. To place a film again, buy it another ticket and take the filter again; to clear them all, dump the reel.</p>
+        <p>The reel runs Sight and Sound down to Razzie. The placement tests set each film’s tier, and the ranking sets its place inside it. To place a film again, buy it another ticket and take the placement test again; to clear them all, dump the reel.</p>
         ${officeMsg.weights ? `<div class="okline">${esc(officeMsg.weights)}</div>` : ''}</div>
 
       <div class="ledger danger"><span class="tabk">The house lights</span><h3>Dump the reel</h3>
-        <p>Clears the reel. Each film keeps its level, aim and year. Everything else goes: the reel, every show and showdown, records, peaks and reigns, decisive considerations and the archives. Every film goes back to the queue. This can’t be undone without a backup.</p>
+        <p>Clears the reel. Each film keeps its tier and year. Everything else goes: the reel, every show and showdown, records, peaks and reigns, decisive considerations and the archives. Every film goes back to the queue. This can’t be undone without a backup.</p>
         <label class="tiny" for="oClearW">Type <b>DUMP THE REEL</b> to unlock</label>
         <input class="inkin" id="oClearW" placeholder="DUMP THE REEL" autocomplete="off">
         <div class="btnrow2"><button class="btn-ink red" data-o="clearwheel" id="oClearWBtn" disabled>Dump it</button></div></div>
@@ -5368,7 +5472,7 @@ $('#office').addEventListener('click', async e => {
   if (o === 'export') return exportBackup();
 
   if (o === 'fresh2') {
-    if (!confirm('Start fresh: clear every level AND the reel, showdowns, records and Vault history? Your film list stays and every film waits for the filter. A backup downloads first.')) return;
+    if (!confirm('Start fresh: clear every tier AND the reel, showdowns, records and Vault history? Your film list stays and every film waits for its placement test. A backup downloads first.')) return;
     exportBackup();
     if (active) endWorkflow();
     db.films.forEach(f => { ['mag', 'M', 'score', 'sv', 'fpath', 'strikes', 'strikeCount', 'locked', 'comp'].forEach(k => delete f[k]); });
@@ -5392,7 +5496,7 @@ $('#office').addEventListener('click', async e => {
     db.wheel = []; db.matches = []; db.wheelLog = []; db.archives = []; db.ties = {}; db.ladders = { M: {} }; db.sgOrder = {}; delete db.archive;
     db.films.forEach(f => { ['strikes', 'strikeCount', 'locked', 'comp'].forEach(k => delete f[k]); });
     rebuild(); vaultOpen.clear();
-    if (await persist()) toast(`Reel dumped · all ${QUEUE.length} film${QUEUE.length === 1 ? '' : 's'} wait in the queue with their level, aim and year`);
+    if (await persist()) toast(`Reel dumped · all ${QUEUE.length} film${QUEUE.length === 1 ? '' : 's'} wait in the queue with their tier and year`);
     return renderOffice();
   }
   if (o === 'clear') {
