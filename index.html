@@ -2970,24 +2970,24 @@ const PLACE = {
   trophy: { name: 'IMDb Bottom 100 vs. Razzie', sub: 'Going down · the trophy test',
     text: 'Picture my own Razzie ceremony. If someone asked, “What’s the worst movie you’ve ever seen?”, would this film be one of the first titles I’d name, a real contender for the trophy? If yes, it’s Razzie. If it’s awful but other films come to mind first, it stays in IMDb Bottom 100. Razzie Worst Picture is the absolute floor, reserved for my 10 worst films ever.',
     yes: { t: 'No, other films come to mind first', d: 'IMDb Bottom 100', to: 2 }, no: { t: 'Yes, one of the first I’d name', d: 'Razzie', to: 1 } } };
-/* Step 2 · ranking: one question per tier, from its own symbol (Redbox ranks by the test just above it). The film that ranks higher is closer to the tier above. */
+/* Step 2 · ranking: one question per tier, from its own symbol (the Golden Tomato is decided best of three). The film that ranks higher is closer to the tier above. */
 const RANK = {
   10: ['The decade test', 'The poll only runs every 10 years, so which of these two am I more sure would still be on my ballot 10 years from now? That one ranks higher.'],
   9: ['The revision test', 'AFI revised its list in 2007, and some films climbed while others fell, so if my AFI 100 got a revised edition, which of these two would be more likely to climb? That one ranks higher.'],
   8: ['The cover test', 'If Empire put one of these two on the cover of its “greatest films” issue, which would it be? That one ranks higher.'],
   7: ['The shelf test', 'My Criterion shelf is full, and one of these two has to come off. Which would I have a harder time taking off? That one ranks higher.'],
-  6: ['The Golden Tomato test', 'At this year’s Golden Tomato Awards, both of these are up for the top prize. Which one takes home the Golden Tomato? This means the stronger all-around film, where good, well made, and easy to recommend come together most fully, the one I’d most confidently stand behind as the better film. That one ranks higher.'],
-  5: ['Best of three', 'Neither film has to actually meet these. Compare which one comes closer on each: good (which is more effective at what it’s trying to do?), well made (which has the stronger craft?), and easy to recommend (which would need fewer caveats?). Every category needs a winner, even if it’s close. Whichever wins two of three ranks higher. Redbox ranks by the test above it, because it is defined by just missing Certified Fresh.'],
+  6: ['The Golden Tomato test', 'At this year’s Golden Tomato Awards, both of these are up for the top prize, and it’s decided best of three. Compare which one is stronger on each: good (which is more effective at what it’s trying to do?), well made (which has the stronger craft?), and easy to recommend (which would need fewer caveats?). Every category needs a winner, even if it’s close. Whichever wins two of three takes home the Golden Tomato. That one ranks higher.'],
+  5: ['The late-fee test', 'I return each one late and have to pay an extra fee. Which one am I less in a bind over paying that fee for? That one ranks higher.'],
   4: ['The 59% test', 'On Rotten Tomatoes, 60% or higher is Fresh, so a film at 59% is one point short, the closest call possible. Both of these are Rotten, but one of them is sitting at 59%. Which one is it? In other words, which came closest to winning me over? When I weigh the good against the bad, which one nearly tipped the other way? That one ranks higher.'],
   3: ['The make-room test', 'The $5 bin is full, and the store has to throw one of these two out to make room for new stock, so which one goes in the trash? That one ranks lower.'],
   2: ['The climb-off test', 'My Bottom 100 is a live list, and films can climb off it when they’re re-rated, so if I re-rated both of these, which one is more likely to climb off? That one ranks higher.'],
   1: ['The ceremony test', 'At my own Razzie ceremony, both of these are nominated for Worst Picture, so which one takes home the trophy? The winner ranks lower.'] };
 const RANK_LOWER = { 3: true, 1: true };   // here the film you pick ranks lower
-const RANK_PICK = { 10: 'Still on my ballot in 10 years', 9: 'More likely to climb', 8: 'On the cover', 7: 'Harder to take off', 6: 'Takes home the Golden Tomato', 5: 'Wins best of three', 4: 'Sitting at 59%', 3: 'Goes in the trash', 2: 'More likely to climb off', 1: 'Takes home the trophy' };
+const RANK_PICK = { 10: 'Still on my ballot in 10 years', 9: 'More likely to climb', 8: 'On the cover', 7: 'Harder to take off', 6: 'Takes home the Golden Tomato', 5: 'Less in a bind over its fee', 4: 'Sitting at 59%', 3: 'Goes in the trash', 2: 'More likely to climb off', 1: 'Takes home the trophy' };
 const BO3 = [['good', 'Good', 'Which is more effective at what it’s trying to do?'], ['made', 'Well made', 'Which has the stronger craft?'], ['rec', 'Easy to recommend', 'Which would need fewer caveats?']];
 const STAR_Q = Object.fromEntries(Object.entries(RANK).map(([l, [n, t]]) => [l, `${STAR_NAMES[l]} · ${n}`]));
 // what the outcome means, for the filed line: the first film ranks higher
-const STAR_CMP = { 10: 'is surer to still be on my ballot in 10 years than', 9: 'is more likely to climb in a revised edition than', 8: 'makes the cover over', 7: 'is harder to take off the shelf than', 6: 'takes home the Golden Tomato over', 5: 'wins best of three over', 4: 'is the one sitting at 59%, not', 3: 'stays in the bin; the store trashes', 2: 'is more likely to climb off than', 1: 'loses the trophy to' };
+const STAR_CMP = { 10: 'is surer to still be on my ballot in 10 years than', 9: 'is more likely to climb in a revised edition than', 8: 'makes the cover over', 7: 'is harder to take off the shelf than', 6: 'takes home the Golden Tomato over', 5: 'is less of a bind to pay the late fee on than', 4: 'is the one sitting at 59%, not', 3: 'stays in the bin; the store trashes', 2: 'is more likely to climb off than', 1: 'loses the trophy to' };
 const OTHER_RULES = [
   ['The tier sets the stars', 'A film’s rating comes from its tier. Its rank only sets the order within that tier.'],
   ['Caps, not quotas', 'A tier’s size is the most films it can hold. A tier can stay partly empty on purpose.'],
@@ -4317,12 +4317,12 @@ function startShow(info) {
   if (current === 'auditorium') { enterAuditorium(); $('#auditorium').scrollTo({ top: 0, behavior: 'smooth' }); }
   else { SHOW.delay = reduceMotion ? 0 : 1500; goTo('auditorium'); }   // let the curtain open before the first battle
 }
-// Redbox ranks by the test above it: good, well made, easy to recommend, a winner in each, two of three
+// the Golden Tomato is decided best of three: good, well made, easy to recommend, a winner in each, two of three
 function bo3HTML(A, B) {
   const P = SHOW.P, v = (P.bo3 ||= {}), done = BO3.every(([k]) => v[k]);
   const wins = id => BO3.filter(([k]) => v[k] === id).length, W = done ? (wins(A.id) >= 2 ? A : B) : null;
   return `<div class="bo3">${BO3.map(([k, n, q]) => `<div class="bo3-r"><span class="bo3-q"><b>${n}</b> ${esc(q)}</span><span class="bo3-b">${[A, B].map(f => `<button class="${v[k] === f.id ? 'on' : ''}" data-bo3="${k}" data-who="${esc(f.id)}">${esc(f.title)}</button>`).join('')}</span></div>`).join('')}
-    ${done ? `<div class="bo3-go"><span>${esc(W.title)} wins ${wins(W.id)} of 3</span><button class="btn-gold" data-call="${esc(W.id)}">It ranks higher ▶</button></div>` : '<p class="bo3-n">Every category needs a winner, even if it’s close.</p>'}</div>`;
+    ${done ? `<div class="bo3-go"><span>${esc(W.title)} wins ${wins(W.id)} of 3</span><button class="btn-gold" data-call="${esc(W.id)}">It takes home the Golden Tomato ▶</button></div>` : '<p class="bo3-n">Every category needs a winner, even if it’s close.</p>'}</div>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-bo3]'); if (!b || !SHOW || !SHOW.P || SHOW.phase !== 'ask') return;
@@ -4468,12 +4468,12 @@ function renderAsk() {
     <h2 class="db-q">${tierArt(l, 34)} ${STAR_Q[l] || 'Which ranks higher?'}</h2>
     <p class="rk-text">${esc((RANK[l] || [])[1] || '')}</p>
     <p class="db-sd">Step 2 · Ranking · both are in ${esc(TIER_FULL[l] || '')}${RANK_LOWER[l] ? ' · <b>the film you pick ranks lower</b>' : ''}</p>
-    ${l === 5 ? bo3HTML(A, B) : ''}
+    ${l === 6 ? bo3HTML(A, B) : ''}
     ${doubleBillHTML(A, B, { ax, level: l, oppRank: q.oppRank, of: pool.length, arriving: true, tagA: VIA_SHOW[S.via] ? VIA_SHOW[S.via].replace(' · ', '') : 'The new film', tagB: `${lineup} · #${q.oppRank}` })}`;
   drum.innerHTML = pool.map(id => slotHTML(byId(id), false)).join('');
   drum.querySelectorAll('.slot').forEach(el => el.classList.toggle('peek', el.dataset.id === q.opp));
-  $('#rvMine').innerHTML = duelCard(A, { label: 'The new film', call: l === 5 ? null : argueCase(A, B, ax) });
-  $('#rvOpp').innerHTML = duelCard(B, { label: `The ${lineup} · #${q.oppRank}`, call: l === 5 ? null : argueCase(B, A, ax) });
+  $('#rvMine').innerHTML = duelCard(A, { label: 'The new film', call: l === 6 ? null : argueCase(A, B, ax) });
+  $('#rvOpp').innerHTML = duelCard(B, { label: `The ${lineup} · #${q.oppRank}`, call: l === 6 ? null : argueCase(B, A, ax) });
   setScreenBg(A, B); renderDcBar();
   $('#endTop').innerHTML = `Top of the ${lineup}<span>#1</span>`;
   $('#endBot').innerHTML = `Bottom of the ${lineup}<span>#${pool.length}</span>`;
@@ -5113,7 +5113,7 @@ $('#brief').addEventListener('click', async e => {
 /* the argument card: each film measured against its opponent, each tied to its own aim */
 /* the showdown statement: each film judged on its own aim */
 // the call on each card, in its tier's own terms: what picking this film means
-const CALL_SAYS = { 10: 'is surer to still be on my ballot in 10 years', 9: 'is more likely to climb in a revised edition', 8: 'goes on the cover', 7: 'is harder to take off the shelf', 6: 'takes home the Golden Tomato', 5: 'wins best of three', 4: 'is the one sitting at 59%', 3: 'goes in the trash', 2: 'is more likely to climb off', 1: 'takes home the trophy' };
+const CALL_SAYS = { 10: 'is surer to still be on my ballot in 10 years', 9: 'is more likely to climb in a revised edition', 8: 'goes on the cover', 7: 'is harder to take off the shelf', 6: 'takes home the Golden Tomato', 5: 'is less of a bind to pay the late fee on', 4: 'is the one sitting at 59%', 3: 'goes in the trash', 2: 'is more likely to climb off', 1: 'takes home the trophy' };
 function showdownStatement(A, B) {
   const l = A.M; return `${esc(A.title)} <b>${CALL_SAYS[l] || 'ranks higher'}</b>.`;
 }
